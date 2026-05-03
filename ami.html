@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMI — Enterprise AI for Cloud Operations | AutoMinds</title>
+    <meta name="description" content="AMI Suite — five enterprise AI agents for cloud cost, security, identity, and infrastructure. Native to Microsoft Teams. FedRAMP-aligned. From AutoMinds.">
+    <link rel="canonical" href="https://autominds.org/ami">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://autominds.org/ami">
+    <meta property="og:title" content="AMI — Enterprise AI for Cloud Operations">
+    <meta property="og:description" content="Five AI agents that run your cloud while you sleep. Cost. Security. Identity. Compliance. All inside Microsoft Teams.">
+    <meta property="og:image" content="https://autominds.org/assets/og-image.png">
+    <meta property="og:site_name" content="AutoMinds">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AMI — Enterprise AI for Cloud Operations">
+    <meta name="twitter:description" content="Five AI agents that run your cloud while you sleep. From AutoMinds.">
+    <meta name="twitter:image" content="https://autominds.org/assets/og-image.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="logo_white.svg">
+
+    <style>
+/* ═══════════════════════════════════════════════
+   AMI Suite — Enterprise Landing Page
+   Inherits AutoMinds 2059 Design System
+   ═══════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg: #050505;
+    --bg2: #0a0a0f;
+    --glass: rgba(255,255,255,0.025);
+    --glass-hover: rgba(255,255,255,0.05);
+    --glass-border: rgba(255,255,255,0.06);
+    --glass-border-hover: rgba(255,255,255,0.12);
+    --text: #ffffff;
+    --text-dim: rgba(255,255,255,0.50);
+    --text-muted: rgba(255,255,255,0.22);
+    --accent: #38BDF8;
+    --accent-soft: rgba(56,189,248,0.12);
+    --accent-border: rgba(56,189,248,0.25);
+    --accent-glow: rgba(56,189,248,0.06);
+    --gov: #22c55e;
+    --gov-soft: rgba(34,197,94,0.12);
+    --warn: #fbbf24;
+    --font: 'Inter', -apple-system, system-ui, sans-serif;
+    --display: 'Space Grotesk', sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+::selection { background: rgba(56,189,248,0.3); color: #fff; }
+
+/* ─── Navigation ─── */
+.nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 clamp(1.5rem, 4vw, 3rem);
+    height: 72px; display: flex; align-items: center;
+    background: rgba(5,5,5,0.6);
+    backdrop-filter: blur(40px) saturate(1.2);
+    -webkit-backdrop-filter: blur(40px) saturate(1.2);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.nav-inner { max-width: 1400px; width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.nav-brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
+.nav-brand img { width: 30px; height: 30px; filter: drop-shadow(0 0 12px rgba(56,189,248,0.5)); }
+.nav-links { display: flex; align-items: center; gap: 2rem; }
+.nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--text-dim); transition: color 0.25s; }
+.nav-links a:hover { color: var(--text); }
+.nav-links a.active { color: var(--text); }
+.nav-cta {
+    font-size: 0.82rem; font-weight: 600; color: var(--text) !important;
+    padding: 8px 20px; border-radius: 100px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    transition: all 0.25s var(--ease);
+}
+.nav-cta:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+
+/* ─── Hero ─── */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px clamp(1.5rem, 4vw, 3rem) 80px;
+    overflow: hidden;
+}
+.hero::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(56,189,248,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(56,189,248,0.05) 0%, transparent 60%);
+    pointer-events: none;
+}
+.hero-inner {
+    max-width: 1200px; width: 100%; margin: 0 auto;
+    position: relative; z-index: 1;
+}
+.hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 100px;
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    font-size: 0.78rem; font-weight: 600; color: var(--accent);
+    margin-bottom: 1.5rem; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+}
+.hero h1 {
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 6.5vw, 5rem);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    max-width: 950px;
+}
+.hero h1 .accent { color: var(--accent); }
+.hero-sub {
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    color: var(--text-dim);
+    max-width: 700px; margin-bottom: 2.5rem;
+    line-height: 1.6;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-main {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 32px; border-radius: 100px;
+    background: var(--accent); color: #050505;
+    font-weight: 600; font-size: 0.95rem;
+    transition: all 0.25s var(--ease);
+    border: none;
+    cursor: pointer;
+}
+.btn-main:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(56,189,248,0.35); }
+.btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 32px; border-radius: 100px;
+    color: var(--text-dim);
+    font-weight: 600; font-size: 0.95rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: all 0.25s var(--ease);
+}
+.btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.25); transform: translateY(-1px); }
+
+/* ─── Trust Bar ─── */
+.trust {
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 2rem clamp(1.5rem, 4vw, 3rem);
+    background: var(--bg2);
+}
+.trust-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; align-items: center;
+}
+.trust-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; color: var(--text-dim); font-weight: 500;
+}
+.trust-item .dot { width: 6px; height: 6px; background: var(--gov); border-radius: 50%; box-shadow: 0 0 8px var(--gov); }
+
+/* ─── Sections ─── */
+section { padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 4vw, 3rem); }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 600; color: var(--accent);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+.section-title {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    max-width: 800px;
+}
+.section-sub {
+    font-size: 1.1rem; color: var(--text-dim);
+    max-width: 700px; margin-bottom: 3rem;
+}
+
+/* ─── Suite Grid ─── */
+.suite-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+.bot-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s var(--ease);
+    position: relative;
+    overflow: hidden;
+}
+.bot-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 0%, var(--accent-glow) 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+.bot-card:hover {
+    background: var(--glass-hover);
+    border-color: var(--glass-border-hover);
+    transform: translateY(-4px);
+}
+.bot-card:hover::before { opacity: 1; }
+.bot-status {
+    display: inline-block;
+    padding: 4px 10px; border-radius: 100px;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+.bot-status.live { background: var(--gov-soft); color: var(--gov); border: 1px solid rgba(34,197,94,0.25); }
+.bot-status.coming { background: rgba(251,191,36,0.12); color: var(--warn); border: 1px solid rgba(251,191,36,0.25); }
+.bot-name {
+    font-family: var(--display);
+    font-size: 1.6rem; font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+.bot-tagline {
+    font-size: 0.9rem; color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+.bot-desc {
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+.bot-features {
+    display: flex; flex-direction: column; gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.bot-feature {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 0.85rem; color: var(--text-dim);
+}
+.bot-feature::before {
+    content: '→'; color: var(--accent); flex-shrink: 0;
+    font-weight: 700;
+}
+.bot-pricing {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--glass-border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+.bot-pricing strong { color: var(--text); font-weight: 600; }
+
+/* ─── Why Section ─── */
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+.why-card {
+    padding: 2rem;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    transition: all 0.3s var(--ease);
+}
+.why-card:hover { background: var(--glass-hover); border-color: var(--glass-border-hover); }
+.why-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+    color: var(--accent);
+    font-family: var(--display);
+    font-weight: 700;
+}
+.why-title {
+    font-family: var(--display);
+    font-size: 1.15rem; font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+}
+.why-desc { color: var(--text-dim); font-size: 0.92rem; line-height: 1.6; }
+
+/* ─── Customer Type Section ─── */
+.audience {
+    background: var(--bg2);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+}
+.audience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+}
+.aud-card {
+    padding: 1.75rem;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    text-align: left;
+    transition: all 0.3s var(--ease);
+}
+.aud-card:hover { background: var(--glass-hover); border-color: var(--accent-border); }
+.aud-tag {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.75rem;
+}
+.aud-title {
+    font-family: var(--display);
+    font-size: 1.1rem; font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+.aud-desc { font-size: 0.88rem; color: var(--text-dim); margin-bottom: 1rem; }
+.aud-price { font-size: 0.85rem; color: var(--text); font-weight: 500; }
+.aud-price strong { color: var(--accent); }
+
+/* ─── How It Works ─── */
+.how-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+    counter-reset: step-counter;
+}
+.step {
+    position: relative;
+    padding: 2rem;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+}
+.step-num {
+    font-family: var(--display);
+    font-size: 3rem; font-weight: 700;
+    color: var(--accent);
+    line-height: 1; margin-bottom: 1rem;
+    opacity: 0.5;
+}
+.step-title {
+    font-family: var(--display);
+    font-size: 1.25rem; font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+.step-desc { color: var(--text-dim); font-size: 0.92rem; line-height: 1.6; }
+
+/* ─── Final CTA ─── */
+.final-cta {
+    text-align: center;
+    padding: clamp(5rem, 10vw, 8rem) clamp(1.5rem, 4vw, 3rem);
+    position: relative;
+    overflow: hidden;
+}
+.final-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(56,189,248,0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+.final-cta h2 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    max-width: 800px;
+    margin-left: auto; margin-right: auto;
+}
+.final-cta p {
+    font-size: 1.1rem; color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+}
+
+/* ─── Footer ─── */
+footer {
+    padding: 3rem clamp(1.5rem, 4vw, 3rem);
+    border-top: 1px solid var(--glass-border);
+    background: var(--bg2);
+}
+.footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
+}
+.footer-brand {
+    font-family: var(--display); font-weight: 700;
+    color: var(--text-dim); font-size: 0.9rem;
+}
+.footer-links {
+    display: flex; gap: 2rem;
+    font-size: 0.85rem;
+}
+.footer-links a {
+    color: var(--text-muted);
+    transition: color 0.25s;
+}
+.footer-links a:hover { color: var(--text); }
+
+/* ─── Mobile ─── */
+@media (max-width: 768px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .footer-inner { flex-direction: column; text-align: center; }
+}
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-brand">
+            <img src="logo_white.svg" alt="AutoMinds">
+            AutoMinds
+        </a>
+        <div class="nav-links">
+            <a href="/" >Home</a>
+            <a href="/ami" class="active">AMI</a>
+            <a href="/#services">Services</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/#contact" class="nav-cta">Talk to Us</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-eyebrow">Enterprise AI Suite — Now Available</div>
+        <h1>Five AI agents that <span class="accent">run your cloud</span> while you sleep.</h1>
+        <p class="hero-sub">AMI Suite is a family of enterprise AI agents for cloud cost, security, identity, infrastructure, and developer productivity. Native to Microsoft Teams. Read-only by design. FedRAMP-aligned. From AutoMinds.</p>
+        <div class="hero-actions">
+            <a href="#contact" class="btn-main">Book an Enterprise Demo</a>
+            <a href="#suite" class="btn-ghost">See the Suite</a>
+        </div>
+    </div>
+</section>
+
+<!-- Trust bar -->
+<div class="trust">
+    <div class="trust-inner">
+        <div class="trust-item"><span class="dot"></span> Read-only by architectural design</div>
+        <div class="trust-item"><span class="dot"></span> Government Mode prompt-injection defense</div>
+        <div class="trust-item"><span class="dot"></span> Tamper-resistant audit logging</div>
+        <div class="trust-item"><span class="dot"></span> OIDC federation, no long-lived credentials</div>
+        <div class="trust-item"><span class="dot"></span> AWS Bedrock + Azure GovCloud ready</div>
+    </div>
+</div>
+
+<!-- The Suite -->
+<section id="suite">
+    <div class="section-inner">
+        <div class="section-eyebrow">The Suite</div>
+        <h2 class="section-title">One platform. Five specialized agents. Built to compose.</h2>
+        <p class="section-sub">Each agent solves a distinct enterprise problem. Bundle two or more for unified intelligence across cost, security, identity, and developer experience — managed through one orchestrator.</p>
+
+        <div class="suite-grid">
+
+            <!-- Insight -->
+            <div class="bot-card">
+                <span class="bot-status live">Live Now</span>
+                <h3 class="bot-name">AMI Insight</h3>
+                <p class="bot-tagline">Cloud cost, identity, and resource intelligence</p>
+                <p class="bot-desc">Read-only intelligence agent that answers cloud questions in plain English. Cost breakdowns, RBAC analysis, dormant admin detection, daily Morning Brief.</p>
+                <div class="bot-features">
+                    <div class="bot-feature">Real-time cost analysis across AWS + Azure</div>
+                    <div class="bot-feature">Microsoft Graph identity audit (User.Read.All, Directory.Read.All)</div>
+                    <div class="bot-feature">"Subconscious" 24/7 background scanner</div>
+                    <div class="bot-feature">Daily Morning Brief composite report</div>
+                </div>
+                <div class="bot-pricing"><strong>From $1,500/mo</strong> commercial · Federal $200K-$800K/yr</div>
+            </div>
+
+            <!-- Sentinel -->
+            <div class="bot-card">
+                <span class="bot-status coming">Q3 2026</span>
+                <h3 class="bot-name">AMI Sentinel</h3>
+                <p class="bot-tagline">Security operations and compliance monitoring</p>
+                <p class="bot-desc">Active threat hunting, IAM hardening, and compliance posture monitoring. Auto-generates auditor-ready evidence packages.</p>
+                <div class="bot-features">
+                    <div class="bot-feature">Proprietary Threat Pattern Library</div>
+                    <div class="bot-feature">Compliance Mapper: SOC 2 / FedRAMP / HIPAA / CJIS</div>
+                    <div class="bot-feature">Evidence Bundle Generator (saves $50-200K per audit)</div>
+                    <div class="bot-feature">Continuous Compliance Posture Score</div>
+                </div>
+                <div class="bot-pricing"><strong>From $4,000/mo</strong> commercial · Federal $500K-$3M/yr</div>
+            </div>
+
+            <!-- Forge -->
+            <div class="bot-card">
+                <span class="bot-status coming">Q4 2026</span>
+                <h3 class="bot-name">AMI Forge</h3>
+                <p class="bot-tagline">Infrastructure automation with approval gates</p>
+                <p class="bot-desc">Goes beyond reading to acting. Right-sizes resources and enforces policies — every change AI-proposed, human-approved, audit-logged.</p>
+                <div class="bot-features">
+                    <div class="bot-feature">Three-Stage Authorization Pattern (proprietary)</div>
+                    <div class="bot-feature">Drift Detection Loop with auto-remediation</div>
+                    <div class="bot-feature">Cost-as-Code Policy Engine</div>
+                    <div class="bot-feature">Multi-Cloud Unified IaC Translator</div>
+                </div>
+                <div class="bot-pricing"><strong>From $3,000/mo</strong> commercial · Federal $300K-$1.2M/yr</div>
+            </div>
+
+            <!-- Build -->
+            <div class="bot-card">
+                <span class="bot-status coming">2027</span>
+                <h3 class="bot-name">AMI Build</h3>
+                <p class="bot-tagline">AI pair-programmer for enterprise dev teams</p>
+                <p class="bot-desc">Codebase-aware coding assistant. Security-first generation. License-aware. Federal-Compliant Code Path for cleared environments.</p>
+                <div class="bot-features">
+                    <div class="bot-feature">Codebase Pattern Learner (matches team style)</div>
+                    <div class="bot-feature">Security-First Generator (OWASP + CVE awareness)</div>
+                    <div class="bot-feature">Architecture review on every PR</div>
+                    <div class="bot-feature">Federal-Compliant Code Path (Bedrock-only)</div>
+                </div>
+                <div class="bot-pricing"><strong>From $39/seat/mo</strong> · Volume discounts at 100+ seats</div>
+            </div>
+
+            <!-- Conductor -->
+            <div class="bot-card">
+                <span class="bot-status coming">2027</span>
+                <h3 class="bot-name">AMI Conductor</h3>
+                <p class="bot-tagline">Multi-agent orchestration layer</p>
+                <p class="bot-desc">When you run two or more agents, Conductor routes requests, prevents conflicts, and produces unified executive reporting across the suite.</p>
+                <div class="bot-features">
+                    <div class="bot-feature">Cross-Bot Knowledge Graph</div>
+                    <div class="bot-feature">Multi-Bot Orchestration DSL</div>
+                    <div class="bot-feature">Unified audit trail across all agents</div>
+                    <div class="bot-feature">Premium executive Brief format</div>
+                </div>
+                <div class="bot-pricing"><strong>+$5,000/mo</strong> add-on (requires 2+ agents)</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Why AMI -->
+<section>
+    <div class="section-inner">
+        <div class="section-eyebrow">Why Customers Choose AMI</div>
+        <h2 class="section-title">Built for enterprise. Hardened for government.</h2>
+        <p class="section-sub">The AMI Suite isn't a wrapper around ChatGPT. It's a multi-agent system with proprietary architecture, governance protocols, and security controls — purpose-built for environments where trust matters.</p>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <div class="why-icon">RO</div>
+                <h3 class="why-title">Read-only by design</h3>
+                <p class="why-desc">Three independent enforcement layers prevent destructive actions, regardless of how queries are phrased. Your IT team can verify the bot cannot delete, modify, or escalate.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">GM</div>
+                <h3 class="why-title">Government Mode</h3>
+                <p class="why-desc">Pre-compiled regex patterns detect and block prompt-injection attacks. Every detection is logged with severity classification. Built-in, not bolted-on.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">AL</div>
+                <h3 class="why-title">Tamper-resistant audit log</h3>
+                <p class="why-desc">Every action recorded with cryptographic integrity. Maps to NIST 800-53, SOC 2, FedRAMP, FISMA, HIPAA, and CJIS audit requirements.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">ID</div>
+                <h3 class="why-title">OIDC federation</h3>
+                <p class="why-desc">No long-lived credentials. All cloud access via short-lived federated tokens. Customer can revoke at any time by removing the trust relationship.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">MC</div>
+                <h3 class="why-title">Multi-cloud, multi-account</h3>
+                <p class="why-desc">Single deployment scans hundreds of AWS accounts via STS federation, Azure subscriptions via Management Group RBAC, and GovCloud regions natively.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">FR</div>
+                <h3 class="why-title">FedRAMP-aligned</h3>
+                <p class="why-desc">LLM via AWS Bedrock + Claude (FedRAMP authorized). Architecture supports GovCloud and air-gapped deployments. Full compliance mapping available under NDA.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- For Whom -->
+<section class="audience">
+    <div class="section-inner">
+        <div class="section-eyebrow">Who's it for</div>
+        <h2 class="section-title">Same platform. Different deployment topologies.</h2>
+        <p class="section-sub">From self-serve commercial install to air-gapped federal deployment, AMI scales to meet customer security and compliance requirements.</p>
+
+        <div class="audience-grid">
+
+            <div class="aud-card">
+                <div class="aud-tag">Commercial SMB</div>
+                <h3 class="aud-title">Self-Serve via AppSource</h3>
+                <p class="aud-desc">One-click install from the Microsoft Teams app store. Credit card billing. Live in 1–3 days.</p>
+                <p class="aud-price"><strong>$1,500–$5,000/mo</strong> per tenant</p>
+            </div>
+
+            <div class="aud-card">
+                <div class="aud-tag">Mid-Market & Enterprise</div>
+                <h3 class="aud-title">Customer-Tenant Deployment</h3>
+                <p class="aud-desc">Bot deployed in your Azure tenant with brain on our infrastructure. Customer data stays with you.</p>
+                <p class="aud-price"><strong>$5,000–$35,000/mo</strong> + setup</p>
+            </div>
+
+            <div class="aud-card">
+                <div class="aud-tag">Healthcare & Finance</div>
+                <h3 class="aud-title">HIPAA / SOC 2 Tier</h3>
+                <p class="aud-desc">BAA available. Sentinel includes Compliance Mapper for SOC 2, HIPAA, CJIS evidence generation.</p>
+                <p class="aud-price"><strong>$15K–$50K/mo</strong> + compliance work</p>
+            </div>
+
+            <div class="aud-card">
+                <div class="aud-tag">State & Municipal</div>
+                <h3 class="aud-title">Government Cloud Tier</h3>
+                <p class="aud-desc">Deploy in your Azure tenant or GovCloud. Full compliance package. Procurement-friendly.</p>
+                <p class="aud-price"><strong>$75K–$300K/yr</strong> annual contracts</p>
+            </div>
+
+            <div class="aud-card">
+                <div class="aud-tag">Federal Civilian</div>
+                <h3 class="aud-title">GovCloud Deployment</h3>
+                <p class="aud-desc">Azure US Government Cloud + AWS GovCloud. FedRAMP-aligned. ATO support included.</p>
+                <p class="aud-price"><strong>$500K–$3M/yr</strong> multi-year contracts</p>
+            </div>
+
+            <div class="aud-card">
+                <div class="aud-tag">DoD & Intelligence</div>
+                <h3 class="aud-title">Air-Gapped Tier</h3>
+                <p class="aud-desc">Fully on-prem deployment. Local Llama 3.3 70B. Cleared personnel available. SCIF-compatible.</p>
+                <p class="aud-price"><strong>$2M+/yr</strong> contracts</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section>
+    <div class="section-inner">
+        <div class="section-eyebrow">How It Works</div>
+        <h2 class="section-title">From signature to insight in days, not months.</h2>
+
+        <div class="how-steps">
+            <div class="step">
+                <div class="step-num">01</div>
+                <h3 class="step-title">Connect</h3>
+                <p class="step-desc">Grant the bot read-only access to your AWS, Azure, and Microsoft Graph via OIDC federation. One-time setup, ~30 minutes.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">02</div>
+                <h3 class="step-title">Configure</h3>
+                <p class="step-desc">We tune the agents for your environment, compliance requirements, and reporting cadence. Your team trained in week one.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">03</div>
+                <h3 class="step-title">Operate</h3>
+                <p class="step-desc">Ask the bot anything in Teams. Daily Morning Brief auto-delivers. Subconscious scans 24/7. You get answers in 3 seconds.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta" id="contact">
+    <h2>Ready to see AMI on <span style="color: var(--accent);">your</span> cloud?</h2>
+    <p>30-minute live demo using your own Azure environment. No commitments. We connect the bot as a Reader and show you what it can do on your real data.</p>
+    <div class="hero-actions" style="justify-content: center;">
+        <a href="mailto:khalil@autominds.org?subject=AMI%20Suite%20Enterprise%20Demo" class="btn-main">Book a Demo</a>
+        <a href="/#contact" class="btn-ghost">General inquiries</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            AutoMinds — AMI is a proprietary AI suite of AutoMinds LLC
+        </div>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/ami">AMI</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/terms.html">Terms</a>
+            <a href="mailto:khalil@autominds.org">Contact</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
