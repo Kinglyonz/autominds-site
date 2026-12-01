@@ -24,6 +24,15 @@ h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.hero-compact { grid-template-columns: 1fr; padding-block: clamp(36px, 6vw, 72px) clamp(8px, 2vw, 16px); }
+.hero-compact .copy { max-width: 760px; }
+.sw { padding-top: clamp(24px, 4vw, 48px); }
+
+/* Features: a plain grid with top rules, no cards */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px 36px; margin-top: 28px; }
+.features > div { padding-top: 16px; border-top: 1px solid var(--edge); }
+.features h3 { font-size: 1.25rem; letter-spacing: -.02em; }
+.features p { margin: 0; font-size: 1rem; }
 .text-link { font-weight: 700; color: var(--blue); }
 
 /* A tinted block instead of a side stripe. */
