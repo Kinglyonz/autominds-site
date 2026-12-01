@@ -1,5 +1,10 @@
-// Vercel serverless proxy — forwards contact form to VPS backend
-const VPS_URL = 'http://178.156.253.35';
+// Contact form and SayWel pilot sign-ups: spam checks here, then delivery by email.
+// The VPS that used to receive these (178.156.253.35) stopped answering (no SSH since 2026-10-20, no web ports
+// on 2026-12-01). Delivery now goes through FormSubmit to the AutoMinds inbox: no account, no key. The inbox
+// activates it once (FormSubmit emails an "Activate Form" link on the first submission). Until then, and on any
+// failure, this returns 502 and the page offers a prefilled email instead, so no request is lost.
+const INBOX = 'admin@autominds.org';
+const FORMSUBMIT = `https://formsubmit.co/ajax/${INBOX}`;
 
 // ── Simple in-memory rate limiter (resets on cold start, still catches bursts) ──
 const rateMap = new Map();
@@ -74,16 +79,25 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true }); // silently drop
   }
 
-  // ── Forward clean data to VPS (strip honeypot/timing fields) ──
+  // ── Deliver clean data by email (honeypot and timing fields stripped) ──
   try {
-    const upstream = await fetch(`${VPS_URL}/api/contact`, {
+    const upstream = await fetch(FORMSUBMIT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, subject, message }),
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json',
+                 Origin: 'https://autominds.org', Referer: 'https://autominds.org/' },
+      body: JSON.stringify({ name, email, _replyto: email, _subject: subject || 'Website contact',
+                             message, _template: 'table', _captcha: 'false' }),
+      signal: AbortSignal.timeout(12000),
     });
-    const data = await upstream.json();
-    return res.status(upstream.status).json(data);
+    const data = await upstream.json().catch(() => ({}));
+    if (!upstream.ok || String(data.success) !== 'true') {
+      // Not activated yet, or FormSubmit refused it: say so, and the page offers email instead.
+      console.error('[contact] delivery not confirmed:', upstream.status, String(data.message || '').slice(0, 160));
+      return res.status(502).json({ error: 'Delivery not confirmed' });
+    }
+    return res.status(200).json({ ok: true });
   } catch (err) {
-    return res.status(502).json({ error: 'Backend unreachable' });
+    console.error('[contact] delivery failed:', err.name);
+    return res.status(502).json({ error: 'Delivery failed' });
   }
 };
