@@ -3,45 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SayWel is a Mac app that surfaces talking points from your own files during meetings, classes, and interview practice.">
-<title>SayWel for Mac | AutoMinds</title>
-<style>
-:root{color-scheme:dark;--bg:#111214;--ink:#f2f3f5;--muted:#b7bdc7;--line:#32353d;--blue:#a9c9ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
-a{color:var(--blue);text-underline-offset:.23em}a:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
-main,header,footer{max-width:1150px;margin:auto;padding-inline:clamp(20px,5vw,64px)}
-header{height:74px;display:flex;align-items:center;border-bottom:1px solid var(--line)}header a{color:var(--ink);font-weight:700;text-decoration:none}
-.hero{display:grid;grid-template-columns:1fr 1.03fr;gap:clamp(24px,6vw,78px);align-items:center;padding-block:clamp(44px,8vw,104px)}
-h1,h2{line-height:1.08;letter-spacing:-.045em;margin:0 0 .42em}h1{font-size:clamp(42px,6vw,80px)}h2{font-size:clamp(28px,4vw,44px)}
-p{margin:0 0 1.2em;color:var(--muted)}.brand{font-weight:700;color:var(--blue);margin-bottom:.6em}
-.cta{display:inline-flex;justify-content:center;padding:12px 19px;border-radius:8px;background:var(--blue);color:#102342;text-decoration:none;font-weight:750}.cta:hover{background:#d2e3ff}
-figure{margin:0}img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}figcaption{font-size:14px;color:var(--muted);margin-top:8px}
-.note{font-size:15px;margin-top:12px;max-width:39ch}.detail{border-top:1px solid var(--line);padding-block:40px;max-width:68ch}
-ol{padding-left:1.35em}li{margin-bottom:.55em}footer{padding-block:24px;color:var(--muted);border-top:1px solid var(--line)}
-@media(max-width:760px){.hero{grid-template-columns:1fr}} 
-</style>
+<meta name="description" content="SayWel for Mac and Windows puts document-grounded cues on screen during meetings, classes, and interview practice.">
+<title>SayWel for Mac and Windows | AutoMinds</title>
+<link rel="stylesheet" href="assets/saywel/page.css">
 </head>
 <body>
-<header><a href="/">AutoMinds</a></header>
+<header class="nav">
+  <a href="/" class="parent">AutoMinds</a>
+  <nav aria-label="SayWel sections"><a href="#features">Features</a><a href="#compatibility">Compatibility</a><a class="nav-cta" href="#access">Get SayWel</a></nav>
+</header>
 <main>
-<section class="hero">
-<div>
-<p class="brand">SayWel for Mac</p>
-<h1>Find the right words while you’re still on the call.</h1>
-<p>Bring your meeting notes, slides, or résumé. SayWel listens with permission and puts relevant talking points on screen as the conversation happens.</p>
-<a class="cta" href="https://buy.stripe.com/aFa00l8drcy0dx6c1157W0j">Business founding plan · $39/month</a>
-<p class="note">Mac only. Your AI provider bills you separately. We email setup and access after confirming payment.</p>
-</div>
-<figure><img src="assets/saywel/overlay.png" width="1152" height="1168" alt="SayWel overlay showing a sample meeting question, an answer, a source cue and a follow-up question."><figcaption>SayWel’s Mac window with sample meeting content.</figcaption></figure>
-</section>
-<section class="detail">
-<h2>From your files to a cue you can use</h2>
-<ol><li>Import the material you want to reference, such as a text PDF, Word document, or a slide deck.</li><li>Choose Meeting, Class, or Interview Practice. With everyone’s agreement, start listening and select the audio source.</li><li>Review the question as SayWel surfaces an answer, supporting material, and a possible follow-up.</li></ol>
-</section>
-<section class="detail">
-<h2>What you’ll need</h2>
-<p>macOS 15 or later, Python 3.12, Node.js with npm, internet access, and an Anthropic, OpenAI, or Google Gemini API key. We’ll email install instructions and a private SayWel access code.</p>
-</section>
+  <section class="hero">
+    <div class="copy">
+      <p class="product">SayWel <span>for Mac and Windows</span></p>
+      <h1>Stay in the conversation.</h1>
+      <p>Bring your meeting notes, slides, or résumé. SayWel puts a useful cue on screen while you’re still on the call.</p>
+      <a class="button" href="#access">Explore the founding plan</a>
+    </div>
+    <figure class="hero-image">
+      <img src="assets/saywel/overlay.png" width="1152" height="1170" alt="SayWel dark overlay showing a meeting question, suggested answer, supporting cue and follow-up question">
+      <figcaption>Native Mac window with sample meeting content.</figcaption>
+    </figure>
+  </section>
+
+  <section class="paper" id="features">
+    <div class="section-inner">
+      <div class="feature-head"><h2>Your files.<br>The right cue.</h2><p>Import a PDF with selectable text, Word document, slides, or notes. SayWel can surface relevant excerpts alongside suggested talking points when a question comes up.</p></div>
+      <div class="modes">
+        <article><h3>Meetings</h3><p>Bring the agenda and client documents. Keep reference files organized by client, or start a quick meeting.</p></article>
+        <article><h3>Class</h3><p>Load a chapter or slide deck before class so you can refer back to the material when a question comes up.</p></article>
+        <article><h3>Interview practice</h3><p>Rehearse with your résumé and a job description. Pull up a specific project or example you can explain in your own words.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-inner appearance">
+    <div><h2>Readable over your call.</h2><p>A translucent overlay keeps the call visible behind it. Solid response cards keep the text readable. Choose Focus or Wide, Light or Dark, and set colors for answers, definitions, source cues, and follow-up questions.</p></div>
+    <figure><img src="assets/saywel/overlay-light.png" width="1152" height="1170" loading="lazy" alt="SayWel light mode with the question at the top and section labels above each card"><figcaption>Light mode with the same sample question.</figcaption></figure>
+  </section>
+
+  <section class="paper" id="compatibility">
+    <div class="section-inner">
+      <div class="feature-head"><h2>Mac and Windows.</h2><p>Use SayWel with an Anthropic, OpenAI, or Google Gemini API key. Your AI provider bills you separately. Start listening once everyone agrees to audio assistance.</p></div>
+      <div class="platforms">
+        <article><h3>macOS</h3><p>macOS 15 or later, Python 3.12, and Node.js with npm. Choose the app playing your call in the system sharing picker.</p></article>
+        <article><h3>Windows</h3><p>Windows 10 or 11, 64-bit. SayWel listens to the Windows audio output. Confirm current installer availability before purchase.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-inner access" id="access">
+    <h2>Business Founding Plan</h2>
+    <p class="price">$39 <span>per month</span></p>
+    <p>We email the download and your private access code after confirming payment.</p>
+    <a class="button" href="https://buy.stripe.com/aFa00l8drcy0dx6c1157W0j">Continue to checkout</a>
+  </section>
 </main>
 <footer><a href="/">AutoMinds</a></footer>
 </body>
