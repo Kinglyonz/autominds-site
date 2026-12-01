@@ -10,15 +10,15 @@
 <body>
 <header class="nav">
   <a href="/" class="parent">AutoMinds</a>
-  <nav aria-label="SayWel sections"><a href="#features">Features</a><a href="#compatibility">Compatibility</a><a class="nav-cta" href="#access">Get SayWel</a></nav>
+  <nav aria-label="SayWel sections"><a href="#demo">Try the cues</a><a href="#compatibility">Compatibility</a><a class="nav-cta" href="#access">Get SayWel</a></nav>
 </header>
 <main>
   <section class="hero">
     <div class="copy">
       <p class="product">SayWel <span>for Mac and Windows</span></p>
-      <h1>Stay in the conversation.</h1>
-      <p>Bring your meeting notes, slides, or résumé. SayWel puts a useful cue on screen while you’re still on the call.</p>
-      <a class="button" href="#access">Explore the founding plan</a>
+      <h1>You know the work.<br>Find the words.</h1>
+      <p>When a question catches you off guard, SayWel can surface a cue from your notes, slides, or résumé so you can answer in your own words.</p>
+      <a class="button" href="#demo">Try a sample question</a>
     </div>
     <figure class="hero-image">
       <img src="assets/saywel/overlay.png" width="1152" height="1170" alt="SayWel dark overlay showing a meeting question, suggested answer, supporting cue and follow-up question">
@@ -26,19 +26,35 @@
     </figure>
   </section>
 
-  <section class="paper" id="features">
+  <section class="paper" id="demo">
     <div class="section-inner">
-      <div class="feature-head"><h2>Your files.<br>The right cue.</h2><p>Import a PDF with selectable text, Word document, slides, or notes. SayWel can surface relevant excerpts alongside suggested talking points when a question comes up.</p></div>
-      <div class="modes">
-        <article><h3>Meetings</h3><p>Bring the agenda and client documents. Keep reference files organized by client, or start a quick meeting.</p></article>
-        <article><h3>Class</h3><p>Load a chapter or slide deck before class so you can refer back to the material when a question comes up.</p></article>
-        <article><h3>Interview practice</h3><p>Rehearse with your résumé and a job description. Pull up a specific project or example you can explain in your own words.</p></article>
+      <div class="feature-head"><h2>See what shows up<br>when they ask.</h2><p>Choose a sample question to see the kind of cue SayWel can pull from an uploaded file. These examples use fictional information.</p></div>
+      <div class="demo-modes" role="group" aria-label="Sample scenario">
+        <button type="button" data-example="interview" aria-pressed="true">Interview practice</button>
+        <button type="button" data-example="meeting" aria-pressed="false">Client meeting</button>
+        <button type="button" data-example="classroom" aria-pressed="false">Class</button>
+      </div>
+      <div class="demo" aria-live="polite">
+        <div class="demo-question"><span>Question</span><h3 id="demo-question">Tell me about a time a project fell behind.</h3></div>
+        <div class="demo-results">
+          <div><span>Suggested cue</span><p id="demo-cue">Start with the delayed analytics launch. Explain how you reduced the scope and protected the work that mattered most.</p></div>
+          <div><span>From your file</span><p id="demo-source">Prioritized three launch metrics and moved lower-priority reports to the next sprint.</p><cite id="demo-file">Sample résumé · Analytics capstone</cite></div>
+        </div>
       </div>
     </div>
   </section>
 
+  <section class="section-inner use-cases" id="features">
+    <div class="feature-head"><h2>Bring the material<br>you already use.</h2><p>Import PDFs with selectable text, Word documents, slides, or notes. Start with the files that hold the details you’re most likely to need.</p></div>
+    <div class="modes">
+      <article><h3>Practice for the follow-up.</h3><p>Bring a résumé and job description to a mock interview. When you blank on an example, use a real project as your starting point and answer out loud.</p></article>
+      <article><h3>Keep each client straight.</h3><p>Pick a client workspace with its own files, or start a quick meeting. Hold the cue you’re using while the next question stays in history.</p></article>
+      <article><h3>Stay with the class.</h3><p>Load the chapter or the deck before a session. Pull up a relevant detail when someone raises a question you didn’t plan for.</p></article>
+    </div>
+  </section>
+
   <section class="section-inner appearance">
-    <div><h2>Readable over your call.</h2><p>A translucent overlay keeps the call visible behind it. Solid response cards keep the text readable. Choose Focus or Wide, Light or Dark, and set colors for answers, definitions, source cues, and follow-up questions.</p></div>
+    <div><h2>Readable over your call.</h2><p>Glance at the cue while you’re still on the call. The question stays at the top, with separate cards for the answer and follow-up. Choose Focus or Wide, Light or Dark, and your own response colors.</p></div>
     <figure><img src="assets/saywel/overlay-light.png" width="1152" height="1170" loading="lazy" alt="SayWel light mode with the question at the top and section labels above each card"><figcaption>Light mode with the same sample question.</figcaption></figure>
   </section>
 
@@ -55,10 +71,11 @@
   <section class="section-inner access" id="access">
     <h2>Business Founding Plan</h2>
     <p class="price">$39 <span>per month</span></p>
-    <p>We email the download and your private access code after confirming payment.</p>
+    <p>For coaches, instructors, and small teams. We email the download and your private access code after confirming payment.</p>
     <a class="button" href="https://buy.stripe.com/aFa00l8drcy0dx6c1157W0j">Continue to checkout</a>
   </section>
 </main>
 <footer><a href="/">AutoMinds</a></footer>
+<script src="assets/saywel/demo.js" defer></script>
 </body>
 </html>
