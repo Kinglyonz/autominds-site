@@ -155,3 +155,37 @@
   .sw-island[data-state="listening"] .sw-dots i { animation: none; height: 10px; }
   .sw-island { transition: none; }
 }
+
+/* v2 layout (Khalil, 12-01): the call stays visible. The people sit in a strip along the bottom with their names,
+   a ring and a "Speaking" badge on whoever is talking; SayWel stays at the top and scrolls inside itself. */
+.sw-screen { min-height: 730px; padding: 22px 18px 0; display: flex; flex-direction: column; }
+.sw-webcam { display: none; }
+.sw-island { order: 1; width: min(100%, 540px); max-height: 440px; display: flex; flex-direction: column; flex: none; }
+.sw-island[data-layout="wide"] { width: min(100%, 900px); }
+.sw-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.sw-tiles { position: relative; inset: auto; z-index: 1; order: 2; margin-top: auto; height: 250px; padding: 14px 0 16px; grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 14px; }
+.sw-face { width: 76px; }
+.sw-name { font-size: .9rem; }
+.sw-tile.speaking::after { content: "Speaking"; position: absolute; top: 12px; left: 12px; padding: 3px 10px; border-radius: 8px;
+  background: rgba(48, 209, 88, .2); color: #7ef0a0; font: 700 .78rem/1.3 var(--ui); }
+.sw-caption { bottom: 46px; width: min(92%, 460px); font-size: .9rem; }
+.sw-asker { display: block; margin-bottom: 2px; font: 700 12px/1.3 var(--ui); color: #7ef0a0; }
+.sw-asker:empty { display: none; }
+.sw-island[data-theme="light"] .sw-asker { color: #1a7f37; }
+@media (max-width: 560px) {
+  .sw-screen { min-height: 660px; padding: 12px 8px 0; }
+  .sw-island { max-height: 420px; }
+  .sw-tiles { height: 190px; gap: 8px; }
+  .sw-face { width: 54px; }
+  .sw-caption { bottom: 40px; font-size: .8rem; }
+}/* v2: tighter lines so a full answer fits without scrolling, the Answer always in view */
+.sw-body { gap: 8px; padding: 0 12px 12px; }
+.sw-main, .sw-side { gap: 6px; }
+.sw-cue { gap: 3px; }
+.sw-tag { font-size: 11.5px; }
+.sw-text { padding: 7px 12px; font-size: 14.5px; border-radius: 12px; }
+.sw-lead .sw-text { padding: 10px 14px; font-size: clamp(17px, 1.8vw, 21px); }
+[data-color="source"] .sw-text, [data-color="ask"] .sw-text { font-size: 14px; }
+[data-color="definition"] .sw-text, [data-color="gap"] .sw-text { font-size: 13.5px; }
+.sw-island { max-height: 480px; }.sw-island { max-height: 510px; }
+.sw-screen { min-height: 760px; }

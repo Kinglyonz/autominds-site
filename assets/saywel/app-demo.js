@@ -123,6 +123,7 @@
   const state = { mode: "interview", index: 0, run: 0, theme: "dark", layout: "focus", n: 1 };
 
   // ---- the parts of the page this drives
+  const asker = $(".sw-asker");
   const tabs = $(".sw-tabs"), chips = $(".sw-chips"), island = $(".sw-island"), qtext = $(".sw-q"), qnum = $(".sw-qnum"),
         status = $(".sw-status"), body = $(".sw-body"), hold = $(".sw-hold"), menu = $(".sw-menu"), menuBtn = $(".sw-more"),
         who = $(".sw-who"), tip = $(".sw-tip"), files = $(".sw-files"), tiles = root.querySelectorAll(".sw-tile");
@@ -206,6 +207,7 @@
     island.dataset.state = "listening";
     status.textContent = m.quiz ? "Asking from your notes" : "Listening";
     qtext.textContent = "";
+    asker.textContent = m.quiz ? "Quiz me, from your notes" : m.call[0].name + " asks";
     // The other person speaks (the quiz speaks for itself): their tile lights up and their words appear as
     // captions, and SayWel's bar fills in the question at the same time.
     const speaker = m.quiz ? null : tiles[0], you = tiles[1];
