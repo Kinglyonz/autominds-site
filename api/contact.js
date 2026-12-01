@@ -87,7 +87,7 @@ module.exports = async function handler(req, res) {
                  Origin: 'https://autominds.org', Referer: 'https://autominds.org/' },
       body: JSON.stringify({ name, email, _replyto: email, _subject: subject || 'Website contact',
                              message, _template: 'table', _captcha: 'false' }),
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(25000),       // FormSubmit can be slow; vercel.json allows this function 30 s
     });
     const data = await upstream.json().catch(() => ({}));
     if (!upstream.ok || String(data.success) !== 'true') {
