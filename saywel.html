@@ -10,7 +10,7 @@
 <body>
 <header class="nav">
   <a href="/" class="parent">AutoMinds</a>
-  <nav aria-label="SayWel sections"><a href="#demo">Watch the demo</a><a href="#compatibility">Compatibility</a><a class="nav-cta" href="#access">Get SayWel</a></nav>
+  <nav aria-label="SayWel sections"><a href="#features">Who it’s for</a><a href="#demo">Watch the demo</a><a href="#compatibility">Compatibility</a><a class="nav-cta" href="#access">Get SayWel</a></nav>
 </header>
 <main>
   <section class="hero">
@@ -52,17 +52,57 @@
   </section>
 
   <section class="section-inner use-cases" id="features">
-    <div class="feature-head"><h2>Bring the material<br>you already use.</h2><p>Import PDFs with selectable text, Word documents, slides, or notes. Start with the files that hold the details you’re most likely to need.</p></div>
-    <div class="modes">
-      <article><h3>Practice for the follow-up.</h3><p>Bring a résumé and job description to a mock interview. When you blank on an example, use a real project as your starting point and answer out loud.</p></article>
-      <article><h3>Keep each client straight.</h3><p>Pick a client workspace with its own files, or start a quick meeting. Hold the cue you’re using while the next question stays in history.</p></article>
-      <article><h3>Stay with the class.</h3><p>Load the chapter or the deck before a session. Pull up a relevant detail when someone raises a question you didn’t plan for.</p></article>
+    <h2>What are you getting ready for?</h2>
+    <div class="audience-tabs" id="audience-tabs" aria-label="Choose how you use SayWel" hidden>
+      <button id="tab-college" data-audience="college" type="button">College student</button>
+      <button id="tab-teacher" data-audience="teacher" type="button">Teacher</button>
+      <button id="tab-consultant" data-audience="consultant" type="button">Business consultant</button>
+      <button id="tab-student" data-audience="student" type="button">Student</button>
     </div>
-  </section>
 
-  <section class="section-inner appearance workspace-feature">
-    <div><h2>One workspace<br>for each client.</h2><p>Keep each client’s default agenda and reference files together. Pick the workspace before the call, or start a quick meeting when you don’t need a saved profile.</p></div>
-    <figure><img src="assets/saywel/SayWel-client-workspace-capture.png" width="1160" height="936" loading="lazy" alt="The SayWel meeting workspace screen with the fictional Northstar Labs profile and its default agenda."><figcaption>Actual client workspace with sample data.</figcaption></figure>
+    <article class="audience-panel" id="audience-college" data-panel="college">
+      <div class="audience-copy">
+        <h3>Get ready for the internship interview.</h3>
+        <p>Your capstone, part-time job, or club project counts. Bring your résumé and the job description to a mock interview. When someone asks for a specific example, SayWel can surface a detail from your experience. Practice saying it out loud in your own words.</p>
+        <div class="audience-tip"><strong>Try this today</strong><p>Pick one project. Write down what was at stake, what you did, and what changed. Rehearse it with a friend, then ask them to throw you a follow-up you didn’t prepare for.</p></div>
+        <a class="audience-link" href="#demo">Watch a recorded interview example</a>
+      </div>
+      <figure><img src="assets/saywel/SayWel-scale-capture.png" width="1148" height="470" loading="lazy" alt="SayWel showing a spoken interview question and the résumé excerpt it retrieved."><figcaption>Actual Mac capture from a mock technical interview.</figcaption></figure>
+    </article>
+
+    <article class="audience-panel" id="audience-teacher" data-panel="teacher">
+      <div class="audience-copy">
+        <h3>Answer the question you didn’t plan for.</h3>
+        <p>Bring the slides or the chapter you’re teaching. When a student asks why something happens, Class mode can surface a relevant detail from the material while you keep the discussion going.</p>
+        <div class="audience-tip"><strong>Try this today</strong><p>Pick the slide that generates the most questions. Write one everyday example and one follow-up that lets students explain the idea back to you.</p></div>
+      </div>
+      <div class="audience-example">
+        <span>Illustrative class example</span>
+        <dl><dt>A student asks</dt><dd>“Why does a wet shirt feel colder when it dries?”</dd><dt>From the lesson notes</dt><dd>Evaporation carries away higher-energy water molecules.</dd><dt>Ask the class</dt><dd>“How would a fan change what you feel?”</dd></dl>
+      </div>
+    </article>
+
+    <article class="audience-panel" id="audience-consultant" data-panel="consultant">
+      <div class="audience-copy">
+        <h3>Find the detail while the client is still on the call.</h3>
+        <p>When the client asks what was agreed for phase two, open their workspace with its brief, agenda, and reference files. SayWel can surface a relevant cue while you’re talking. Hold it on screen if the next question comes in early.</p>
+        <div class="audience-tip"><strong>Try this today</strong><p>Give each client a one-page brief with decisions, owners, and dates. Open it before the call and use those details to check what you’re about to commit to.</p></div>
+        <a class="audience-link" href="#access">See the business founding plan</a>
+      </div>
+      <figure><img src="assets/saywel/SayWel-client-workspace-capture.png" width="1160" height="936" loading="lazy" alt="SayWel client workspace showing a saved client profile and its default agenda."><figcaption>Actual client workspace with sample data.</figcaption></figure>
+    </article>
+
+    <article class="audience-panel" id="audience-student" data-panel="student">
+      <div class="audience-copy">
+        <h3>Catch the part you missed.</h3>
+        <p>Bring your course notes to a study group or tutoring session. When someone uses a term you missed, Class mode can surface a definition or help you think of a question to ask next.</p>
+        <div class="audience-tip"><strong>Try this today</strong><p>Turn “I don’t get it” into one specific question. Ask for an example, then explain it back without looking at the notes.</p></div>
+      </div>
+      <div class="audience-example">
+        <span>Illustrative study-group example</span>
+        <dl><dt>The part you missed</dt><dd>“What is opportunity cost?”</dd><dt>From your course notes</dt><dd>The value of the best alternative you give up when you make a choice.</dd><dt>Ask next</dt><dd>“What am I giving up if I choose an extra shift instead of studying?”</dd></dl>
+      </div>
+    </article>
   </section>
 
   <section class="section-inner appearance">
@@ -89,5 +129,6 @@
 </main>
 <footer><a href="/">AutoMinds</a></footer>
 <script src="assets/saywel/demo.js" defer></script>
+<script src="assets/saywel/audiences.js" defer></script>
 </body>
 </html>
