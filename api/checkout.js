@@ -71,7 +71,7 @@ module.exports = async function handler(req, res) {
                 quantity: 1,
             }],
             success_url: `${origin}/success.html?session_id={CHECKOUT_SESSION_ID}`,
-            cancel_url: isOneTime ? `${origin}/preregister.html` : `${origin}/#pricing`,
+            cancel_url: isOneTime ? `${origin}/preregister.html` : `${origin}/services#pricing`,
             metadata: {
                 plan,
                 repo_url: repo_url || '',

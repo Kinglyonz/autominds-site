@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the SayWel pilot | AutoMinds</title>
+<meta name="description" content="Request a free SayWel pilot seat for Mac or Windows. Use it on real practice calls, classes and meetings, and tell us what to fix.">
+<link rel="canonical" href="https://autominds.org/pilot">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://autominds.org/pilot">
+<meta property="og:title" content="Join the SayWel pilot">
+<meta property="og:description" content="Free pilot seats for Mac and Windows.">
+<meta property="og:image" content="https://autominds.org/assets/saywel/SayWel-scale-capture.png">
+<link rel="icon" type="image/svg+xml" href="logo_white.svg">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MXPLFKDM');</script>
+<link rel="stylesheet" href="assets/saywel/page.css">
+<link rel="stylesheet" href="assets/saywel/store.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MXPLFKDM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="preview-bar" role="note" hidden>Preview build. Plans, prices and wording are drafts.</div>
+<header class="nav">
+  <a href="/" class="parent"><img src="logo_white.svg" alt="" width="22" height="22">AutoMinds</a>
+  <nav aria-label="Main"><a href="/#demo">Demo</a><a href="/#pricing">Pricing</a><a class="nav-cta" href="/pilot" aria-current="page">Join the pilot</a></nav>
+</header>
+<main class="section-inner form-page">
+  <div class="page-head">
+    <p class="product">SayWel <span>pilot</span></p>
+    <h1>Try SayWel on your real calls.</h1>
+    <p>Pilot seats are free. In return, tell us what helped and what got in the way.</p>
+    <p>What you’ll need:</p>
+    <ul class="need">
+      <li>A Mac with macOS 15 or later, or a Windows 11 PC</li>
+      <li>An Anthropic API key (we can help you get one)</li>
+      <li>Your résumé, notes or slides</li>
+    </ul>
+    <p class="plan-note" id="plan-note" hidden>Personal checkout isn’t open yet. Join the pilot and we’ll email you when it is.</p>
+  </div>
+
+  <div>
+    <form class="form" id="pilot-form" novalidate>
+      <div class="form-row">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="200" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+      </div>
+      <fieldset class="field">
+        <legend>Your computer</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="platform" value="Mac" required><span>Mac</span></label>
+          <label class="choice"><input type="radio" name="platform" value="Windows"><span>Windows</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="f-use">What will you use it for?</label>
+        <select id="f-use" name="use" required>
+          <option value="">Choose one</option>
+          <option>Interview practice</option>
+          <option>Teaching a class</option>
+          <option>Client meetings</option>
+          <option>Studying</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <fieldset class="field">
+        <legend>Do you have an Anthropic API key?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="key" value="Yes" required><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="key" value="Not yet"><span>Not yet</span></label>
+          <label class="choice"><input type="radio" name="key" value="I use OpenAI or Google"><span>I use OpenAI or Google</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="f-note">Anything we should know? <span class="hint">(optional)</span></label>
+        <textarea id="f-note" name="note" maxlength="1000"></textarea>
+      </div>
+      <input type="hidden" name="plan" value="">
+      <input type="hidden" name="_ts" value="">
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I’ll use SayWel only where AI help is allowed, and I’ll tell people on the call that I use AI notes.</span></label>
+      <p class="form-error" id="pilot-error" role="alert" hidden>That didn’t send. <a href="mailto:admin@autominds.org">Email your request instead</a>.</p>
+      <button class="button" type="submit">Request a pilot seat</button>
+      <p class="hint">We use these details only to run the pilot. <a href="privacy.html">Privacy</a></p>
+    </form>
+    <div class="form-status" id="pilot-done" tabindex="-1" role="status" hidden>
+      <h2>You’re on the list.</h2>
+      <p>We’ll email you when your pilot seat is ready, with your download link and your private access code.</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p>SayWel is made by AutoMinds LLC.</p>
+  <nav aria-label="Footer"><a href="/">SayWel</a><a href="/services">AI services</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:admin@autominds.org">Contact</a></nav>
+</footer>
+<script src="assets/saywel/store.js" defer></script>
+<script src="assets/saywel/pilot.js" defer></script>
+</body>
+</html>

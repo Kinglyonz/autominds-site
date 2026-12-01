@@ -2,6 +2,9 @@
     "version": 2,
     "cleanUrls": true,
     "trailingSlash": false,
+    "redirects": [
+        { "source": "/saywel", "destination": "/", "permanent": false }
+    ],
     "functions": {
         "api/email-proxy.js": { "maxDuration": 60 },
         "api/gmail-callback.js": { "maxDuration": 30 }
