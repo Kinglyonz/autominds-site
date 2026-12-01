@@ -1,31 +1,29 @@
-const examples = {
-  interview: {
-    question: "Tell me about a time a project fell behind.",
-    cue: "Start with the delayed analytics launch. Explain how you reduced the scope and protected the work that mattered most.",
-    source: "Prioritized three launch metrics and moved lower-priority reports to the next sprint.",
-    file: "Sample résumé · Analytics capstone",
+const captures = {
+  scale: {
+    alt: "SayWel showing a résumé excerpt about reducing deployment time from 20 minutes to 5 minutes.",
+    caption: "Asked how the candidate cut deployment time while keeping release checks. SayWel retrieved the résumé line about artifact caching and parallel tests.",
   },
-  meeting: {
-    question: "Can we launch the pilot next week?",
-    cue: "Yes. Start with the small group on Tuesday, then review their feedback on Friday.",
-    source: "Tuesday kickoff with the first group. Friday review before expanding the pilot.",
-    file: "Sample rollout brief · Pilot schedule",
+  rollback: {
+    alt: "SayWel showing the failed database migration question and a matching résumé excerpt.",
+    caption: "Asked how the candidate recovered a failed migration. SayWel retrieved the steps about pausing writes, restoring a verified snapshot, and reconciling record counts.",
   },
-  classroom: {
-    question: "Why did the sample get colder when the water evaporated?",
-    cue: "The faster-moving water molecules were more likely to escape. The average energy of the molecules left behind fell.",
-    source: "Evaporation removes higher-energy molecules from the liquid, lowering its average kinetic energy.",
-    file: "Sample science notes · Changes of state",
+  verify: {
+    alt: "SayWel showing an access controls question and a matching résumé excerpt.",
+    caption: "Asked how the candidate verified access controls. SayWel retrieved the line about allowed and denied requests by role and reviewing audit logs.",
   },
 };
 
-const buttons = document.querySelectorAll("[data-example]");
-for (const button of buttons) {
+const choices = document.querySelectorAll("[data-example]");
+const screenshot = document.getElementById("demo-screenshot");
+const caption = document.getElementById("demo-caption");
+
+for (const button of choices) {
   button.addEventListener("click", () => {
-    const example = examples[button.dataset.example];
-    for (const [field, value] of Object.entries(example)) {
-      document.getElementById("demo-" + field).textContent = value;
-    }
-    for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+    const key = button.dataset.example;
+    const capture = captures[key];
+    screenshot.src = "assets/saywel/SayWel-" + key + "-capture.png";
+    screenshot.alt = capture.alt;
+    caption.textContent = capture.caption;
+    for (const choice of choices) choice.setAttribute("aria-pressed", String(choice === button));
   });
 }

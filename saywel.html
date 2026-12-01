@@ -10,7 +10,7 @@
 <body>
 <header class="nav">
   <a href="/" class="parent">AutoMinds</a>
-  <nav aria-label="SayWel sections"><a href="#demo">Try the cues</a><a href="#compatibility">Compatibility</a><a class="nav-cta" href="#access">Get SayWel</a></nav>
+  <nav aria-label="SayWel sections"><a href="#demo">Watch the demo</a><a href="#compatibility">Compatibility</a><a class="nav-cta" href="#access">Get SayWel</a></nav>
 </header>
 <main>
   <section class="hero">
@@ -18,29 +18,36 @@
       <p class="product">SayWel <span>for Mac and Windows</span></p>
       <h1>You know the work.<br>Find the words.</h1>
       <p>When a question catches you off guard, SayWel can surface a cue from your notes, slides, or résumé so you can answer in your own words.</p>
-      <a class="button" href="#demo">Try a sample question</a>
+      <a class="button" href="#demo">Watch SayWel in action</a>
     </div>
     <figure class="hero-image">
-      <img src="assets/saywel/overlay.png" width="1152" height="1170" alt="SayWel dark overlay showing a meeting question, suggested answer, supporting cue and follow-up question">
-      <figcaption>Native Mac window with sample meeting content.</figcaption>
+      <img src="assets/saywel/SayWel-scale-capture.png" width="1148" height="470" alt="SayWel showing the exact deployment question and the matching résumé excerpt.">
+      <figcaption>Actual Mac capture using a fictional résumé.</figcaption>
     </figure>
   </section>
 
   <section class="paper" id="demo">
-    <div class="section-inner">
-      <div class="feature-head"><h2>When they ask,<br>here’s what you see.</h2><p>Choose a sample question to see the kind of cue SayWel can pull from an uploaded file. These examples use fictional information.</p></div>
-      <div class="demo-modes" role="group" aria-label="Sample scenario">
-        <button type="button" data-example="interview" aria-pressed="true">Interview practice</button>
-        <button type="button" data-example="meeting" aria-pressed="false">Client meeting</button>
-        <button type="button" data-example="classroom" aria-pressed="false">Class</button>
-      </div>
-      <div class="demo" aria-live="polite">
-        <div class="demo-question"><span>Question</span><h3 id="demo-question">Tell me about a time a project fell behind.</h3></div>
-        <div class="demo-results">
-          <div><span>Suggested cue</span><p id="demo-cue">Start with the delayed analytics launch. Explain how you reduced the scope and protected the work that mattered most.</p></div>
-          <div><span>From your file</span><p id="demo-source">Prioritized three launch metrics and moved lower-priority reports to the next sprint.</p><cite id="demo-file">Sample résumé · Analytics capstone</cite></div>
+    <div class="section-inner demo-feature">
+      <div>
+        <h2>See the cue arrive.</h2>
+        <p>Three spoken technical questions. Three excerpts pulled from a fictional résumé in the real SayWel Mac app. The recording keeps the wait between question and cue.</p>
+        <div class="demo-modes" role="group" aria-label="Recorded question">
+          <button type="button" data-example="scale" aria-pressed="true">Release engineering</button>
+          <button type="button" data-example="rollback" aria-pressed="false">Incident recovery</button>
+          <button type="button" data-example="verify" aria-pressed="false">Access control</button>
         </div>
+        <figure class="recorded-cue">
+          <img id="demo-screenshot" src="assets/saywel/SayWel-scale-capture.png" width="1148" height="470" loading="lazy" alt="SayWel showing a résumé excerpt about reducing deployment time from 20 minutes to 5 minutes.">
+          <figcaption id="demo-caption" aria-live="polite">Asked how the candidate cut deployment time while keeping release checks. SayWel retrieved the résumé line about artifact caching and parallel tests.</figcaption>
+        </figure>
       </div>
+      <figure class="demo-video">
+        <video controls playsinline preload="none" width="1080" height="1920" poster="assets/saywel/SayWel-scale-capture.png" aria-label="SayWel technical interview product demo">
+          <source src="assets/saywel/SayWel-technical-interview-vertical.mp4" type="video/mp4">
+          <a href="assets/saywel/SayWel-technical-interview-vertical.mp4">Download the product demo</a>
+        </video>
+        <figcaption>31 seconds. Actual Mac app, synthetic spoken questions, fictional résumé.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -51,6 +58,11 @@
       <article><h3>Keep each client straight.</h3><p>Pick a client workspace with its own files, or start a quick meeting. Hold the cue you’re using while the next question stays in history.</p></article>
       <article><h3>Stay with the class.</h3><p>Load the chapter or the deck before a session. Pull up a relevant detail when someone raises a question you didn’t plan for.</p></article>
     </div>
+  </section>
+
+  <section class="section-inner appearance workspace-feature">
+    <div><h2>One workspace<br>for each client.</h2><p>Keep each client’s default agenda and reference files together. Pick the workspace before the call, or start a quick meeting when you don’t need a saved profile.</p></div>
+    <figure><img src="assets/saywel/SayWel-client-workspace-capture.png" width="1160" height="936" loading="lazy" alt="The SayWel meeting workspace screen with the fictional Northstar Labs profile and its default agenda."><figcaption>Actual client workspace with sample data.</figcaption></figure>
   </section>
 
   <section class="section-inner appearance">
