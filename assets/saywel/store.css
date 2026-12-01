@@ -28,6 +28,12 @@ p { text-wrap: pretty; }
 .hero-compact .copy { max-width: 760px; }
 .sw { padding-top: clamp(24px, 4vw, 48px); }
 
+/* See it on a call: the three ad videos, one player */
+.vids { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: clamp(24px, 6vw, 80px); align-items: center; }
+.vid { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; background: #0b0c10; border: 1px solid var(--edge); }
+.vid-caption { margin-top: 4px; }
+@media (max-width: 760px) { .vids { grid-template-columns: 1fr; } .vid { width: min(100%, 360px); margin-inline: auto; } }
+
 /* Features: a plain grid with top rules, no cards */
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px 36px; margin-top: 28px; }
 .features > div { padding-top: 16px; border-top: 1px solid var(--edge); }
