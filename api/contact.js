@@ -1,3 +1,6 @@
+// NOT USED by the pages since 2026-12-02: FormSubmit answers requests from Vercel's servers with 403, so the
+// pilot form (assets/saywel/pilot.js) and the services contact form now send from the browser to FormSubmit.
+// Kept so an old cached page still gets an answer.
 // Contact form and SayWel pilot sign-ups: spam checks here, then delivery by email.
 // The VPS that used to receive these (178.156.253.35) stopped answering (no SSH since 2026-10-20, no web ports
 // on 2026-12-01). Delivery now goes through FormSubmit to the AutoMinds inbox: no account, no key. The inbox

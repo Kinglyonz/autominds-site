@@ -874,11 +874,15 @@ document.getElementById('contact-form').addEventListener('submit', async (e) => 
     btn.textContent = 'Sending...';
     btn.disabled = true;
     try {
-        const r = await fetch('/api/contact', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data),
+        // Straight to FormSubmit from the browser: it refuses requests from Vercel's servers (2026-12-02).
+        const r = await fetch("https://formsubmit.co/ajax/7351a8293c37a8a4796399ff0b75ee6b", {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ name: data.name, email: data.email, _replyto: data.email,
+                                   _subject: data.subject || 'Website contact', message: data.message,
+                                   _template: 'table', _captcha: 'false' }),
         });
-        if (r.ok) {
+        const reply = await r.json().catch(() => ({}));
+        if (r.ok && String(reply.success) === 'true') {
             form.style.display = 'none';
             document.getElementById('contact-success').style.display = 'block';
         } else { throw new Error(); }

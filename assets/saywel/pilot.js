@@ -1,5 +1,7 @@
-// SayWel pilot sign-up. Sends through the site's existing /api/contact proxy (same spam checks as the
-// contact form), so it needs no new serverless function. On failure, offers a prefilled email instead.
+// SayWel pilot sign-up. Sent from the visitor's browser straight to FormSubmit, which emails it to the AutoMinds
+// inbox (the string below is FormSubmit's private alias for it). FormSubmit refuses requests from Vercel's servers
+// (403, found 2026-12-02), so the page sends it, not /api/contact. On failure, it offers a prefilled email instead.
+const PILOT_ENDPOINT = "https://formsubmit.co/ajax/7351a8293c37a8a4796399ff0b75ee6b";
 (function () {
   const form = document.getElementById("pilot-form");
   if (!form) return;
@@ -34,19 +36,21 @@
     button.disabled = true;
     button.textContent = "Sending...";
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(PILOT_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name: d.name.trim(),
           email: d.email.trim(),
-          subject: "SayWel pilot: " + d.platform,
+          _replyto: d.email.trim(),
+          _subject: "SayWel pilot: " + d.platform,
           message,
-          website: d.website,
-          _ts: d._ts,
+          _template: "table",
+          _captcha: "false",
         }),
       });
-      if (!response.ok) throw new Error("HTTP " + response.status);
+      const reply = await response.json().catch(() => ({}));
+      if (!response.ok || String(reply.success) !== "true") throw new Error("HTTP " + response.status);
       form.hidden = true;
       done.hidden = false;
       done.focus();
