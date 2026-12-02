@@ -1,4 +1,4 @@
-// "See it on a call": one player, three short videos (Interview, Meeting, Teacher). Nothing autoplays with sound.
+// "See it on a call": one player, three short videos (Interview, Meeting, Class). Nothing autoplays with sound.
 (function () {
   "use strict";
   const box = document.getElementById("sw-videos");

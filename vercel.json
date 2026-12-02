@@ -3,18 +3,35 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "redirects": [
-        { "source": "/saywel", "destination": "/", "permanent": false }
+        {
+            "source": "/:path*",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "www.autominds.org"
+                }
+            ],
+            "destination": "https://autominds.org/:path*",
+            "permanent": true
+        },
+        {
+            "source": "/saywel",
+            "destination": "/",
+            "permanent": false
+        }
     ],
     "functions": {
-        "api/email-proxy.js": { "maxDuration": 60 },
-        "api/contact.js": { "maxDuration": 30 },
-        "api/gmail-callback.js": { "maxDuration": 30 }
+        "api/email-proxy.js": {
+            "maxDuration": 60
+        },
+        "api/contact.js": {
+            "maxDuration": 30
+        },
+        "api/gmail-callback.js": {
+            "maxDuration": 30
+        }
     },
     "rewrites": [
-        {
-            "source": "/api/contact",
-            "destination": "http://178.156.253.35/api/contact"
-        },
         {
             "source": "/api/webhooks/resend",
             "destination": "http://178.156.253.35/api/webhooks/resend"

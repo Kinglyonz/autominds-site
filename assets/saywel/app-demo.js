@@ -67,7 +67,7 @@
       ],
     },
     class: {
-      tab: "Teacher", kind: "Class",
+      tab: "Class", kind: "Class",
       call: [{ name: "Students (24)", initials: "24" }, { name: "You", initials: "AT" }],
       files: "Intro to Networking · Module 4 slides · syllabus",
       who: "For teachers and trainers, in class or online.",
@@ -96,7 +96,7 @@
       ],
     },
     quiz: {
-      tab: "Student", kind: "Quiz me", quiz: true,
+      tab: "Quiz me", kind: "Quiz me", quiz: true,
       call: [{ name: "Study session", initials: "QZ" }, { name: "You", initials: "SL" }],
       files: "Biology notes · Chapter 7: Cells",
       who: "For students studying on their own.",

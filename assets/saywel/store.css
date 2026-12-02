@@ -9,15 +9,6 @@
   --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
 
-/* Preview notice: shown only off autominds.org (see store.js). */
-.preview-bar {
-  position: sticky; top: 0; z-index: 30;
-  padding: 8px 16px; text-align: center;
-  background: #f6d77a; color: #2a2108;
-  font-size: .875rem; font-weight: 650;
-}
-.preview-bar[hidden] { display: none; }
-
 .parent { display: inline-flex; align-items: center; gap: 9px; }
 .nav a[aria-current="page"] { text-decoration: underline; }
 h1, h2, h3 { text-wrap: balance; }
