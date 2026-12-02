@@ -9,11 +9,7 @@
   const label = button.textContent;
 
   const plan = new URLSearchParams(location.search).get("plan");
-  if (plan === "personal" || plan === "business") {
-    form.elements.plan.value = plan;
-    const note = document.getElementById("plan-note");
-    if (note && plan === "personal") note.hidden = false;
-  }
+  if (plan === "business") form.elements.plan.value = plan;
   form.elements._ts.value = String(Date.now());
 
   function summary(d) {
