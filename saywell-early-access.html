@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saywell: Early access</title>
+<style>
+  :root {
+    --navy:#0B1B33; --action:#0859BD; --teal:#70EADC; --link:#409CFF;
+    --text:#FFFFFF; --text2:#D3D3D8; --panel:#13284A; --line:#24406B; --gap:#FFD60A;
+    --ui:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+    --display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--navy); color:var(--text); font-family:var(--ui); font-size:17px; line-height:1.55; }
+  .preview { background:var(--gap); color:#1A1400; text-align:center; font-weight:600; font-size:14px; padding:8px 16px; }
+  .hero { background:linear-gradient(135deg,#0B1B33 0%,#0859BD 55%,#70EADC 100%); padding:72px 24px 88px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  .mark { font-family:var(--display); font-weight:700; letter-spacing:.5px; font-size:20px; margin-bottom:40px; }
+  h1 { font-family:var(--display); font-size:52px; line-height:1.08; margin:0 0 20px; letter-spacing:-.5px; }
+  .lede { font-size:21px; color:#EAF1FB; max-width:600px; margin:0; }
+  main { padding:56px 24px 80px; }
+  h2 { font-family:var(--display); font-size:28px; margin:0 0 16px; }
+  ul.facts { list-style:none; padding:0; margin:0 0 48px; }
+  ul.facts li { padding:12px 0 12px 28px; border-bottom:1px solid var(--line); position:relative; color:var(--text2); }
+  ul.facts li::before { content:""; position:absolute; left:4px; top:21px; width:10px; height:10px; border-radius:50%; background:var(--teal); }
+  ul.facts strong { color:var(--text); font-weight:600; }
+  form { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:32px; margin-bottom:48px; }
+  label { display:block; font-weight:600; margin:0 0 6px; }
+  .field { margin-bottom:22px; }
+  input, select, textarea { width:100%; font:inherit; color:var(--text); background:var(--navy); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--teal); outline-offset:1px; }
+  textarea { min-height:110px; resize:vertical; }
+  .hint { color:var(--text2); font-size:14px; margin-top:6px; }
+  button { font:inherit; font-weight:600; color:#fff; background:var(--action); border:0; border-radius:10px; padding:14px 28px; cursor:pointer; }
+  button:hover { filter:brightness(1.1); }
+  .trap { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+  .done.bad { border-color:#FF453A; color:#FF8A80; }
+  .done { display:none; margin-top:18px; padding:14px 16px; border-radius:10px; border:1px solid var(--gap); color:var(--gap); }
+  .offer { background:rgba(112,234,220,.08); border:1px solid rgba(112,234,220,.35); border-radius:16px; padding:24px 28px 12px; margin-bottom:48px; }
+  .offer p { margin:0 0 12px; color:var(--text2); }
+  .offer strong { color:var(--text); }
+  footer { color:var(--text2); font-size:14px; border-top:1px solid var(--line); padding-top:20px; }
+  @media (max-width:600px) { h1 { font-size:38px; } form { padding:22px; } }
+</style>
+</head>
+<body>
+<div class="preview">PREVIEW ONLY. Not published yet.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="mark">Saywell</div>
+    <h1>Sound as prepared as you are.</h1>
+    <p class="lede">You know your work. Then someone asks for the number, the date, the example, and your mind goes blank. Saywell puts your own notes on screen when the question lands, and your recap is ready when the call ends.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h2>What it does today</h2>
+    <ul class="facts">
+      <li><strong>Runs on your own computer.</strong> It listens to the call through your computer's sound, the way you do.</li>
+      <li><strong>No bot joins your call.</strong> Nobody sees an extra attendee.</li>
+      <li><strong>Your own notes, not a script.</strong> Short lines pulled from your files: your notes, your decks, your resume, your past work.</li>
+      <li><strong>Your recap is ready when the call ends.</strong> Notes and follow-ups, already written.</li>
+      <li><strong>Three modes:</strong> Meeting, Interview and Class. Plus Quiz me, to practice before the real thing.</li>
+      <li><strong>What you need:</strong> a Windows computer and your own AI account key. We help you set it up. Mac is on the way.</li>
+    </ul>
+
+    <h2>Get early access</h2>
+    <form id="signup" novalidate data-endpoint="https://ih-brain-635b08.fly.dev/v1/early-access">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="role">I am a</label>
+        <select id="role" name="role" required>
+          <option value="" selected disabled>Choose one</option>
+          <option>Consultant</option>
+          <option>Business owner</option>
+          <option>Teacher</option>
+          <option>Student</option>
+          <option>Job seeker</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="use">What would you use it for?</label>
+        <textarea id="use" name="use" placeholder="For example: client calls, sales calls, job interviews, teaching a class."></textarea>
+        <div class="hint">One or two lines is plenty. It helps us set you up the right way.</div>
+      </div>
+      <div class="trap" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <input type="hidden" name="t" id="t">
+      <button type="submit" id="send">Request early access</button>
+      <div class="done" id="done" role="status"></div>
+    </form>
+
+    <h2>The early offer</h2>
+    <div class="offer">
+      <p><strong>Founder price: $50 a month</strong> for our first customers, on your own AI key. The regular Business plan will be $79 a month.</p>
+      <p><strong>Students:</strong> $50 a month for your first 3 months, on your own AI key. After that, the regular $79 a month.</p>
+      <p>Early access opens in small groups so each person gets set up properly.</p>
+    </div>
+
+    <footer>
+      We only use your details to send your invite and set you up. We never sell them. <a href="/privacy" style="color:#409CFF">Privacy</a>. Saywell is made by AutoMinds.
+    </footer>
+  </div>
+</main>
+
+<script>
+  var form = document.getElementById("signup"), done = document.getElementById("done"), send = document.getElementById("send");
+  document.getElementById("t").value = String(Date.now());
+  function say(text, bad) { done.textContent = text; done.className = bad ? "done bad" : "done"; done.style.display = "block"; }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    send.disabled = true;
+    fetch(form.dataset.endpoint, { method: "POST", body: new URLSearchParams(new FormData(form)) })
+      .then(function (r) { return r.json(); })
+      .then(function (b) {
+        if (b.ok) { say(b.message); form.reset(); } else { say(b.error || "Something went wrong. Please try again.", true); }
+      })
+      .catch(function () { say("We couldn't reach the signup list. Please try again in a minute.", true); })
+      .then(function () { send.disabled = false; });
+  });
+</script>
+</body>
+</html>
