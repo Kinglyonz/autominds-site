@@ -128,6 +128,7 @@
 .sw-toggle button { padding: 6px 10px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); font: 600 .85rem system-ui, sans-serif; cursor: pointer; }
 .sw-toggle button[aria-pressed="true"] { background: #2e3a50; color: #fff; }
 .sw-who { margin: 18px 0 4px; color: var(--ink); font-weight: 700; font-size: 1.15rem; }
+.vid-group { margin: 14px 0 8px; color: var(--ink); font-weight: 700; font-size: 1rem; }
 .sw-tip { margin: 0; max-width: 70ch; }
 .sw-files { margin: 8px 0 0; font-size: .9rem; }
 .sw-fine { margin: 14px 0 0; font-size: .85rem; }
