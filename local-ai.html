@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoMinds Local | Private AI on your server</title>
+<meta name="description" content="Run a business assistant on your own computer. See local AI examples, estimate the cost against your cloud bill, and explore a 30-day pilot for one workflow.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="AutoMinds Local · Private AI on your server">
+<meta property="og:description" content="Explore a local assistant for everyday work and compare your actual costs.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/am-local/mark-gradient.svg">
+<link rel="preload" href="/assets/am-local/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/am-local/calculator.css">
+<link rel="stylesheet" href="/assets/am-local/product.css">
+<script defer src="/assets/am-local/calculator.js"></script>
+<script defer src="/assets/am-local/product.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.1M12 12h.1M16 12h.1M8 16h.1M12 16h.1M16 16h.1"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10 0 6-6-6-6M14 3l-4 18"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.2M6 17.5h.2M10 6.5h.2M10 17.5h.2"/></symbol>
+</svg>
+<header><div class="wrap top"><a class="brand" href="/services" aria-label="AutoMinds services"><img src="/assets/am-local/mark.svg" width="34" height="34" alt="">AutoMinds</a>
+<nav><a href="#examples">Examples</a><a href="#costs">Cost calculator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<a class="pill compact" href="/services?interest=local-ai#contact">Discuss a pilot <svg><use href="#go"/></svg></a>
+</div></header>
+<main id="main">
+<section class="intro wrap">
+<div class="copy">
+<div class="eyebrow">AutoMinds Local</div>
+<h1>Private AI.<br>Your server<span>.</span></h1>
+<p>Turn meeting notes into tasks, summarize reports and draft client updates on hardware your company controls.</p>
+<div class="buttons"><a class="pill primary" href="#examples">See it in action <svg><use href="#next"/></svg></a>
+<a class="pill" href="#costs"><svg><use href="#calc"/></svg> Compare costs</a></div>
+</div>
+<figure><img src="/assets/am-local/server-blue.png" alt="Concept illustration of a local AI server with a glowing blue processor layer" fetchpriority="high" width="1024" height="1024"></figure>
+</section>
+<section class="wrap benefits" aria-label="How it works">
+<div><svg><use href="#lock"/></svg><h3>Local processing</h3><p>The assistant runs on your machine. Chat stops if the model goes offline.</p></div>
+<div><svg><use href="#code"/></svg><h3>Local text API</h3><p>Connect a tool on the same computer to turn repeat tasks into workflows.</p></div>
+<div><svg><use href="#server"/></svg><h3>One fee per server</h3><p>After the pilot, pay a flat license fee with no per-token charges from AutoMinds.</p></div>
+</section>
+<section id="examples" class="band"><div class="wrap block">
+<div class="eyebrow">Workspace preview</div>
+<h2>From rough notes to usable work<span>.</span></h2>
+<p class="lede">Pick a task to compare a fictional input with a recorded local result. No live model runs on this page.</p>
+<div class="switch" role="group" aria-label="Choose a sample task"><button aria-pressed="true" data-case="call">Call notes</button><button aria-pressed="false" data-case="report">Report summary</button><button aria-pressed="false" data-case="reply">Client update</button></div>
+<div class="sample">
+<article class="sample-in"><div class="eyeline"><span class="circle">01</span> Original notes</div><p id="input-text">Priya will confirm the vendor quote by Wednesday. Marcus will test the new workflow, but no date was set. Book the walkthrough by Friday. Nobody has been assigned to book it.</p>
+<p class="prompt" id="instruction">List each task with its owner and due date. Mark missing information as unknown.</p></article>
+<article class="sample-out" aria-live="polite"><div class="eyeline"><img src="/assets/am-local/mark.svg" width="23" height="23" alt=""> AutoMinds Local</div>
+<div id="output-text"><p>Confirm vendor quote by Wednesday, Priya</p><p>Test new workflow, Marcus, unknown</p><p>Book walkthrough by Friday, unknown</p></div>
+</article>
+</div>
+<div class="review"><svg><use href="#check"/></svg><span id="review-text">Check the gaps. Marcus needs a deadline and Friday’s walkthrough still needs an owner.</span></div>
+</div></section>
+<section id="costs" class="wrap block">
+<div class="eyebrow">Cost calculator</div><h2>Would local AI cost less<span>?</span></h2>
+<p class="lede">Start with your full AI bill. Enter what you’ll still spend on cloud tools, equipment and human review to see what changes.</p>
+<div id="cost-app"><noscript>Enable JavaScript to use the calculator.</noscript></div>
+<div class="save-row"><button class="pill compact" type="button" id="print">Print or save estimate <svg><use href="#go"/></svg></button><p>Illustrative costs in USD, before tax. Actual results depend on workload and capacity.</p></div>
+</section>
+<section class="band" id="pricing"><div class="wrap block">
+<div class="eyebrow">Pricing &amp; licensing</div><h2>Start with one workflow<span>.</span></h2>
+<p class="lede">You supply a compatible computer, runtime and model. We set up AutoMinds and check whether it saves your team time and money.</p>
+<div class="prices">
+<article><div class="eyeline">30-day pilot</div><div class="amount">$750 <small>one time</small></div>
+<ul><li>One company, one computer and one text workflow</li><li>Workspace and local API configuration</li><li>Quality, response time and cost review</li><li>Findings and a walkthrough with your team</li></ul>
+<a class="pill primary" href="/services?interest=local-ai#contact">Discuss a pilot <svg><use href="#go"/></svg></a></article>
+<article><div class="eyeline">Optional continuation</div><div class="amount">$199 <small>monthly per server</small></div>
+<ul><li>Internal use by one named company</li><li>No per-token AutoMinds fee</li><li>Compatibility checks and approved updates</li><li>One hour of support each month during business hours</li></ul>
+<a class="pill" href="#license">Review license terms <svg><use href="#next"/></svg></a></article></div>
+<p class="fine">Introductory prices in USD. A signed order and advance payment are required. The pilot ends after 30 days with no automatic conversion. Hardware, third-party rights, additional services and taxes are separate.</p>
+</div></section>
+<section class="wrap block questions" id="faq">
+<div><div class="eyebrow">Before you start</div><h2>Questions<span>?</span></h2><a class="text-link" href="/services?interest=local-ai#contact">Talk to AutoMinds <svg><use href="#go"/></svg></a></div>
+<div class="list">
+<details id="license"><summary>What does the license cover?</summary><p>The pilot covers 30 days of internal evaluation from the agreed start date. Continuing use requires a separate, prepaid monthly order for one organization on one identified server. The license is nonexclusive and nontransferable. You keep your data. No source code or ownership is transferred. When the term ends, stop using AutoMinds and remove deployed copies. Third-party license rights and notices remain in effect. The signed agreement controls.</p></details>
+<details><summary>Can this replace our cloud AI subscriptions?</summary><p>Start with one task. Compare accuracy, response time and editing time on examples your team approves. Some tasks may still need a cloud model. Count savings only when a bill can be reduced or retired.</p></details>
+<details><summary>Do our prompts stay on the machine?</summary><p>The installed workspace routes chat to a local model with no cloud fallback. Optional version checks contact a public release service separately. Review the entire computer’s logging, network access, extensions and backup settings before entering confidential material. A local model alone cannot certify isolation.</p></details>
+<details><summary>What equipment do we need?</summary><p>The current pilot uses a compatible Windows computer with a locally installed text model. We check memory, graphics hardware and the selected workflow before setup. The illustrated computer is a concept. No hardware is included.</p></details>
+<details><summary>Can we offer this to multiple clients?</summary><p>Each company needs its own agreement. Resale, white labeling and managed hosting require separate terms and technical review. The pilot processes one text request at a time on one computer.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="/services"><img src="/assets/am-local/mark.svg" alt="" width="26" height="26">AutoMinds</a><nav><a href="/services">Services</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
+</body></html>

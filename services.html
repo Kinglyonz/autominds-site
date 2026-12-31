@@ -330,6 +330,16 @@ ul { list-style: none; }
     opacity: 0; transform: translateX(-8px); transition: all 0.3s var(--ease);
 }
 .svc-card:hover .svc-arrow { opacity: 1; transform: translateX(0); }
+.svc-local {
+    grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 1.25rem 2rem;
+    background: linear-gradient(110deg, var(--accent-glow), var(--glass));
+    border-color: var(--accent-border);
+}
+.svc-local > div { flex: 1 1 30rem; }
+.svc-local .svc-desc { color: #b7c2cd; max-width: 66ch; }
+.svc-local .svc-arrow { margin: 0; opacity: 1; transform: none; }
+.svc-local:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* ─── Process ─── */
 .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
@@ -603,9 +613,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="sh reveal">
             <div class="sh-label"><span class="line"></span> What we build</div>
             <h2>Beyond AI agents.</h2>
-            <p>Four more ways we make your business run itself.</p>
+            <p>Explore local AI, automation, websites, marketing and consulting.</p>
         </div>
         <div class="services-grid">
+            <a href="/local-ai" class="svc-card svc-local">
+                <div>
+                    <h3 class="svc-name">AutoMinds Local</h3>
+                    <p class="svc-desc">Try one task on a computer you control. Compare the cost and quality of a local model with your current tools.</p>
+                </div>
+                <span class="svc-arrow">Explore local AI <span aria-hidden="true">→</span></span>
+            </a>
             <a href="assessment.html" class="svc-card reveal">
                 <div class="svc-num">02</div>
                 <div class="svc-name">Automation Solutions</div>
@@ -792,6 +809,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
+if (window.gsap && window.ScrollTrigger) {
 gsap.registerPlugin(ScrollTrigger);
 
 // Hero entrance
@@ -859,8 +877,20 @@ gsap.to('.ami-sphere', {
     rotation: 15, scale: 1.05,
 });
 
+} else {
+    document.querySelectorAll('.reveal, .hero-eyebrow, .hero-title, .hero-sub, .hero-actions, .never-line, .never-sub').forEach(el => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+    });
+}
+
 // ═══ Contact Form ═══
 document.getElementById('form-ts').value = Date.now().toString();
+if (new URLSearchParams(location.search).get('interest') === 'local-ai') {
+    const form = document.getElementById('contact-form');
+    if (!form.elements.subject.value) form.elements.subject.value = 'AutoMinds Local pilot inquiry';
+    form.elements.message.placeholder = 'Which task would you like to try? Please leave out confidential information.';
+}
 document.getElementById('contact-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('contact-btn');
