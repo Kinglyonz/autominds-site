@@ -28,8 +28,13 @@
     if(invalid){invalid.focus();invalid.reportValidity();return;}
     window.print();
   };
-  const reveal=()=>{if(location.hash==='#license')el('license').open=true;};
+  const reveal=()=>{
+    const target=el(location.hash.slice(1));
+    if(target?.tagName==='DETAILS')target.open=true;
+  };
   window.addEventListener('hashchange',reveal);
-  document.querySelector('a[href="#license"]').addEventListener('click',()=>{el('license').open=true;});
+  document.querySelectorAll('a[href="#license"],a[href="#data-use"]').forEach(link=>{
+    link.addEventListener('click',()=>{el(link.hash.slice(1)).open=true;});
+  });
   reveal();
 })();

@@ -18,13 +18,7 @@
     <meta name="twitter:title" content="AutoMinds — AI That Works While You Sleep">
     <meta name="twitter:description" content="AutoMinds deploys AI agents, automation, AI websites, marketing, and consulting — your AI team running 24/7.">
     <meta name="twitter:image" content="https://autominds.org/assets/og-image.png">
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-MXPLFKDM');</script>
-    <!-- End Google Tag Manager -->
+    <script defer src="/assets/am-local/measurement.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -480,6 +474,10 @@ footer {
 }
 .contact-or a { color: var(--accent); text-decoration: none; }
 .contact-or a:hover { text-decoration: underline; }
+.contact-form .pilot-updates{font-size:.9rem;line-height:1.55;display:flex;align-items:flex-start;gap:10px}
+.contact-form .pilot-updates[hidden]{display:none}
+.contact-form .pilot-updates input{width:18px;height:18px;margin-top:2px;padding:0;flex:none;accent-color:var(--accent)}
+.contact-form input:focus-visible,.contact-form textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* ─── Section Headers ─── */
 .sh { margin-bottom: 1rem; }
@@ -512,12 +510,9 @@ footer {
     .footer-links { flex-wrap: wrap; justify-content: center; }
 }
     </style>
+    <link rel="stylesheet" href="/assets/am-local/measurement.css">
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MXPLFKDM"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 <!-- ═══ Nav ═══ -->
 <nav class="nav">
@@ -758,13 +753,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2>Let's talk.</h2>
         <p>Question, idea, or ready to start? Drop us a line.</p>
     </div>
+    <aside class="am-choice" id="am-choice" aria-label="Optional pilot analytics" hidden></aside>
     <form class="contact-form reveal" id="contact-form">
         <div class="contact-row">
-            <input type="text" name="name" placeholder="Your name" required>
-            <input type="email" name="email" placeholder="Email address" required>
+            <input type="text" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name" required>
+            <input type="email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address" required>
         </div>
-        <input type="text" name="subject" placeholder="Subject (optional)">
-        <textarea name="message" placeholder="Your message..." required></textarea>
+        <input type="text" name="subject" placeholder="Subject (optional)" aria-label="Subject (optional)">
+        <textarea name="message" placeholder="Your message..." required aria-label="Your message" aria-describedby="inquiry-note"></textarea>
+        <label class="pilot-updates" hidden><input type="checkbox" name="pilotUpdates" value="yes">Email me occasional AutoMinds Local product updates (optional).</label>
+        <p id="inquiry-note" class="contact-or" style="margin:0;line-height:1.55">FormSubmit forwards this form to AutoMinds. Please leave out sensitive details and client records.</p>
         <!-- honeypot -->
         <input type="text" name="website" class="ohnohoney" tabindex="-1" autocomplete="off">
         <input type="hidden" name="_ts" id="form-ts" value="">
@@ -800,6 +798,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="#contact">Contact</a>
             <a href="privacy.html">Privacy</a>
             <a href="terms.html">Terms</a>
+            <button type="button" class="am-settings" aria-controls="am-choice" hidden>Analytics settings</button>
         </div>
     </div>
     <div class="footer-copy">© 2026 AutoMinds. AI that works while you sleep.</div>
@@ -886,9 +885,11 @@ gsap.to('.ami-sphere', {
 
 // ═══ Contact Form ═══
 document.getElementById('form-ts').value = Date.now().toString();
-if (new URLSearchParams(location.search).get('interest') === 'local-ai') {
+const localPilotInquiry = new URLSearchParams(location.search).get('interest') === 'local-ai';
+if (localPilotInquiry) {
     const form = document.getElementById('contact-form');
     if (!form.elements.subject.value) form.elements.subject.value = 'AutoMinds Local pilot inquiry';
+    form.querySelector('.pilot-updates').hidden=false;
     form.elements.message.placeholder = 'Which task would you like to try? Please leave out confidential information.';
 }
 document.getElementById('contact-form').addEventListener('submit', async (e) => {
@@ -909,12 +910,14 @@ document.getElementById('contact-form').addEventListener('submit', async (e) => 
             method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ name: data.name, email: data.email, _replyto: data.email,
                                    _subject: data.subject || 'Website contact', message: data.message,
+                                   ...(localPilotInquiry && data.pilotUpdates === 'yes' ? {Local_updates:'Requested'} : {}),
                                    _template: 'table', _captcha: 'false' }),
         });
         const reply = await r.json().catch(() => ({}));
         if (r.ok && String(reply.success) === 'true') {
             form.style.display = 'none';
             document.getElementById('contact-success').style.display = 'block';
+            if (localPilotInquiry) document.dispatchEvent(new Event('am-pilot-accepted'));
         } else { throw new Error(); }
     } catch {
         btn.textContent = 'Send Message →';

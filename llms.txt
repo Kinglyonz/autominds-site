@@ -1,0 +1,17 @@
+# AutoMinds
+
+> AutoMinds offers a local AI pilot for businesses and a separate meeting assistant called SayWel.
+
+## AutoMinds Local
+
+- [Business pilot](https://autominds.org/local-ai): Test one text workflow on one compatible Windows computer with a local model.
+- [Examples](https://autominds.org/local-ai#examples): Fictional meeting notes, reports and client emails.
+- [Cost comparison](https://autominds.org/local-ai#costs): Include retained cloud costs, equipment, power and human review.
+- [Pilot pricing](https://autominds.org/local-ai#pricing): $750 for a 30-day evaluation. Optional continuation is $199 per month per server.
+- [License summary](https://autominds.org/local-ai#license): One organization for internal use. Multi-client hosting requires a separate review and agreement.
+- [Inquiries](https://autominds.org/services?interest=local-ai#contact): Describe a workflow without sending sensitive data.
+
+## Other products
+
+- [SayWel](https://autominds.org/): A separate meeting assistant with its own pricing and data flow.
+- [AutoMinds Services](https://autominds.org/services): AI and automation services.

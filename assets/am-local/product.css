@@ -84,6 +84,7 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";color:var(--blue);font-size:22px}
 details[open] summary:after{content:"−"}
 .list p{margin:12px 0 2px}
+.inquiry-email{color:var(--blue);text-decoration:underline;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--edge)}
 footer .brand{font-size:18px}footer .wrap{min-height:95px}
 @media(max-width:1040px){
@@ -135,4 +136,54 @@ header nav,header .pill,.intro,.benefits,.band,.questions,footer,.save-row butto
 #cost-app #amc-year{font-size:36px}
 #cost-app .amc-inputs,#cost-app .amc-results{padding:15px}#cost-app input{width:80px}
 #cost-app .amc-foot{font-size:12px}
+}
+
+/* Appearance */
+:root{--accent:var(--blue);--tint:#38bdf81a}
+.header-actions{display:flex;align-items:center;gap:12px}
+[data-theme-toggle]{display:grid;place-items:center;flex:none;width:43px;height:43px;padding:0;color:inherit;border:1px solid var(--edge);border-radius:50%;background:transparent}
+[data-theme-toggle]:hover{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+[data-theme-toggle] svg{width:20px;height:20px}
+[data-theme-toggle][hidden],[data-theme-toggle] .moon,[data-theme=light] [data-theme-toggle] .sun{display:none}
+[data-theme=light] [data-theme-toggle] .moon{display:block}
+@media(max-width:730px){
+  .header-actions{gap:8px}
+  [data-theme-toggle]{width:39px;height:39px}
+}
+@media print{[data-theme-toggle]{display:none}}
+@media(min-width:861px) and (max-width:990px){
+  .top{gap:12px}.top nav{gap:18px;font-size:14px}
+}
+@media(max-width:435px){
+  .top{gap:13px 4px}.top .brand{font-size:18px;gap:4px}
+  .top .brand img{width:25px}.top .pill.compact{font-size:12px;padding:0 10px}
+  .top .pill.compact svg{display:none}
+}
+@media(max-width:350px){
+  .top .brand{font-size:16px}.top .brand img{width:22px}
+  .header-actions{gap:6px}.header-actions [data-theme-toggle]{width:36px;height:36px}
+}
+@media screen{
+  :root[data-theme=light]{
+    color-scheme:light;--blue:#0669b3;--muted:#4d6078;--edge:#d7e2ee;--tint:#e6f3ff;
+    --ink:#10213b;--panel:#fff;--soft:#f4f8fd;--mid:#324963;
+    --wash:linear-gradient(125deg,#e1f2ff,#f6faff);--lift:0 5px 20px #15396909;
+    color:var(--ink);background:#fff;
+  }
+  [data-theme=light] body{background:radial-gradient(ellipse 820px 600px at 70% 280px,#deefff99,transparent 80%)}
+  [data-theme=light] :is(header,footer,.skip){background:#ffffffed}
+  [data-theme=light] :is(.brand,.eyeline) img{filter:none;content:url(mark-gradient.svg)}
+  [data-theme=light] :is(nav,li,.sample-in .eyeline){color:var(--mid)}
+  [data-theme=light] h1{background:none;color:var(--ink)}
+  [data-theme=light] figure img{filter:drop-shadow(0 22px 24px #12356930)}
+  [data-theme=light] .pill:not(.primary){background:white;border-color:#bfcede}
+  [data-theme=light] .pill:not(.primary):hover{background:var(--tint);border-color:var(--blue)}
+  [data-theme=light] .pill.primary{color:white}
+  [data-theme=light] .pill.primary:hover{background:#005493;box-shadow:0 6px 24px #0e58b221}
+  [data-theme=light] .band{background:var(--soft)}
+  [data-theme=light] .switch button{color:var(--mid);background:white}
+  [data-theme=light] .switch button[aria-pressed=true]{color:#005493;background:#dcefff;border-color:#80b5db}
+  [data-theme=light] .sample,[data-theme=light] .prices article{background:var(--panel);border-color:var(--edge);box-shadow:var(--lift)}
+  [data-theme=light] .circle{border-color:#9bb1c8}
+  [data-theme=light] .sample-out,[data-theme=light] .prices article:first-child{background:var(--wash);border-color:#bbd7ec}
 }
