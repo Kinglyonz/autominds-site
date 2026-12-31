@@ -86,6 +86,8 @@ async function visit(browser,width) {
     await p.locator('#license-tier').selectOption('business');
     assert.match(await p.innerText('#license-math'),/4 licenses/);
     await p.locator('#quote').click();
+    await p.waitForURL(url=>url.pathname==='/services'&&url.searchParams.get('interest')==='local-ai',{waitUntil:'domcontentloaded'});
+    await p.waitForLoadState('domcontentloaded');
     await p.locator('#inquiry-tier').waitFor();
     assert.equal(await p.inputValue('[name=companies]'),'4');
     assert.equal(await p.inputValue('#inquiry-tier'),'business');
@@ -95,6 +97,8 @@ async function visit(browser,width) {
     await p.locator('#marketing a[href="/scorecard"]').click();
     await p.waitForFunction(()=>document.getElementById('summary')?.innerText.trim().length>4);
     await p.locator('a[href*="focus=marketing"]').first().click();
+    await p.waitForURL(url=>url.pathname==='/services'&&url.searchParams.get('focus')==='marketing',{waitUntil:'domcontentloaded'});
+    await p.waitForLoadState('domcontentloaded');
     await p.locator('#contact-form').waitFor();
     assert.match(await p.inputValue('[name=subject]'),/campaign/);
     assert.deepEqual(issues,[]);

@@ -574,6 +574,7 @@ footer {
 }
     </style>
     <link rel="stylesheet" href="/assets/am-local/measurement.css">
+    <style>.consulting-inquiry .inquiry-intro:not([data-ready]){visibility:hidden}</style>
 </head>
 <body>
 
@@ -940,6 +941,7 @@ if (consultingInquiry) {
     }
     document.getElementById('contact-btn').textContent='Request a consulting quote →';
     document.querySelector('.inquiry-footer').innerHTML='<a href="/consulting">Consulting</a><a href="/privacy">Privacy</a>';
+    document.querySelector('.inquiry-intro').setAttribute('data-ready','');
 }
 document.querySelector(focusedInquiry ? 'footer .am-settings' : '.inquiry-footer .am-settings').remove();
 // Keep third-party animation scripts off license requests.
