@@ -1,0 +1,13 @@
+#start p{max-width:555px;margin:0 auto;line-height:1.55}
+#start .tips{font-size:14px;max-width:495px}
+#start .button{margin:28px auto 22px}
+#start .textlink{margin:20px auto 0;display:inline-flex;color:var(--accent);font-size:14px}
+#model{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#unload{flex:none}
+#thread:empty{flex:1}
+#start:not([hidden])+#thread{flex:none}
+#thread{margin-top:auto}
+#thread .assistant>div{min-height:28px}
+.dock p a{text-decoration:underline}
+#chat #hint{flex:1}
+@media(max-width:425px){#start{padding:20px 0 12px}#start h1{font-size:30px}#start .tips{font-size:13px}}

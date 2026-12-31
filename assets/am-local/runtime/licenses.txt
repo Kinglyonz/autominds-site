@@ -1,0 +1,2058 @@
+wllama 4.1.0
+MIT License
+
+Copyright (c) 2024 Xuan Son NGUYEN
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+License for llama.cpp
+=====================
+
+MIT License
+)=L="
+
+)=L="
+Copyright (c) 2023-2026 The ggml authors
+)=L="
+
+)=L="
+Permission is hereby granted, free of charge, to any person obtaining a copy
+)=L="
+of this software and associated documentation files (the "Software"), to deal
+)=L="
+in the Software without restriction, including without limitation the rights
+)=L="
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+)=L="
+copies of the Software, and to permit persons to whom the Software is
+)=L="
+furnished to do so, subject to the following conditions:
+)=L="
+
+)=L="
+The above copyright notice and this permission notice shall be included in all
+)=L="
+copies or substantial portions of the Software.
+)=L="
+
+)=L="
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+)=L="
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+)=L="
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+)=L="
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+)=L="
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+)=L="
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+)=L="
+SOFTWARE.
+)=L="
+
+
+License for Wuffs
+=================
+
+This software is distributed under the terms of both the MIT license and the
+)=L="
+Apache License (Version 2.0).
+)=L="
+
+)=L="
+
+)=L="
+MIT license
+)=L="
+
+)=L="
+Copyright 2023 The Wuffs Authors
+)=L="
+
+)=L="
+Permission is hereby granted, free of charge, to any
+)=L="
+person obtaining a copy of this software and associated
+)=L="
+documentation files (the "Software"), to deal in the
+)=L="
+Software without restriction, including without
+)=L="
+limitation the rights to use, copy, modify, merge,
+)=L="
+publish, distribute, sublicense, and/or sell copies of
+)=L="
+the Software, and to permit persons to whom the Software
+)=L="
+is furnished to do so, subject to the following
+)=L="
+conditions:
+)=L="
+
+)=L="
+The above copyright notice and this permission notice
+)=L="
+shall be included in all copies or substantial portions
+)=L="
+of the Software.
+)=L="
+
+)=L="
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+)=L="
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+)=L="
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+)=L="
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+)=L="
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+)=L="
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+)=L="
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+)=L="
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+)=L="
+DEALINGS IN THE SOFTWARE.
+)=L="
+
+)=L="
+
+)=L="
+Apache 2 license
+)=L="
+
+)=L="
+                                 Apache License
+)=L="
+                           Version 2.0, January 2004
+)=L="
+                        http://www.apache.org/licenses/
+)=L="
+
+)=L="
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+)=L="
+
+)=L="
+   1. Definitions.
+)=L="
+
+)=L="
+      "License" shall mean the terms and conditions for use, reproduction,
+)=L="
+      and distribution as defined by Sections 1 through 9 of this document.
+)=L="
+
+)=L="
+      "Licensor" shall mean the copyright owner or entity authorized by
+)=L="
+      the copyright owner that is granting the License.
+)=L="
+
+)=L="
+      "Legal Entity" shall mean the union of the acting entity and all
+)=L="
+      other entities that control, are controlled by, or are under common
+)=L="
+      control with that entity. For the purposes of this definition,
+)=L="
+      "control" means (i) the power, direct or indirect, to cause the
+)=L="
+      direction or management of such entity, whether by contract or
+)=L="
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+)=L="
+      outstanding shares, or (iii) beneficial ownership of such entity.
+)=L="
+
+)=L="
+      "You" (or "Your") shall mean an individual or Legal Entity
+)=L="
+      exercising permissions granted by this License.
+)=L="
+
+)=L="
+      "Source" form shall mean the preferred form for making modifications,
+)=L="
+      including but not limited to software source code, documentation
+)=L="
+      source, and configuration files.
+)=L="
+
+)=L="
+      "Object" form shall mean any form resulting from mechanical
+)=L="
+      transformation or translation of a Source form, including but
+)=L="
+      not limited to compiled object code, generated documentation,
+)=L="
+      and conversions to other media types.
+)=L="
+
+)=L="
+      "Work" shall mean the work of authorship, whether in Source or
+)=L="
+      Object form, made available under the License, as indicated by a
+)=L="
+      copyright notice that is included in or attached to the work
+)=L="
+      (an example is provided in the Appendix below).
+)=L="
+
+)=L="
+      "Derivative Works" shall mean any work, whether in Source or Object
+)=L="
+      form, that is based on (or derived from) the Work and for which the
+)=L="
+      editorial revisions, annotations, elaborations, or other modifications
+)=L="
+      represent, as a whole, an original work of authorship. For the purposes
+)=L="
+      of this License, Derivative Works shall not include works that remain
+)=L="
+      separable from, or merely link (or bind by name) to the interfaces of,
+)=L="
+      the Work and Derivative Works thereof.
+)=L="
+
+)=L="
+      "Contribution" shall mean any work of authorship, including
+)=L="
+      the original version of the Work and any modifications or additions
+)=L="
+      to that Work or Derivative Works thereof, that is intentionally
+)=L="
+      submitted to Licensor for inclusion in the Work by the copyright owner
+)=L="
+      or by an individual or Legal Entity authorized to submit on behalf of
+)=L="
+      the copyright owner. For the purposes of this definition, "submitted"
+)=L="
+      means any form of electronic, verbal, or written communication sent
+)=L="
+      to the Licensor or its representatives, including but not limited to
+)=L="
+      communication on electronic mailing lists, source code control systems,
+)=L="
+      and issue tracking systems that are managed by, or on behalf of, the
+)=L="
+      Licensor for the purpose of discussing and improving the Work, but
+)=L="
+      excluding communication that is conspicuously marked or otherwise
+)=L="
+      designated in writing by the copyright owner as "Not a Contribution."
+)=L="
+
+)=L="
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+)=L="
+      on behalf of whom a Contribution has been received by Licensor and
+)=L="
+      subsequently incorporated within the Work.
+)=L="
+
+)=L="
+   2. Grant of Copyright License. Subject to the terms and conditions of
+)=L="
+      this License, each Contributor hereby grants to You a perpetual,
+)=L="
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+)=L="
+      copyright license to reproduce, prepare Derivative Works of,
+)=L="
+      publicly display, publicly perform, sublicense, and distribute the
+)=L="
+      Work and such Derivative Works in Source or Object form.
+)=L="
+
+)=L="
+   3. Grant of Patent License. Subject to the terms and conditions of
+)=L="
+      this License, each Contributor hereby grants to You a perpetual,
+)=L="
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+)=L="
+      (except as stated in this section) patent license to make, have made,
+)=L="
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+)=L="
+      where such license applies only to those patent claims licensable
+)=L="
+      by such Contributor that are necessarily infringed by their
+)=L="
+      Contribution(s) alone or by combination of their Contribution(s)
+)=L="
+      with the Work to which such Contribution(s) was submitted. If You
+)=L="
+      institute patent litigation against any entity (including a
+)=L="
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+)=L="
+      or a Contribution incorporated within the Work constitutes direct
+)=L="
+      or contributory patent infringement, then any patent licenses
+)=L="
+      granted to You under this License for that Work shall terminate
+)=L="
+      as of the date such litigation is filed.
+)=L="
+
+)=L="
+   4. Redistribution. You may reproduce and distribute copies of the
+)=L="
+      Work or Derivative Works thereof in any medium, with or without
+)=L="
+      modifications, and in Source or Object form, provided that You
+)=L="
+      meet the following conditions:
+)=L="
+
+)=L="
+      (a) You must give any other recipients of the Work or
+)=L="
+          Derivative Works a copy of this License; and
+)=L="
+
+)=L="
+      (b) You must cause any modified files to carry prominent notices
+)=L="
+          stating that You changed the files; and
+)=L="
+
+)=L="
+      (c) You must retain, in the Source form of any Derivative Works
+)=L="
+          that You distribute, all copyright, patent, trademark, and
+)=L="
+          attribution notices from the Source form of the Work,
+)=L="
+          excluding those notices that do not pertain to any part of
+)=L="
+          the Derivative Works; and
+)=L="
+
+)=L="
+      (d) If the Work includes a "NOTICE" text file as part of its
+)=L="
+          distribution, then any Derivative Works that You distribute must
+)=L="
+          include a readable copy of the attribution notices contained
+)=L="
+          within such NOTICE file, excluding those notices that do not
+)=L="
+          pertain to any part of the Derivative Works, in at least one
+)=L="
+          of the following places: within a NOTICE text file distributed
+)=L="
+          as part of the Derivative Works; within the Source form or
+)=L="
+          documentation, if provided along with the Derivative Works; or,
+)=L="
+          within a display generated by the Derivative Works, if and
+)=L="
+          wherever such third-party notices normally appear. The contents
+)=L="
+          of the NOTICE file are for informational purposes only and
+)=L="
+          do not modify the License. You may add Your own attribution
+)=L="
+          notices within Derivative Works that You distribute, alongside
+)=L="
+          or as an addendum to the NOTICE text from the Work, provided
+)=L="
+          that such additional attribution notices cannot be construed
+)=L="
+          as modifying the License.
+)=L="
+
+)=L="
+      You may add Your own copyright statement to Your modifications and
+)=L="
+      may provide additional or different license terms and conditions
+)=L="
+      for use, reproduction, or distribution of Your modifications, or
+)=L="
+      for any such Derivative Works as a whole, provided Your use,
+)=L="
+      reproduction, and distribution of the Work otherwise complies with
+)=L="
+      the conditions stated in this License.
+)=L="
+
+)=L="
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+)=L="
+      any Contribution intentionally submitted for inclusion in the Work
+)=L="
+      by You to the Licensor shall be under the terms and conditions of
+)=L="
+      this License, without any additional terms or conditions.
+)=L="
+      Notwithstanding the above, nothing herein shall supersede or modify
+)=L="
+      the terms of any separate license agreement you may have executed
+)=L="
+      with Licensor regarding such Contributions.
+)=L="
+
+)=L="
+   6. Trademarks. This License does not grant permission to use the trade
+)=L="
+      names, trademarks, service marks, or product names of the Licensor,
+)=L="
+      except as required for reasonable and customary use in describing the
+)=L="
+      origin of the Work and reproducing the content of the NOTICE file.
+)=L="
+
+)=L="
+   7. Disclaimer of Warranty. Unless required by applicable law or
+)=L="
+      agreed to in writing, Licensor provides the Work (and each
+)=L="
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+)=L="
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+)=L="
+      implied, including, without limitation, any warranties or conditions
+)=L="
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+)=L="
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+)=L="
+      appropriateness of using or redistributing the Work and assume any
+)=L="
+      risks associated with Your exercise of permissions under this License.
+)=L="
+
+)=L="
+   8. Limitation of Liability. In no event and under no legal theory,
+)=L="
+      whether in tort (including negligence), contract, or otherwise,
+)=L="
+      unless required by applicable law (such as deliberate and grossly
+)=L="
+      negligent acts) or agreed to in writing, shall any Contributor be
+)=L="
+      liable to You for damages, including any direct, indirect, special,
+)=L="
+      incidental, or consequential damages of any character arising as a
+)=L="
+      result of this License or out of the use or inability to use the
+)=L="
+      Work (including but not limited to damages for loss of goodwill,
+)=L="
+      work stoppage, computer failure or malfunction, or any and all
+)=L="
+      other commercial damages or losses), even if such Contributor
+)=L="
+      has been advised of the possibility of such damages.
+)=L="
+
+)=L="
+   9. Accepting Warranty or Additional Liability. While redistributing
+)=L="
+      the Work or Derivative Works thereof, You may choose to offer,
+)=L="
+      and charge a fee for, acceptance of support, warranty, indemnity,
+)=L="
+      or other liability obligations and/or rights consistent with this
+)=L="
+      License. However, in accepting such obligations, You may act only
+)=L="
+      on Your own behalf and on Your sole responsibility, not on behalf
+)=L="
+      of any other Contributor, and only if You agree to indemnify,
+)=L="
+      defend, and hold each Contributor harmless for any liability
+)=L="
+      incurred by, or claims asserted against, such Contributor by reason
+)=L="
+      of your accepting any such warranty or additional liability.
+)=L="
+
+)=L="
+   END OF TERMS AND CONDITIONS
+)=L="
+
+
+License for cpp-httplib
+=======================
+
+The MIT License (MIT)
+)=L="
+
+)=L="
+Copyright (c) 2017 yhirose
+)=L="
+
+)=L="
+Permission is hereby granted, free of charge, to any person obtaining a copy
+)=L="
+of this software and associated documentation files (the "Software"), to deal
+)=L="
+in the Software without restriction, including without limitation the rights
+)=L="
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+)=L="
+copies of the Software, and to permit persons to whom the Software is
+)=L="
+furnished to do so, subject to the following conditions:
+)=L="
+
+)=L="
+The above copyright notice and this permission notice shall be included in all
+)=L="
+copies or substantial portions of the Software.
+)=L="
+
+)=L="
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+)=L="
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+)=L="
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+)=L="
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+)=L="
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+)=L="
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+)=L="
+SOFTWARE.
+)=L="
+
+)=L="
+
+
+License for hash-rotate-bits
+============================
+
+MIT License
+)=L="
+
+)=L="
+Copyright (c) 2021 William Casarin <jb55@jb55.com>
+)=L="
+
+)=L="
+Permission is hereby granted, free of charge, to any person obtaining a copy
+)=L="
+of this software and associated documentation files (the "Software"), to deal
+)=L="
+in the Software without restriction, including without limitation the rights
+)=L="
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+)=L="
+copies of the Software, and to permit persons to whom the Software is
+)=L="
+furnished to do so, subject to the following conditions:
+)=L="
+
+)=L="
+The above copyright notice and this permission notice shall be included in all
+)=L="
+copies or substantial portions of the Software.
+)=L="
+
+)=L="
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+)=L="
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+)=L="
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+)=L="
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+)=L="
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+)=L="
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+)=L="
+SOFTWARE.
+)=L="
+
+
+License for hash-sha256
+=======================
+
+2010-06-11 : Igor Pavlov : Public domain
+)=L="
+
+
+License for hash-xxhash
+=======================
+
+xxHash Library
+)=L="
+Copyright (c) 2012-2021 Yann Collet
+)=L="
+All rights reserved.
+)=L="
+
+)=L="
+BSD 2-Clause License (https://www.opensource.org/licenses/bsd-license.php)
+)=L="
+
+)=L="
+Redistribution and use in source and binary forms, with or without modification,
+)=L="
+are permitted provided that the following conditions are met:
+)=L="
+
+)=L="
+* Redistributions of source code must retain the above copyright notice, this
+)=L="
+  list of conditions and the following disclaimer.
+)=L="
+
+)=L="
+* Redistributions in binary form must reproduce the above copyright notice, this
+)=L="
+  list of conditions and the following disclaimer in the documentation and/or
+)=L="
+  other materials provided with the distribution.
+)=L="
+
+)=L="
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+)=L="
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+)=L="
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+)=L="
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+)=L="
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+)=L="
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+)=L="
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+)=L="
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+)=L="
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+)=L="
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+)=L="
+
+
+License for wuffs
+=================
+
+This software is distributed under the terms of both the MIT license and the
+)=L="
+Apache License (Version 2.0).
+)=L="
+
+)=L="
+
+)=L="
+MIT license
+)=L="
+
+)=L="
+Copyright 2023 The Wuffs Authors
+)=L="
+
+)=L="
+Permission is hereby granted, free of charge, to any
+)=L="
+person obtaining a copy of this software and associated
+)=L="
+documentation files (the "Software"), to deal in the
+)=L="
+Software without restriction, including without
+)=L="
+limitation the rights to use, copy, modify, merge,
+)=L="
+publish, distribute, sublicense, and/or sell copies of
+)=L="
+the Software, and to permit persons to whom the Software
+)=L="
+is furnished to do so, subject to the following
+)=L="
+conditions:
+)=L="
+
+)=L="
+The above copyright notice and this permission notice
+)=L="
+shall be included in all copies or substantial portions
+)=L="
+of the Software.
+)=L="
+
+)=L="
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+)=L="
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+)=L="
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+)=L="
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+)=L="
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+)=L="
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+)=L="
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+)=L="
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+)=L="
+DEALINGS IN THE SOFTWARE.
+)=L="
+
+)=L="
+
+)=L="
+Apache 2 license
+)=L="
+
+)=L="
+                                 Apache License
+)=L="
+                           Version 2.0, January 2004
+)=L="
+                        http://www.apache.org/licenses/
+)=L="
+
+)=L="
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+)=L="
+
+)=L="
+   1. Definitions.
+)=L="
+
+)=L="
+      "License" shall mean the terms and conditions for use, reproduction,
+)=L="
+      and distribution as defined by Sections 1 through 9 of this document.
+)=L="
+
+)=L="
+      "Licensor" shall mean the copyright owner or entity authorized by
+)=L="
+      the copyright owner that is granting the License.
+)=L="
+
+)=L="
+      "Legal Entity" shall mean the union of the acting entity and all
+)=L="
+      other entities that control, are controlled by, or are under common
+)=L="
+      control with that entity. For the purposes of this definition,
+)=L="
+      "control" means (i) the power, direct or indirect, to cause the
+)=L="
+      direction or management of such entity, whether by contract or
+)=L="
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+)=L="
+      outstanding shares, or (iii) beneficial ownership of such entity.
+)=L="
+
+)=L="
+      "You" (or "Your") shall mean an individual or Legal Entity
+)=L="
+      exercising permissions granted by this License.
+)=L="
+
+)=L="
+      "Source" form shall mean the preferred form for making modifications,
+)=L="
+      including but not limited to software source code, documentation
+)=L="
+      source, and configuration files.
+)=L="
+
+)=L="
+      "Object" form shall mean any form resulting from mechanical
+)=L="
+      transformation or translation of a Source form, including but
+)=L="
+      not limited to compiled object code, generated documentation,
+)=L="
+      and conversions to other media types.
+)=L="
+
+)=L="
+      "Work" shall mean the work of authorship, whether in Source or
+)=L="
+      Object form, made available under the License, as indicated by a
+)=L="
+      copyright notice that is included in or attached to the work
+)=L="
+      (an example is provided in the Appendix below).
+)=L="
+
+)=L="
+      "Derivative Works" shall mean any work, whether in Source or Object
+)=L="
+      form, that is based on (or derived from) the Work and for which the
+)=L="
+      editorial revisions, annotations, elaborations, or other modifications
+)=L="
+      represent, as a whole, an original work of authorship. For the purposes
+)=L="
+      of this License, Derivative Works shall not include works that remain
+)=L="
+      separable from, or merely link (or bind by name) to the interfaces of,
+)=L="
+      the Work and Derivative Works thereof.
+)=L="
+
+)=L="
+      "Contribution" shall mean any work of authorship, including
+)=L="
+      the original version of the Work and any modifications or additions
+)=L="
+      to that Work or Derivative Works thereof, that is intentionally
+)=L="
+      submitted to Licensor for inclusion in the Work by the copyright owner
+)=L="
+      or by an individual or Legal Entity authorized to submit on behalf of
+)=L="
+      the copyright owner. For the purposes of this definition, "submitted"
+)=L="
+      means any form of electronic, verbal, or written communication sent
+)=L="
+      to the Licensor or its representatives, including but not limited to
+)=L="
+      communication on electronic mailing lists, source code control systems,
+)=L="
+      and issue tracking systems that are managed by, or on behalf of, the
+)=L="
+      Licensor for the purpose of discussing and improving the Work, but
+)=L="
+      excluding communication that is conspicuously marked or otherwise
+)=L="
+      designated in writing by the copyright owner as "Not a Contribution."
+)=L="
+
+)=L="
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+)=L="
+      on behalf of whom a Contribution has been received by Licensor and
+)=L="
+      subsequently incorporated within the Work.
+)=L="
+
+)=L="
+   2. Grant of Copyright License. Subject to the terms and conditions of
+)=L="
+      this License, each Contributor hereby grants to You a perpetual,
+)=L="
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+)=L="
+      copyright license to reproduce, prepare Derivative Works of,
+)=L="
+      publicly display, publicly perform, sublicense, and distribute the
+)=L="
+      Work and such Derivative Works in Source or Object form.
+)=L="
+
+)=L="
+   3. Grant of Patent License. Subject to the terms and conditions of
+)=L="
+      this License, each Contributor hereby grants to You a perpetual,
+)=L="
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+)=L="
+      (except as stated in this section) patent license to make, have made,
+)=L="
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+)=L="
+      where such license applies only to those patent claims licensable
+)=L="
+      by such Contributor that are necessarily infringed by their
+)=L="
+      Contribution(s) alone or by combination of their Contribution(s)
+)=L="
+      with the Work to which such Contribution(s) was submitted. If You
+)=L="
+      institute patent litigation against any entity (including a
+)=L="
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+)=L="
+      or a Contribution incorporated within the Work constitutes direct
+)=L="
+      or contributory patent infringement, then any patent licenses
+)=L="
+      granted to You under this License for that Work shall terminate
+)=L="
+      as of the date such litigation is filed.
+)=L="
+
+)=L="
+   4. Redistribution. You may reproduce and distribute copies of the
+)=L="
+      Work or Derivative Works thereof in any medium, with or without
+)=L="
+      modifications, and in Source or Object form, provided that You
+)=L="
+      meet the following conditions:
+)=L="
+
+)=L="
+      (a) You must give any other recipients of the Work or
+)=L="
+          Derivative Works a copy of this License; and
+)=L="
+
+)=L="
+      (b) You must cause any modified files to carry prominent notices
+)=L="
+          stating that You changed the files; and
+)=L="
+
+)=L="
+      (c) You must retain, in the Source form of any Derivative Works
+)=L="
+          that You distribute, all copyright, patent, trademark, and
+)=L="
+          attribution notices from the Source form of the Work,
+)=L="
+          excluding those notices that do not pertain to any part of
+)=L="
+          the Derivative Works; and
+)=L="
+
+)=L="
+      (d) If the Work includes a "NOTICE" text file as part of its
+)=L="
+          distribution, then any Derivative Works that You distribute must
+)=L="
+          include a readable copy of the attribution notices contained
+)=L="
+          within such NOTICE file, excluding those notices that do not
+)=L="
+          pertain to any part of the Derivative Works, in at least one
+)=L="
+          of the following places: within a NOTICE text file distributed
+)=L="
+          as part of the Derivative Works; within the Source form or
+)=L="
+          documentation, if provided along with the Derivative Works; or,
+)=L="
+          within a display generated by the Derivative Works, if and
+)=L="
+          wherever such third-party notices normally appear. The contents
+)=L="
+          of the NOTICE file are for informational purposes only and
+)=L="
+          do not modify the License. You may add Your own attribution
+)=L="
+          notices within Derivative Works that You distribute, alongside
+)=L="
+          or as an addendum to the NOTICE text from the Work, provided
+)=L="
+          that such additional attribution notices cannot be construed
+)=L="
+          as modifying the License.
+)=L="
+
+)=L="
+      You may add Your own copyright statement to Your modifications and
+)=L="
+      may provide additional or different license terms and conditions
+)=L="
+      for use, reproduction, or distribution of Your modifications, or
+)=L="
+      for any such Derivative Works as a whole, provided Your use,
+)=L="
+      reproduction, and distribution of the Work otherwise complies with
+)=L="
+      the conditions stated in this License.
+)=L="
+
+)=L="
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+)=L="
+      any Contribution intentionally submitted for inclusion in the Work
+)=L="
+      by You to the Licensor shall be under the terms and conditions of
+)=L="
+      this License, without any additional terms or conditions.
+)=L="
+      Notwithstanding the above, nothing herein shall supersede or modify
+)=L="
+      the terms of any separate license agreement you may have executed
+)=L="
+      with Licensor regarding such Contributions.
+)=L="
+
+)=L="
+   6. Trademarks. This License does not grant permission to use the trade
+)=L="
+      names, trademarks, service marks, or product names of the Licensor,
+)=L="
+      except as required for reasonable and customary use in describing the
+)=L="
+      origin of the Work and reproducing the content of the NOTICE file.
+)=L="
+
+)=L="
+   7. Disclaimer of Warranty. Unless required by applicable law or
+)=L="
+      agreed to in writing, Licensor provides the Work (and each
+)=L="
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+)=L="
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+)=L="
+      implied, including, without limitation, any warranties or conditions
+)=L="
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+)=L="
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+)=L="
+      appropriateness of using or redistributing the Work and assume any
+)=L="
+      risks associated with Your exercise of permissions under this License.
+)=L="
+
+)=L="
+   8. Limitation of Liability. In no event and under no legal theory,
+)=L="
+      whether in tort (including negligence), contract, or otherwise,
+)=L="
+      unless required by applicable law (such as deliberate and grossly
+)=L="
+      negligent acts) or agreed to in writing, shall any Contributor be
+)=L="
+      liable to You for damages, including any direct, indirect, special,
+)=L="
+      incidental, or consequential damages of any character arising as a
+)=L="
+      result of this License or out of the use or inability to use the
+)=L="
+      Work (including but not limited to damages for loss of goodwill,
+)=L="
+      work stoppage, computer failure or malfunction, or any and all
+)=L="
+      other commercial damages or losses), even if such Contributor
+)=L="
+      has been advised of the possibility of such damages.
+)=L="
+
+)=L="
+   9. Accepting Warranty or Additional Liability. While redistributing
+)=L="
+      the Work or Derivative Works thereof, You may choose to offer,
+)=L="
+      and charge a fee for, acceptance of support, warranty, indemnity,
+)=L="
+      or other liability obligations and/or rights consistent with this
+)=L="
+      License. However, in accepting such obligations, You may act only
+)=L="
+      on Your own behalf and on Your sole responsibility, not on behalf
+)=L="
+      of any other Contributor, and only if You agree to indemnify,
+)=L="
+      defend, and hold each Contributor harmless for any liability
+)=L="
+      incurred by, or claims asserted against, such Contributor by reason
+)=L="
+      of your accepting any such warranty or additional liability.
+)=L="
+
+)=L="
+   END OF TERMS AND CONDITIONS
+)=L="
+
+
+License for licenses-LICENSE-jsonhpp
+====================================
+
+MIT License
+)=L="
+
+)=L="
+Copyright (c) 2013-2025 Niels Lohmann
+)=L="
+
+)=L="
+Permission is hereby granted, free of charge, to any person obtaining a copy
+)=L="
+of this software and associated documentation files (the "Software"), to deal
+)=L="
+in the Software without restriction, including without limitation the rights
+)=L="
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+)=L="
+copies of the Software, and to permit persons to whom the Software is
+)=L="
+furnished to do so, subject to the following conditions:
+)=L="
+
+)=L="
+The above copyright notice and this permission notice shall be included in all
+)=L="
+copies or substantial portions of the Software.
+)=L="
+
+)=L="
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+)=L="
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+)=L="
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+)=L="
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+)=L="
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+)=L="
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+)=L="
+SOFTWARE.
+)=L="
+
+
+License for licenses-LICENSE-shaderc
+====================================
+
+Shaderc and SPIRV-Tools
+)=L="
+
+)=L="
+Copyright 2015 The Shaderc Authors. All rights reserved.
+)=L="
+Copyright (c) 2015-2016 The Khronos Group Inc.
+)=L="
+Copyright (c) 2015-2016 Google Inc.
+)=L="
+Copyright (c) 2016 LunarG Inc.
+)=L="
+
+)=L="
+Apache License
+)=L="
+                           Version 2.0, January 2004
+)=L="
+                        http://www.apache.org/licenses/
+)=L="
+
+)=L="
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+)=L="
+
+)=L="
+   1. Definitions.
+)=L="
+
+)=L="
+      "License" shall mean the terms and conditions for use, reproduction,
+)=L="
+      and distribution as defined by Sections 1 through 9 of this document.
+)=L="
+
+)=L="
+      "Licensor" shall mean the copyright owner or entity authorized by
+)=L="
+      the copyright owner that is granting the License.
+)=L="
+
+)=L="
+      "Legal Entity" shall mean the union of the acting entity and all
+)=L="
+      other entities that control, are controlled by, or are under common
+)=L="
+      control with that entity. For the purposes of this definition,
+)=L="
+      "control" means (i) the power, direct or indirect, to cause the
+)=L="
+      direction or management of such entity, whether by contract or
+)=L="
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+)=L="
+      outstanding shares, or (iii) beneficial ownership of such entity.
+)=L="
+
+)=L="
+      "You" (or "Your") shall mean an individual or Legal Entity
+)=L="
+      exercising permissions granted by this License.
+)=L="
+
+)=L="
+      "Source" form shall mean the preferred form for making modifications,
+)=L="
+      including but not limited to software source code, documentation
+)=L="
+      source, and configuration files.
+)=L="
+
+)=L="
+      "Object" form shall mean any form resulting from mechanical
+)=L="
+      transformation or translation of a Source form, including but
+)=L="
+      not limited to compiled object code, generated documentation,
+)=L="
+      and conversions to other media types.
+)=L="
+
+)=L="
+      "Work" shall mean the work of authorship, whether in Source or
+)=L="
+      Object form, made available under the License, as indicated by a
+)=L="
+      copyright notice that is included in or attached to the work
+)=L="
+      (an example is provided in the Appendix below).
+)=L="
+
+)=L="
+      "Derivative Works" shall mean any work, whether in Source or Object
+)=L="
+      form, that is based on (or derived from) the Work and for which the
+)=L="
+      editorial revisions, annotations, elaborations, or other modifications
+)=L="
+      represent, as a whole, an original work of authorship. For the purposes
+)=L="
+      of this License, Derivative Works shall not include works that remain
+)=L="
+      separable from, or merely link (or bind by name) to the interfaces of,
+)=L="
+      the Work and Derivative Works thereof.
+)=L="
+
+)=L="
+      "Contribution" shall mean any work of authorship, including
+)=L="
+      the original version of the Work and any modifications or additions
+)=L="
+      to that Work or Derivative Works thereof, that is intentionally
+)=L="
+      submitted to Licensor for inclusion in the Work by the copyright owner
+)=L="
+      or by an individual or Legal Entity authorized to submit on behalf of
+)=L="
+      the copyright owner. For the purposes of this definition, "submitted"
+)=L="
+      means any form of electronic, verbal, or written communication sent
+)=L="
+      to the Licensor or its representatives, including but not limited to
+)=L="
+      communication on electronic mailing lists, source code control systems,
+)=L="
+      and issue tracking systems that are managed by, or on behalf of, the
+)=L="
+      Licensor for the purpose of discussing and improving the Work, but
+)=L="
+      excluding communication that is conspicuously marked or otherwise
+)=L="
+      designated in writing by the copyright owner as "Not a Contribution."
+)=L="
+
+)=L="
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+)=L="
+      on behalf of whom a Contribution has been received by Licensor and
+)=L="
+      subsequently incorporated within the Work.
+)=L="
+
+)=L="
+   2. Grant of Copyright License. Subject to the terms and conditions of
+)=L="
+      this License, each Contributor hereby grants to You a perpetual,
+)=L="
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+)=L="
+      copyright license to reproduce, prepare Derivative Works of,
+)=L="
+      publicly display, publicly perform, sublicense, and distribute the
+)=L="
+      Work and such Derivative Works in Source or Object form.
+)=L="
+
+)=L="
+   3. Grant of Patent License. Subject to the terms and conditions of
+)=L="
+      this License, each Contributor hereby grants to You a perpetual,
+)=L="
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+)=L="
+      (except as stated in this section) patent license to make, have made,
+)=L="
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+)=L="
+      where such license applies only to those patent claims licensable
+)=L="
+      by such Contributor that are necessarily infringed by their
+)=L="
+      Contribution(s) alone or by combination of their Contribution(s)
+)=L="
+      with the Work to which such Contribution(s) was submitted. If You
+)=L="
+      institute patent litigation against any entity (including a
+)=L="
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+)=L="
+      or a Contribution incorporated within the Work constitutes direct
+)=L="
+      or contributory patent infringement, then any patent licenses
+)=L="
+      granted to You under this License for that Work shall terminate
+)=L="
+      as of the date such litigation is filed.
+)=L="
+
+)=L="
+   4. Redistribution. You may reproduce and distribute copies of the
+)=L="
+      Work or Derivative Works thereof in any medium, with or without
+)=L="
+      modifications, and in Source or Object form, provided that You
+)=L="
+      meet the following conditions:
+)=L="
+
+)=L="
+      (a) You must give any other recipients of the Work or
+)=L="
+          Derivative Works a copy of this License; and
+)=L="
+
+)=L="
+      (b) You must cause any modified files to carry prominent notices
+)=L="
+          stating that You changed the files; and
+)=L="
+
+)=L="
+      (c) You must retain, in the Source form of any Derivative Works
+)=L="
+          that You distribute, all copyright, patent, trademark, and
+)=L="
+          attribution notices from the Source form of the Work,
+)=L="
+          excluding those notices that do not pertain to any part of
+)=L="
+          the Derivative Works; and
+)=L="
+
+)=L="
+      (d) If the Work includes a "NOTICE" text file as part of its
+)=L="
+          distribution, then any Derivative Works that You distribute must
+)=L="
+          include a readable copy of the attribution notices contained
+)=L="
+          within such NOTICE file, excluding those notices that do not
+)=L="
+          pertain to any part of the Derivative Works, in at least one
+)=L="
+          of the following places: within a NOTICE text file distributed
+)=L="
+          as part of the Derivative Works; within the Source form or
+)=L="
+          documentation, if provided along with the Derivative Works; or,
+)=L="
+          within a display generated by the Derivative Works, if and
+)=L="
+          wherever such third-party notices normally appear. The contents
+)=L="
+          of the NOTICE file are for informational purposes only and
+)=L="
+          do not modify the License. You may add Your own attribution
+)=L="
+          notices within Derivative Works that You distribute, alongside
+)=L="
+          or as an addendum to the NOTICE text from the Work, provided
+)=L="
+          that such additional attribution notices cannot be construed
+)=L="
+          as modifying the License.
+)=L="
+
+)=L="
+      You may add Your own copyright statement to Your modifications and
+)=L="
+      may provide additional or different license terms and conditions
+)=L="
+      for use, reproduction, or distribution of Your modifications, or
+)=L="
+      for any such Derivative Works as a whole, provided Your use,
+)=L="
+      reproduction, and distribution of the Work otherwise complies with
+)=L="
+      the conditions stated in this License.
+)=L="
+
+)=L="
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+)=L="
+      any Contribution intentionally submitted for inclusion in the Work
+)=L="
+      by You to the Licensor shall be under the terms and conditions of
+)=L="
+      this License, without any additional terms or conditions.
+)=L="
+      Notwithstanding the above, nothing herein shall supersede or modify
+)=L="
+      the terms of any separate license agreement you may have executed
+)=L="
+      with Licensor regarding such Contributions.
+)=L="
+
+)=L="
+   6. Trademarks. This License does not grant permission to use the trade
+)=L="
+      names, trademarks, service marks, or product names of the Licensor,
+)=L="
+      except as required for reasonable and customary use in describing the
+)=L="
+      origin of the Work and reproducing the content of the NOTICE file.
+)=L="
+
+)=L="
+   7. Disclaimer of Warranty. Unless required by applicable law or
+)=L="
+      agreed to in writing, Licensor provides the Work (and each
+)=L="
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+)=L="
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+)=L="
+      implied, including, without limitation, any warranties or conditions
+)=L="
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+)=L="
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+)=L="
+      appropriateness of using or redistributing the Work and assume any
+)=L="
+      risks associated with Your exercise of permissions under this License.
+)=L="
+
+)=L="
+   8. Limitation of Liability. In no event and under no legal theory,
+)=L="
+      whether in tort (including negligence), contract, or otherwise,
+)=L="
+      unless required by applicable law (such as deliberate and grossly
+)=L="
+      negligent acts) or agreed to in writing, shall any Contributor be
+)=L="
+      liable to You for damages, including any direct, indirect, special,
+)=L="
+      incidental, or consequential damages of any character arising as a
+)=L="
+      result of this License or out of the use or inability to use the
+)=L="
+      Work (including but not limited to damages for loss of goodwill,
+)=L="
+      work stoppage, computer failure or malfunction, or any and all
+)=L="
+      other commercial damages or losses), even if such Contributor
+)=L="
+      has been advised of the possibility of such damages.
+)=L="
+
+)=L="
+   9. Accepting Warranty or Additional Liability. While redistributing
+)=L="
+      the Work or Derivative Works thereof, You may choose to offer,
+)=L="
+      and charge a fee for, acceptance of support, warranty, indemnity,
+)=L="
+      or other liability obligations and/or rights consistent with this
+)=L="
+      License. However, in accepting such obligations, You may act only
+)=L="
+      on Your own behalf and on Your sole responsibility, not on behalf
+)=L="
+      of any other Contributor, and only if You agree to indemnify,
+)=L="
+      defend, and hold each Contributor harmless for any liability
+)=L="
+      incurred by, or claims asserted against, such Contributor by reason
+)=L="
+      of your accepting any such warranty or additional liability.
+)=L="
+
+)=L="
+   END OF TERMS AND CONDITIONS
+)=L="
+
+)=L="
+   APPENDIX: How to apply the Apache License to your work.
+)=L="
+
+)=L="
+      To apply the Apache License to your work, attach the following
+)=L="
+      boilerplate notice, with the fields enclosed by brackets "[]"
+)=L="
+      replaced with your own identifying information. (Don't include
+)=L="
+      the brackets!)  The text should be enclosed in the appropriate
+)=L="
+      comment syntax for the file format. We also recommend that a
+)=L="
+      file or class name and description of purpose be included on the
+)=L="
+      same "printed page" as the copyright notice for easier
+)=L="
+      identification within third-party archives.
+)=L="
+
+)=L="
+   Copyright [yyyy] [name of copyright owner]
+)=L="
+
+)=L="
+   Licensed under the Apache License, Version 2.0 (the "License");
+)=L="
+   you may not use this file except in compliance with the License.
+)=L="
+   You may obtain a copy of the License at
+)=L="
+
+)=L="
+       http://www.apache.org/licenses/LICENSE-2.0
+)=L="
+
+)=L="
+   Unless required by applicable law or agreed to in writing, software
+)=L="
+   distributed under the License is distributed on an "AS IS" BASIS,
+)=L="
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+)=L="
+   See the License for the specific language governing permissions and
+)=L="
+   limitations under the License.
+)=L="
+
+)=L="
+glslang
+)=L="
+
+)=L="
+Copyright (C) 2002-2005  3Dlabs Inc. Ltd.
+)=L="
+Copyright (C) 2012-2013 LunarG, Inc.
+)=L="
+Copyright (C) 2012-2015 LunarG, Inc.
+)=L="
+Copyright (C) 2012-2016 LunarG, Inc.
+)=L="
+Copyright (C) 2013 LunarG, Inc.
+)=L="
+Copyright (C) 2013-2016 LunarG, Inc.
+)=L="
+Copyright (C) 2014 LunarG, Inc.
+)=L="
+Copyright (C) 2014-2015 LunarG, Inc.
+)=L="
+Copyright (C) 2014-2016 LunarG, Inc.
+)=L="
+Copyright (C) 2015-2016 Google, Inc.
+)=L="
+Copyright (C) 2015-2018 Google, Inc.
+)=L="
+Copyright (C) 2015-2019 Google, Inc.
+)=L="
+Copyright (C) 2015-2020 Google, Inc.
+)=L="
+Copyright (C) 2016 Google, Inc.
+)=L="
+Copyright (C) 2016 LunarG, Inc.
+)=L="
+Copyright (C) 2016-2017 LunarG, Inc.
+)=L="
+Copyright (C) 2016-2018 Google, Inc.
+)=L="
+Copyright (C) 2017 ARM Limited.
+)=L="
+Copyright (C) 2017 LunarG, Inc.
+)=L="
+Copyright (C) 2017, 2019 ARM Limited.
+)=L="
+Copyright (C) 2017, 2022-2024 Arm Limited.
+)=L="
+Copyright (C) 2017, 2022-2025 Arm Limited.
+)=L="
+Copyright (C) 2017-2018 Google, Inc.
+)=L="
+Copyright (C) 2018 Google, Inc.
+)=L="
+Copyright (C) 2018 The Khronos Group Inc.
+)=L="
+Copyright (C) 2018-2020 Google, Inc.
+)=L="
+Copyright (C) 2019 Google, Inc.
+)=L="
+Copyright (C) 2020 Advanced Micro Devices, Inc. All rights reserved.
+)=L="
+Copyright (C) 2020 Google, Inc.
+)=L="
+Copyright (C) 2020-2021 Advanced Micro Devices, Inc. All rights reserved.
+)=L="
+Copyright (C) 2022-2024 Arm Limited.
+)=L="
+Copyright (C) 2022-2025 Arm Limited.
+)=L="
+Copyright (C) 2023 LunarG, Inc.
+)=L="
+Copyright (C) 2023 Mobica Limited.
+)=L="
+Copyright (C) 2024 Ravi Prakash Singh.
+)=L="
+Copyright (C) 2024 The Khronos Group Inc.
+)=L="
+Copyright (C) 2024, 2026 Valve Corporation.
+)=L="
+Copyright (C) 2025 Jan Kelemen
+)=L="
+Copyright (C) 2026 Valve Corporation.
+)=L="
+Copyright (c) 2002, NVIDIA Corporation.
+)=L="
+Copyright (c) 2002-2010 The ANGLE Project Authors.
+)=L="
+Copyright (c) 2013 The Khronos Group Inc.
+)=L="
+Copyright (c) 2014-2016 The Khronos Group Inc.
+)=L="
+Copyright (c) 2014-2017 The Khronos Group Inc.
+)=L="
+Copyright (c) 2014-2020 The Khronos Group Inc.
+)=L="
+Copyright (c) 2015-2016 The Khronos Group Inc.
+)=L="
+Copyright (c) 2018 The Khronos Group Inc.
+)=L="
+Copyright (c) 2019, Viktor Latypov
+)=L="
+Copyright (c) 2020 The Khronos Group Inc.
+)=L="
+Copyright (c) 2020, Travis Fort
+)=L="
+Copyright (c) 2021 The Khronos Group Inc.
+)=L="
+Copyright (c) 2022, 2025 ARM Limited
+)=L="
+Copyright (c) 2023, Mobica Limited
+)=L="
+Copyright 2026 Google LLC
+)=L="
+
+)=L="
+3-Clause BSD License
+)=L="
+
+)=L="
+All rights reserved.
+)=L="
+
+)=L="
+Redistribution and use in source and binary forms, with or without
+)=L="
+modification, are permitted provided that the following conditions
+)=L="
+are met:
+)=L="
+
+)=L="
+   Redistributions of source code must retain the above copyright
+)=L="
+   notice, this list of conditions and the following disclaimer.
+)=L="
+
+)=L="
+   Redistributions in binary form must reproduce the above
+)=L="
+   copyright notice, this list of conditions and the following
+)=L="
+   disclaimer in the documentation and/or other materials provided
+)=L="
+   with the distribution.
+)=L="
+
+)=L="
+   Neither the name of 3Dlabs Inc. Ltd. nor the names of its
+)=L="
+   contributors may be used to endorse or promote products derived
+)=L="
+   from this software without specific prior written permission.
+)=L="
+
+)=L="
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+)=L="
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+)=L="
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+)=L="
+FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+)=L="
+COPYRIGHT HOLDERS OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+)=L="
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+)=L="
+BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+)=L="
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+)=L="
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+)=L="
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+)=L="
+ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+)=L="
+POSSIBILITY OF SUCH DAMAGE.
+)=L="
+
+)=L="
+Some glslang files name Google Inc. or The Khronos Group Inc. in the third condition in place of 3Dlabs Inc. Ltd.
+)=L="
+
+)=L="
+2-Clause BSD License
+)=L="
+
+)=L="
+Copyright 2020 The Khronos Group Inc
+)=L="
+
+)=L="
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+)=L="
+
+)=L="
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+)=L="
+
+)=L="
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+)=L="
+
+)=L="
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+)=L="
+
+)=L="
+MIT License
+)=L="
+
+)=L="
+Copyright 2020 The Khronos Group Inc
+)=L="
+
+)=L="
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+)=L="
+
+)=L="
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+)=L="
+
+)=L="
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+)=L="
+
+)=L="
+glslang preprocessor
+)=L="
+
+)=L="
+Copyright (c) 2002, NVIDIA Corporation.
+)=L="
+
+)=L="
+NVIDIA Corporation("NVIDIA") supplies this software to you in
+)=L="
+consideration of your agreement to the following terms, and your use,
+)=L="
+installation, modification or redistribution of this NVIDIA software
+)=L="
+constitutes acceptance of these terms.  If you do not agree with these
+)=L="
+terms, please do not use, install, modify or redistribute this NVIDIA
+)=L="
+software.
+)=L="
+
+)=L="
+In consideration of your agreement to abide by the following terms, and
+)=L="
+subject to these terms, NVIDIA grants you a personal, non-exclusive
+)=L="
+license, under NVIDIA's copyrights in this original NVIDIA software (the
+)=L="
+"NVIDIA Software"), to use, reproduce, modify and redistribute the
+)=L="
+NVIDIA Software, with or without modifications, in source and/or binary
+)=L="
+forms; provided that if you redistribute the NVIDIA Software, you must
+)=L="
+retain the copyright notice of NVIDIA, this notice and the following
+)=L="
+text and disclaimers in all such redistributions of the NVIDIA Software.
+)=L="
+Neither the name, trademarks, service marks nor logos of NVIDIA
+)=L="
+Corporation may be used to endorse or promote products derived from the
+)=L="
+NVIDIA Software without specific prior written permission from NVIDIA.
+)=L="
+Except as expressly stated in this notice, no other rights or licenses
+)=L="
+express or implied, are granted by NVIDIA herein, including but not
+)=L="
+limited to any patent rights that may be infringed by your derivative
+)=L="
+works or by other works in which the NVIDIA Software may be
+)=L="
+incorporated. No hardware is licensed hereunder.
+)=L="
+
+)=L="
+THE NVIDIA SOFTWARE IS BEING PROVIDED ON AN "AS IS" BASIS, WITHOUT
+)=L="
+WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED,
+)=L="
+INCLUDING WITHOUT LIMITATION, WARRANTIES OR CONDITIONS OF TITLE,
+)=L="
+NON-INFRINGEMENT, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR
+)=L="
+ITS USE AND OPERATION EITHER ALONE OR IN COMBINATION WITH OTHER
+)=L="
+PRODUCTS.
+)=L="
+
+)=L="
+IN NO EVENT SHALL NVIDIA BE LIABLE FOR ANY SPECIAL, INDIRECT,
+)=L="
+INCIDENTAL, EXEMPLARY, CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+)=L="
+TO, LOST PROFITS; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+)=L="
+USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) OR ARISING IN ANY WAY
+)=L="
+OUT OF THE USE, REPRODUCTION, MODIFICATION AND/OR DISTRIBUTION OF THE
+)=L="
+NVIDIA SOFTWARE, HOWEVER CAUSED AND WHETHER UNDER THEORY OF CONTRACT,
+)=L="
+TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHERWISE, EVEN IF
+)=L="
+NVIDIA HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+)=L="
+
+)=L="
+Copyright (c) 2014-2020 The Khronos Group Inc.
+)=L="
+
+)=L="
+Permission is hereby granted, free of charge, to any person obtaining a copy
+)=L="
+of this software and/or associated documentation files (the "Materials"),
+)=L="
+to deal in the Materials without restriction, including without limitation
+)=L="
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+)=L="
+and/or sell copies of the Materials, and to permit persons to whom the
+)=L="
+Materials are furnished to do so, subject to the following conditions:
+)=L="
+
+)=L="
+The above copyright notice and this permission notice shall be included in
+)=L="
+all copies or substantial portions of the Materials.
+)=L="
+
+)=L="
+MODIFICATIONS TO THIS FILE MAY MEAN IT NO LONGER ACCURATELY REFLECTS KHRONOS
+)=L="
+STANDARDS. THE UNMODIFIED, NORMATIVE VERSIONS OF KHRONOS SPECIFICATIONS AND
+)=L="
+HEADER INFORMATION ARE LOCATED AT https://www.khronos.org/registry/
+)=L="
+
+)=L="
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+)=L="
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+)=L="
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+)=L="
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+)=L="
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+)=L="
+FROM,OUT OF OR IN CONNECTION WITH THE MATERIALS OR THE USE OR OTHER DEALINGS
+)=L="
+IN THE MATERIALS.
+)=L="
+
+)=L="
+Copyright (c) 2013 The Khronos Group Inc.
+)=L="
+
+)=L="
+Permission is hereby granted, free of charge, to any person obtaining a
+)=L="
+copy of this software and/or associated documentation files (the
+)=L="
+"Materials"), to deal in the Materials without restriction, including
+)=L="
+without limitation the rights to use, copy, modify, merge, publish,
+)=L="
+distribute, sublicense, and/or sell copies of the Materials, and to
+)=L="
+permit persons to whom the Materials are furnished to do so, subject to
+)=L="
+the following conditions:
+)=L="
+
+)=L="
+The above copyright notice and this permission notice shall be included
+)=L="
+in all copies or substantial portions of the Materials.
+)=L="
+
+)=L="
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+)=L="
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+)=L="
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+)=L="
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+)=L="
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+)=L="
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+)=L="
+MATERIALS OR THE USE OR OTHER DEALINGS IN THE MATERIALS.
+)=L="
+
+)=L="
+SPIRV-Headers (generated headers)
+)=L="
+
+)=L="
+Copyright (c) 2015-2024 The Khronos Group Inc.
+)=L="
+
+)=L="
+Permission is hereby granted, free of charge, to any person obtaining a
+)=L="
+copy of this software and/or associated documentation files (the
+)=L="
+"Materials"), to deal in the Materials without restriction, including
+)=L="
+without limitation the rights to use, copy, modify, merge, publish,
+)=L="
+distribute, sublicense, and/or sell copies of the Materials, and to
+)=L="
+permit persons to whom the Materials are furnished to do so, subject to
+)=L="
+the following conditions:
+)=L="
+
+)=L="
+The above copyright notice and this permission notice shall be included
+)=L="
+in all copies or substantial portions of the Materials.
+)=L="
+
+)=L="
+MODIFICATIONS TO THIS FILE MAY MEAN IT NO LONGER ACCURATELY REFLECTS
+)=L="
+KHRONOS STANDARDS. THE UNMODIFIED, NORMATIVE VERSIONS OF KHRONOS
+)=L="
+SPECIFICATIONS AND HEADER INFORMATION ARE LOCATED AT
+)=L="
+   https://www.khronos.org/registry/
+)=L="
+
+)=L="
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+)=L="
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+)=L="
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+)=L="
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+)=L="
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+)=L="
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+)=L="
+MATERIALS OR THE USE OR OTHER DEALINGS IN THE MATERIALS.
+)=L="
+
+
+License for llamafile-sgemm
+===========================
+
+Copyright 2024 Mozilla Foundation
+)=L="
+//
+)=L="
+// Permission is hereby granted, free of charge, to any person obtaining
+)=L="
+// a copy of this software and associated documentation files (the
+)=L="
+// "Software"), to deal in the Software without restriction, including
+)=L="
+// without limitation the rights to use, copy, modify, merge, publish,
+)=L="
+// distribute, sublicense, and/or sell copies of the Software, and to
+)=L="
+// permit persons to whom the Software is furnished to do so, subject to
+)=L="
+// the following conditions:
+)=L="
+//
+)=L="
+// The above copyright notice and this permission notice shall be
+)=L="
+// included in all copies or substantial portions of the Software.
+)=L="
+//
+)=L="
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+)=L="
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+)=L="
+// MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+)=L="
+// NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
+)=L="
+// BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+)=L="
+// ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+)=L="
+// CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+)=L="
+// SOFTWARE.
+

@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#050505">
 <script src="/assets/am-local/theme.js"></script>
 <link rel="icon" href="/assets/am-local/mark-gradient.svg">
-<link rel="stylesheet" href="/assets/am-local/workspace.css">
+<link rel="stylesheet" href="/assets/am-local/workspace.css?v=3">
 <title>AutoMinds Local | Workspace</title>
 <script type="module" src="/assets/am-local/workspace.js"></script></head>
 <body class="workspace"><header><div class="shell bar"><a class="brand" href="/local-ai" aria-label="AutoMinds Local"><img src="/assets/am-local/mark.svg" width="32" height="32" alt="">AutoMinds</a>
@@ -17,10 +17,10 @@
 <button id="clear" class="button dark compact"><svg><use href="/assets/am-local/icons.svg#plus"/></svg> New chat</button></div>
 </div></div></header>
 <main class="studio">
-<div class="status"><div><i id="light" class="on"></i><strong id="model" role="status">Local tools · This browser</strong></div><button type="button" class="textlink" id="details">How it works</button></div><section id="start">
+<div class="status"><div><i id="light" class="on"></i><strong id="model" role="status">Local tools · This browser</strong></div><div class="studio-options"><button type="button" class="textlink" id="details">How it works</button><a class="button compact dark" href="/model" target="_blank" rel="noopener noreferrer" id="local-model">Load model <svg><use href="/assets/am-local/icons.svg#up"/></svg></a></div></div><section id="start">
 <img src="/assets/am-local/mark-gradient.svg" width="68" height="68" alt="">
 <h1>What can I help with<span>?</span></h1>
-<p>Pick a task to try an example, or paste your own notes below.</p>
+<p>Try a note tool below or load your own model for AI chat.</p>
 <div class="prompts">
 <button data-example="call"><svg><use href="/assets/am-local/icons.svg#phone"/></svg>Organize call notes</button>
 <button data-example="brief"><svg><use href="/assets/am-local/icons.svg#doc"/></svg>Summarize a report</button>
@@ -39,4 +39,4 @@
 </form>
 <p><svg><use href="/assets/am-local/icons.svg#lock"/></svg> Text stays in this tab. Use sample data here. For client files, use your licensed workspace.</p>
 </div></main>
-<dialog id="modal"><div class="dialogbar"><h2>AutoMinds Local</h2><button id="close" aria-label="Close">×</button></div><p>Here you can organize notes, extract tasks, summarize reports and prepare email drafts in your browser. Each task uses text rules, so you can check the wording against the source.</p><p id="ai-info">This browser has no ready on-device chat model. Use your licensed company workspace for full AI chat and document analysis.</p><p>AutoMinds sends no notes to a cloud model. Reopening this page clears the session. Copying or saving results moves them outside this tab.</p><a class="button primary compact" href="/local-ai#pricing">See license plans</a></dialog></body></html>
+<dialog id="modal"><div class="dialogbar"><h2>AutoMinds Local</h2><button id="close" aria-label="Close">×</button></div><p>Here you can organize notes, extract tasks, summarize reports and prepare email drafts in your browser. Each task uses text rules, so you can check the wording against the source.</p><p id="ai-info">Choose Load model to open a GGUF model on this device. For company chat and document analysis, use the licensed workspace.</p><p>AutoMinds sends no notes to a cloud model. Reopening this page clears the session. Copying or saving results moves them outside this tab.</p><a class="button primary compact" href="/local-ai#pricing">See license plans</a></dialog></body></html>

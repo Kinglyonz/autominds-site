@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src blob:; connect-src https://autominds.org/assets/am-local/runtime/wllama-4.1.0.wasm blob:; img-src 'self'; font-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>AutoMinds Local | Chat with a model</title>
+<script src="/assets/am-local/theme.js"></script>
+<link rel="icon" href="/assets/am-local/mark-gradient.svg">
+<link rel="stylesheet" href="/assets/am-local/workspace.css">
+<link rel="stylesheet" href="/assets/am-local/model.css">
+<script type="module" src="/assets/am-local/model-chat.js"></script>
+</head>
+<body class="workspace">
+<header><div class="shell bar"><a class="brand" href="/local-ai"><img src="/assets/am-local/mark.svg" width="32" height="32" alt="">AutoMinds</a>
+<div class="tools"><a class="textlink" href="/workspace">Workspace</a><a class="textlink" href="/local-ai#pricing">Pricing</a>
+<div class="header-actions"><button type="button" data-theme-toggle hidden aria-label="Switch to light mode">
+<svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+</button><button type="button" id="clear" class="button compact dark" disabled>New chat</button></div></div></div></header>
+<main class="studio">
+<div class="status"><div><i id="light"></i><strong id="model" role="status">No model loaded</strong></div><button type="button" class="textlink" id="unload" hidden>Unload model</button></div>
+<section id="start">
+<img src="/assets/am-local/mark-gradient.svg" width="68" height="68" alt="">
+<h1>Chat with your model<span>.</span></h1>
+<p>Choose a trusted GGUF chat model from your computer. AutoMinds runs it here, in this tab.</p>
+<input type="file" id="gguf" accept=".gguf" hidden>
+<button class="button primary" id="choose" type="button">Choose GGUF file <svg><use href="/assets/am-local/icons.svg#arrow"/></svg></button>
+<p class="tips">Start with a small quantized model that fits in memory. Large files can slow down your browser. The first load fetches about 10 MB of runtime software from AutoMinds.</p>
+<a class="textlink" href="/workspace">Try note tools without a model</a>
+</section>
+<div id="thread" role="log" aria-label="Conversation"></div>
+<div class="dock">
+<div id="problem" role="alert" hidden></div>
+<form id="chat" autocomplete="off" hidden>
+<textarea id="message" rows="3" spellcheck="false" maxlength="3800" placeholder="Ask your local model…" aria-label="Message your local model"></textarea>
+<div><span id="hint">Enter to send · Shift + Enter for a new line</span><button type="submit" id="send" aria-label="Send message" disabled><svg><use href="/assets/am-local/icons.svg#send"/></svg></button></div>
+</form>
+<p>Model files and prompts stay on this device. Use sample data and review answers. <a href="/assets/am-local/runtime/licenses.txt" target="_blank" rel="noopener">Software licenses</a></p>
+</div></main></body></html>
