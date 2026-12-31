@@ -19,6 +19,7 @@
     <meta name="twitter:description" content="AutoMinds deploys AI agents, automation, AI websites, marketing, and consulting — your AI team running 24/7.">
     <meta name="twitter:image" content="https://autominds.org/assets/og-image.png">
     <script defer src="/assets/am-local/measurement.js"></script>
+    <script defer src="/assets/am-local/pricing.js"></script>
     <script>
     if (new URLSearchParams(location.search).get('interest') === 'local-ai') {
         document.documentElement.classList.add('local-inquiry');
@@ -581,7 +582,7 @@ footer {
         </a>
         <div class="nav-links">
             <a href="ami.html">AMI Suite</a>
-            <a href="/saywel">SayWel</a>
+            <a href="https://sayw3l.com/">SayW3L</a>
             <a href="#services">Services</a>
             <a href="#pricing">Pricing</a>
             <a href="assessment.html">Assessment</a>
@@ -815,8 +816,8 @@ footer {
             <a href="/local-ai">← AutoMinds Local</a>
             <h1>Request a quote<span>.</span></h1>
             <p>Tell us who will use the service and where it will run. AutoMinds reviews your setup and confirms the price before activation.</p>
-            <div class="inquiry-cost"><strong>From $199</strong> per company, per server, each month</div>
-            <p>Three companies sharing one server need three licenses. That starts at $597 a month before setup, hosting and tax.</p>
+            <div class="inquiry-cost" role="status"><strong id="inquiry-rate">Custom quote</strong><span id="inquiry-plan">One license per company on each server</span></div>
+            <p>Three companies sharing one server need three licenses. Setup, hosting, support and tax are separate. <a href="/local-ai#pricing">See all plans</a></p>
             <a href="/local-ai#costs">Compare your costs →</a>
         </div>
         <div class="inquiry-panel">
@@ -833,6 +834,17 @@ footer {
         <fieldset id="inquiry-fields" disabled hidden>
             <legend>Deployment details</legend>
             <label>Organization<input required name="company" autocomplete="organization" maxlength="120" placeholder="Company or agency name"></label>
+            <label>License plan
+                <select name="plan" id="inquiry-tier">
+                    <option value="">Help us choose</option>
+                    <option value="starter">Starter · up to 10 users</option>
+                    <option value="business">Business · up to 25 users</option>
+                    <option value="professional">Professional · up to 50 users</option>
+                    <option value="capacity">Capacity review · 51–99 users</option>
+                    <option value="enterprise">Enterprise · 100+ users</option>
+                    <option value="government">Government · custom quote</option>
+                </select>
+            </label>
             <label>Hosting preference
                 <select name="hosting">
                     <option>Our own server</option>
@@ -1022,7 +1034,7 @@ document.getElementById('contact-form').addEventListener('submit', async (e) => 
             method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ name: data.name, email: data.email, _replyto: data.email,
                                    _subject: data.subject || 'Website contact', message: data.message,
-                                   ...(localLicenseInquiry ? {Organization:data.company, Hosting:data.hosting, Companies:data.companies, Servers:data.servers} : {}),
+                                   ...(localLicenseInquiry ? {Organization:data.company, Plan:data.plan || 'Help us choose', Hosting:data.hosting, Companies:data.companies, Servers:data.servers} : {}),
                                    ...(localLicenseInquiry && data.localUpdates === 'yes' ? {Local_updates:'Requested'} : {}),
                                    _template: 'table', _captcha: 'false' }),
         });

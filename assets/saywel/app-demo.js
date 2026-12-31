@@ -1,4 +1,4 @@
-// SayWel, clickable: the real app's answer window with sample cues for each kind of call.
+// SayW3L, clickable: the real app's answer window with sample cues for each kind of call.
 // Labels, line kinds and the "not in your files" wording are the app's own (lean/app.js, cueRow).
 // The content is a sample: a made-up candidate, client brief and course notes. In the app, every cue comes
 // from your own files, live, while the other person is still talking.
@@ -209,7 +209,7 @@
     qtext.textContent = "";
     asker.textContent = m.quiz ? "Quiz me, from your notes" : m.call[0].name + " asks";
     // The other person speaks (the quiz speaks for itself): their tile lights up and their words appear as
-    // captions, and SayWel's bar fills in the question at the same time.
+    // captions, and SayW3L's bar fills in the question at the same time.
     const speaker = m.quiz ? null : tiles[0], you = tiles[1];
     you.classList.remove("speaking");
     if (speaker) speaker.classList.add("speaking");

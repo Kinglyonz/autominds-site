@@ -29,7 +29,7 @@
   "image":"https://autominds.org/assets/am-local/local-preview.jpg",
   "provider":{"@type":"Organization","name":"AutoMinds","url":"https://autominds.org/"},
   "description":"License a private AI workspace for an approved company and server. Deployment and hosting costs are quoted separately.",
-  "offers":{"@type":"Offer","name":"Monthly license for one company on one server","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":"199.00","priceCurrency":"USD","unitText":"month"},"url":"https://autominds.org/local-ai#pricing"}
+  "offers":{"@type":"Offer","name":"Monthly license for one company on one server","url":"https://autominds.org/local-ai#pricing"}
 }
 </script>
 <link rel="icon" href="/assets/am-local/mark-gradient.svg">
@@ -40,6 +40,7 @@
 <link rel="stylesheet" href="/assets/am-local/measurement.css">
 <script defer src="/assets/am-local/measurement.js"></script>
 <script defer src="/assets/am-local/calculator.js"></script>
+<script defer src="/assets/am-local/pricing.js"></script>
 <script defer src="/assets/am-local/product.js"></script>
 </head>
 <body>
@@ -99,16 +100,27 @@
 <div class="save-row"><button class="pill compact" type="button" id="print">Print or save estimate <svg><use href="#go"/></svg></button><p>Illustrative costs in USD, before tax. Actual results depend on workload and capacity.</p></div>
 </section>
 <section class="band" id="pricing"><div class="wrap block">
-<div class="eyebrow">Pricing &amp; licensing</div><h2>One server. Separate licenses<span>.</span></h2>
-<p class="lede">Your company can run its own server or use an approved hosting partner. AutoMinds reviews each deployment and issues licenses directly to each company.</p>
+<div class="eyebrow">Pricing &amp; licensing</div><h2>Choose a plan for your team<span>.</span></h2>
+<p class="lede">Each license covers one company on one approved server. All plans include a private workspace, text API and usage reports, with no per-token fee from AutoMinds.</p>
+<p id="price-status" class="fine" role="status">Request a quote for current monthly rates.</p>
 <div class="prices">
-<article><div class="eyeline">Company license · From</div><div class="amount">$199 <small>per month, per company on one server</small></div>
-<ul><li>Private workspace and text API for enrolled users</li><li>Company access, usage reports and renewals</li><li>No per-token fee from AutoMinds</li></ul>
-<a class="pill primary" data-license-link="pricing" href="/services?interest=local-ai#contact">Request a quote <svg><use href="#go"/></svg></a></article>
-<article><div class="eyeline">Deployment &amp; hosting</div><div class="amount">Custom <small>quoted separately</small></div>
-<ul><li>Server capacity and network review</li><li>Setup, user enrollment and support options</li><li>Hosting terms for partners serving multiple clients</li></ul>
-<a class="pill" href="#license">Review license terms <svg><use href="#next"/></svg></a></article></div>
-<p class="fine">Starting price in USD, before taxes. Hardware, hosting, setup and third-party rights are separate. AutoMinds confirms pricing, access and support in a signed order before deployment.</p>
+<article><h3>Starter</h3><p>Up to 10 users</p>
+<div class="amount" data-rate="starter">By quote</div>
+<a class="pill" data-license-link="pricing" aria-label="Request a Starter quote" href="/services?interest=local-ai&amp;plan=starter#contact">Get a quote <svg><use href="#go"/></svg></a></article>
+<article><h3>Business</h3><p>Up to 25 users</p>
+<div class="amount" data-rate="business">By quote</div>
+<a class="pill" data-license-link="pricing" aria-label="Request a Business quote" href="/services?interest=local-ai&amp;plan=business#contact">Get a quote <svg><use href="#go"/></svg></a></article>
+<article><h3>Professional</h3><p>Up to 50 users</p>
+<div class="amount" data-rate="professional">By quote</div>
+<a class="pill" data-license-link="pricing" aria-label="Request a Professional quote" href="/services?interest=local-ai&amp;plan=professional#contact">Get a quote <svg><use href="#go"/></svg></a></article>
+<article><h3>Enterprise</h3><p>100+ users · Capacity review</p>
+<div class="amount" data-rate="enterprise">By quote</div>
+<a class="pill" data-license-link="pricing" aria-label="Request an Enterprise quote" href="/services?interest=local-ai&amp;plan=enterprise#contact">Get a quote <svg><use href="#go"/></svg></a></article>
+<article class="agency"><div><h3>Government</h3><p>Custom quote after a review of agency requirements, security and deployment.</p></div>
+<a class="pill" data-license-link="pricing" href="/services?interest=local-ai&amp;plan=government#contact">Request an agency quote <svg><use href="#go"/></svg></a></article>
+</div>
+<p class="fine">For 51–99 users, <a class="inquiry-email" data-license-link="pricing" href="/services?interest=local-ai&amp;plan=capacity#contact">request a capacity review</a>. Each company license supports up to 100 enrolled users on a host. Larger teams need a deployment review and may need additional licensed servers.</p>
+<p class="fine">Rates are in USD before tax. Hardware, deployment, hosting, support and third-party rights are quoted separately. AutoMinds reviews each deployment and confirms the terms in a signed order. <a class="inquiry-email" href="#license">Review license terms</a></p>
 </div></section>
 <section class="wrap block questions" id="faq">
 <div><div class="eyebrow">Before you start</div><h2>Questions<span>?</span></h2><a class="text-link" data-license-link="faq" href="/services?interest=local-ai#contact">Talk to AutoMinds <svg><use href="#go"/></svg></a></div>

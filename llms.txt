@@ -5,13 +5,13 @@
 ## Products
 
 - [AutoMinds Local](https://autominds.org/local-ai) runs text workflows on a company server or an approved partner host.
-- [SayWel](https://autominds.org/saywel) shows conversation cues from a user's own notes, slides or résumé. It has its own pricing and data flow.
+- [SayW3L](https://sayw3l.com/) finds a reply and its source in your files while you are on a call. It has its own pricing and data flow.
 - [AutoMinds Assistant](https://autominds.org/#ultron) is a desktop assistant in development, based on Open Ultron.
 
 ## AutoMinds Local licensing
 
 - [Company licenses](https://autominds.org/local-ai#license) cover a named company, its approved users and one identified server. Multiple companies on one partner server need separate licenses and a hosting agreement.
-- [Pricing](https://autominds.org/local-ai#pricing) starts at $199 per month per company on one server. Setup, hosting and hardware are separate.
+- [Pricing](https://autominds.org/local-ai#pricing) is monthly per company on one server. See the [current USD catalog](https://autominds.org/api/pricing) for Starter, Business, Professional and the Enterprise starting rate. Government licenses require a quote. Setup, hosting and hardware are separate.
 - [Examples](https://autominds.org/local-ai#examples) use fictional meeting notes, reports and client emails.
 - [Cost comparison](https://autominds.org/local-ai#costs) includes retained cloud costs, equipment, power and human review.
 - [License inquiries](https://autominds.org/services?interest=local-ai#contact) should describe the intended workflow without sensitive data.

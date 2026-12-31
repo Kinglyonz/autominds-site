@@ -1,4 +1,4 @@
-// SayWel pilot sign-up. Sent from the visitor's browser straight to FormSubmit, which emails it to the AutoMinds
+// SayW3L pilot sign-up. Sent from the visitor's browser straight to FormSubmit, which emails it to the AutoMinds
 // inbox (the string below is FormSubmit's private alias for it). FormSubmit refuses requests from Vercel's servers
 // (403, found 2026-12-02), so the page sends it, not /api/contact. On failure, it offers a prefilled email instead.
 const PILOT_ENDPOINT = "https://formsubmit.co/ajax/7351a8293c37a8a4796399ff0b75ee6b";
@@ -16,12 +16,12 @@ const PILOT_ENDPOINT = "https://formsubmit.co/ajax/7351a8293c37a8a4796399ff0b75e
 
   function summary(d) {
     return [
-      "SayWel pilot request",
+      "SayW3L pilot request",
       "Computer: " + d.platform,
       "Use: " + d.use,
       "Anthropic key: " + d.key,
       "Plan interest: " + (d.plan || "pilot"),
-      "Agreed to use SayWel only where AI help is allowed, and to tell people on the call: yes",
+      "Agreed to use SayW3L only where AI help is allowed, and to tell people on the call: yes",
       d.note ? "Note: " + d.note : "",
     ].filter(Boolean).join("\n");
   }
@@ -43,7 +43,7 @@ const PILOT_ENDPOINT = "https://formsubmit.co/ajax/7351a8293c37a8a4796399ff0b75e
           name: d.name.trim(),
           email: d.email.trim(),
           _replyto: d.email.trim(),
-          _subject: "SayWel pilot: " + d.platform,
+          _subject: "SayW3L pilot: " + d.platform,
           message,
           _template: "table",
           _captcha: "false",
@@ -59,7 +59,7 @@ const PILOT_ENDPOINT = "https://formsubmit.co/ajax/7351a8293c37a8a4796399ff0b75e
       button.disabled = false;
       button.textContent = label;
       const mail = error.querySelector("a");
-      mail.href = "mailto:admin@autominds.org?subject=" + encodeURIComponent("SayWel pilot request") +
+      mail.href = "mailto:admin@autominds.org?subject=" + encodeURIComponent("SayW3L pilot request") +
         "&body=" + encodeURIComponent("Name: " + d.name + "\nEmail: " + d.email + "\n\n" + message);
       error.hidden = false;
     }

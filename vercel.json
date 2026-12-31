@@ -24,6 +24,26 @@
             ],
             "destination": "https://autominds.org/:path*",
             "permanent": true
+        },
+        {
+            "source": "/saywel",
+            "destination": "https://sayw3l.com/",
+            "permanent": false
+        },
+        {
+            "source": "/sayw3l",
+            "destination": "https://sayw3l.com/",
+            "permanent": false
+        },
+        {
+            "source": "/saywell-early-access",
+            "destination": "https://sayw3l.com/",
+            "permanent": false
+        },
+        {
+            "source": "/pilot",
+            "destination": "https://sayw3l.com/",
+            "permanent": false
         }
     ],
     "functions": {

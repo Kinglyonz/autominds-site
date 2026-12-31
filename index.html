@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AutoMinds | AI tools for teams and individuals</title>
-  <meta name="description" content="Explore AutoMinds Local for private AI on your server, SayWel for live conversation cues, and AutoMinds Assistant for voice and desktop tasks.">
-  <meta name="theme-color" content="#080a12">
+  <meta name="description" content="Explore AutoMinds Local for private AI on your server, SayW3L for live calls, and AutoMinds Assistant for voice and desktop tasks.">
+  <meta name="theme-color" content="#050505">
   <link rel="canonical" href="https://autominds.org/">
-  <link rel="icon" href="/assets/am-local/mark-gradient.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/am-local/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AutoMinds">
   <meta property="og:title" content="AutoMinds | AI tools for teams and individuals">
@@ -25,11 +25,11 @@
   <link rel="stylesheet" href="/assets/company/site.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
-    {"@type":"Organization","@id":"https://autominds.org/#company","name":"AutoMinds","url":"https://autominds.org/","logo":"https://autominds.org/logo.svg","email":"admin@autominds.org"},
+    {"@type":"Organization","@id":"https://autominds.org/#company","name":"AutoMinds","url":"https://autominds.org/","logo":"https://autominds.org/assets/am-local/mark.svg","email":"admin@autominds.org"},
     {"@type":"WebSite","url":"https://autominds.org/","name":"AutoMinds","publisher":{"@id":"https://autominds.org/#company"}},
     {"@type":"ItemList","name":"AutoMinds products","itemListElement":[
       {"@type":"ListItem","position":1,"name":"AutoMinds Local","url":"https://autominds.org/local-ai"},
-      {"@type":"ListItem","position":2,"name":"SayWel","url":"https://autominds.org/saywel"},
+      {"@type":"ListItem","position":2,"name":"SayW3L","url":"https://sayw3l.com/"},
       {"@type":"ListItem","position":3,"name":"AutoMinds Assistant (in development)","url":"https://autominds.org/#ultron"}
     ]}
   ]}
@@ -46,8 +46,8 @@
   </svg>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="/" aria-label="AutoMinds home"><img alt="" src="/assets/am-local/mark-gradient.svg" width="38" height="38">AutoMinds</a>
-      <nav aria-label="Company"><a href="#products">Products</a><a href="/services">Services</a><a href="#company">About</a><a href="/services#contact">Contact</a></nav>
+      <a class="brand" href="/local-ai" aria-label="AutoMinds Local"><img alt="" src="/assets/am-local/mark.svg" width="38" height="38">AutoMinds</a>
+      <nav aria-label="Company"><a href="/local-ai">Local AI</a><a href="https://sayw3l.com/">SayW3L</a><a href="/services">Services</a><a href="/services#contact">Contact</a></nav>
       <div class="access">
         <button type="button" hidden data-theme-toggle aria-label="Switch to light mode">
           <svg aria-hidden="true" class="sun"><use href="#sun"/></svg>
@@ -58,49 +58,38 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="headline">
-      <div class="wrap">
-        <div class="art" aria-hidden="true"></div>
-        <div class="lead">
-          <h1 id="headline">AI tools for<br><span>everyday work.</span></h1>
-          <p>Run private AI on your own server with AutoMinds Local. Find the right fact during a call with SayWel.</p>
-          <div class="actions">
-            <a class="button primary" href="#products">Explore products <svg aria-hidden="true"><use href="#down"/></svg></a>
-            <a class="button plain" href="/services#contact">Talk to us <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <section id="products" aria-labelledby="product-heading" class="wrap">
+      <h1 id="product-heading" class="visually-hidden">AutoMinds products</h1>
+      <div class="pair">
+        <a class="flagship local" href="/local-ai" aria-label="Explore AutoMinds Local">
+          <div class="product-name"><img src="/assets/am-local/mark.svg" width="36" height="36" alt="">AutoMinds Local</div>
+          <h2>Private AI.<br>Your server<span>.</span></h2>
+          <p>Turn notes into tasks, summarize reports and draft updates on your own server or an approved partner’s server.</p>
+          <span class="go">Explore AutoMinds Local <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          <div class="illustration"><img alt="" width="1024" height="1024" src="/assets/am-local/server-blue.png" fetchpriority="high"></div>
+        </a>
+        <a class="flagship voice" href="https://sayw3l.com/" aria-label="Visit SayW3L at sayw3l.com">
+          <div class="product-name"><img src="/assets/company/sayw3l.svg" alt="" width="31" height="31">SayW3L</div>
+          <h2>The room goes quiet.<br><span>You don’t.</span></h2>
+          <p>When a client puts you on the spot, SayW3L finds the words in your files. See a reply and its source while you’re still on the call.</p>
+          <span class="go">Visit SayW3L <svg aria-hidden="true"><use href="#external"/></svg></span>
+          <div class="illustration" aria-hidden="true">
+            <div class="call">
+              <div class="question"><div class="call-head">Client question <b class="sound"><i style="height:7px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:11px"></i><i style="height:6px"></i><i style="height:17px"></i><i style="height:27px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:9px"></i><i style="height:17px"></i><i style="height:29px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:24px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:11px"></i><i style="height:6px"></i></b></div>
+                “How much are we paying for the whole sign project?”</div>
+              <div class="reply"><div class="call-head">Suggested reply</div>
+                The fixed price for the entire project is $3,850, including materials and installation.
+                <small>Storefront Sign Agreement · ¶3</small>
+              </div>
+            </div>
           </div>
-        </div>
+        </a>
       </div>
-    </section>
-    <section class="products wrap" id="products" aria-labelledby="products-heading">
-      <h2 id="products-heading">Our products</h2>
-      <div class="collection">
-        <article class="product local">
-          <img width="720" height="324" src="/assets/company/stack.webp" alt="">
-          <div class="copy">
-            <p class="label">Private AI</p>
-            <h3>AutoMinds Local</h3>
-            <p>Run AI on your own hardware. Turn call notes into checklists, summarize reports and draft replies with a local model.</p>
-            <a href="/local-ai">Explore Local <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-        </article>
-        <article class="product saywel">
-          <img width="720" height="324" src="/assets/company/sound.webp" alt="">
-          <div class="copy">
-            <p class="label">Live conversation cues</p>
-            <h3>SayWel</h3>
-            <p>Find the right fact while you speak. SayWel puts a short cue from your notes, slides or résumé on screen during a call.</p>
-            <a href="/saywel">Explore SayWel <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-        </article>
-        <article class="product assistant" id="ultron">
-          <img width="720" height="324" src="/assets/company/orb.webp" alt="">
-          <div class="copy">
-            <p class="label">In development</p>
-            <h3>AutoMinds Assistant</h3>
-            <p>Open an app or set a reminder by voice or text. We’re building this desktop assistant on Open Ultron.</p>
-            <a href="mailto:admin@autominds.org?subject=AutoMinds%20Assistant%20updates">Ask about updates <svg aria-hidden="true"><use href="#external"/></svg></a>
-          </div>
-        </article>
+      <div id="ultron" class="coming">
+        <img src="/assets/company/assistant.png" width="60" height="60" alt="">
+        <div><h2>AutoMinds Assistant <small>In development</small></h2>
+          <p>Open apps and set reminders by voice or text with our desktop assistant built on Open Ultron.</p></div>
+        <a href="mailto:admin@autominds.org?subject=AutoMinds%20Assistant%20updates">Ask about updates <svg aria-hidden="true"><use href="#external"/></svg></a>
       </div>
     </section>
     <section id="company" aria-labelledby="about-heading">
@@ -118,8 +107,8 @@
   </main>
   <footer class="wrap">
     <div class="base">
-      <a class="brand" href="/" aria-label="AutoMinds home"><img alt="" src="/assets/am-local/mark-gradient.svg" width="36" height="36">AutoMinds</a>
-      <nav aria-label="Products and services"><a href="/local-ai">AutoMinds Local</a><a href="/saywel">SayWel</a><a href="#ultron">Assistant</a><a href="/services">Services</a><a href="https://app.autominds.org/">Sign in</a></nav>
+      <a class="brand" href="/local-ai" aria-label="AutoMinds Local"><img alt="" src="/assets/am-local/mark.svg" width="36" height="36">AutoMinds</a>
+      <nav aria-label="Products and services"><a href="/local-ai">AutoMinds Local</a><a href="https://sayw3l.com/">SayW3L</a><a href="#ultron">Assistant</a><a href="/services">Services</a><a href="https://app.autominds.org/">Sign in</a></nav>
     </div>
     <div class="legal">
       <span>© 2026 AutoMinds LLC</span>
