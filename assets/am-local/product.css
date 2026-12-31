@@ -95,6 +95,7 @@ details[open] summary:after{content:"−"}
 .inquiry-email{color:var(--blue);text-decoration:underline;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--edge)}
 footer .brand{font-size:18px}footer .wrap{min-height:95px}
+footer nav{flex-wrap:wrap;gap:12px clamp(16px,2.4vw,32px)}
 @media(max-width:1040px){
 .prices{grid-template-columns:repeat(2,minmax(0,1fr))}
 .wrap{width:90%}.buttons .pill{font-size:15px;padding:0 15px;gap:9px;min-height:48px}
