@@ -1,6 +1,12 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
+  const examplesInPractice={
+    calls:'Example · A repair shop writes up each call twice. Try turning the dispatcher’s notes into a draft the service lead can approve.',
+    quotes:'Example · A print shop retypes order details into a quote. Test a reusable form that flags missing measurements before pricing.',
+    invoices:'Example · A contractor checks deliveries by hand. Match order numbers first and send only mismatches to the project lead.',
+    reports:'Example · A branch manager copies weekly totals into a slide deck. Try linking the figures and drafting just the explanation.'
+  };
   const examples = {
     calls: [24,15,8,'Client follow-ups',
       'Pick five fictional call summaries. Write down each promise, deadline and open question before drafting a reply.',
@@ -40,6 +46,7 @@
     $('after').value=100*b/Math.max(a,b);
     $('math').textContent=runs.toLocaleString('en-US')+' tasks × '+Math.abs(current-target)+' min difference each';
     $('test-name').textContent=title;
+    $('case-example').textContent=examplesInPractice[$('workflow').value];
     $('prepare').textContent=prepare;
     $('check').textContent=check;
     $('judge').textContent='Time each task through final review. '+(diff>0?'Aim for '+target+' min or less on average, with no new errors.':'Keep the current process unless the change improves quality enough to justify the time.')+' Compare results before giving the team access.';

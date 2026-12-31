@@ -129,5 +129,12 @@ nav a:hover,.legal a:hover,.plain:hover{color:var(--ink);text-decoration:underli
 }
 @media(max-width:380px){.bar .brand{font-size:18px}.bar nav{font-size:13px}.sound{gap:2px}.sound i{width:2px}}
 @media(forced-colors:active){.local h2{color:CanvasText}.flagship,.go{border:1px solid CanvasText}}
+.home-title{font:550 clamp(18px,1.7vw,24px)/1.25 var(--display);letter-spacing:-.035em;color:var(--text);margin:0 0 clamp(16px,1.65vw,24px);text-wrap:balance}
+.home-links{display:flex;justify-content:space-around;flex-wrap:wrap;gap:12px 28px;padding:22px 0 4px}
+.home-links a{display:inline-flex;align-items:center;gap:8px;font-size:15px;padding:8px 0;font-weight:550}
+.home-links a:hover,.home-links svg,.bar nav a[href="/workspace"]{color:var(--accent)}
+.bar nav a[href="/workspace"]{font-weight:650}
+@media(max-width:835px){.home-links{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}.home-links a{font-size:14px;justify-content:space-between}}
+@media(max-width:490px){.home-links{grid-template-columns:1fr}.home-links a{padding:12px 0;border-bottom:1px solid var(--edge)}}
 
 @media(max-width:510px){.bar nav{font-size:13px}.bar nav a:last-child{display:none}.go{white-space:nowrap}}

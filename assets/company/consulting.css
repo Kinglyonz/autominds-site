@@ -1,4 +1,15 @@
 [hidden]{display:none!important}
+.jump{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:20px}
+.jump a,.stages a{font-size:15px;font-weight:600;color:var(--accent)}
+.jump a:hover,.stages a:hover{text-decoration:underline;text-underline-offset:4px}
+.stages a{display:block;margin-top:auto;padding-top:22px}
+.stages article{display:flex;flex-direction:column;align-items:start}
+.audit-context{margin-top:16px;max-width:38ch}
+#marketing{border-top:1px solid var(--edge)}
+#marketing .actions{margin-top:20px}
+.bar nav a[href="/workspace"]{color:var(--accent);font-weight:600}
+@media(max-width:510px){.bar nav a:last-child{display:inline}.bar nav{font-size:12px}.jump a{font-size:14px}}
+@media print{.jump,#marketing{display:none!important}}
 .advice{max-width:70rem}
 .advice h1,.advice h2,.advice h3{font-family:var(--display);letter-spacing:-.05em;line-height:1.06;text-wrap:balance}
 .advice p,.advice li{color:var(--text)}

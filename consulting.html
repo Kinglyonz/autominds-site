@@ -15,9 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/am-local/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/company/site.css">
-<link rel="stylesheet" href="/assets/company/consulting.css">
+<link rel="stylesheet" href="/assets/company/consulting.css?v=team">
 <script src="/assets/am-local/theme.js"></script>
-<script defer src="/assets/company/consulting.js"></script>
+<script defer src="/assets/company/consulting.js?v=team"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"AI workflow consulting","serviceType":"Business process assessment and AI implementation","url":"https://autominds.org/consulting","provider":{"@type":"Organization","name":"AutoMinds","url":"https://autominds.org/"}}
 </script>
@@ -34,7 +34,7 @@
   <header>
     <div class="wrap bar">
       <a class="brand" href="/" aria-label="AutoMinds home"><img alt="" src="/assets/am-local/mark.svg" width="38" height="38">AutoMinds</a>
-      <nav aria-label="Company"><a href="/">Products</a><a href="/local-ai">Local AI</a><a href="#engagement">How we help</a><a href="/services?interest=consulting#contact">Contact</a></nav>
+      <nav aria-label="Company"><a href="/workspace">Workspace</a><a href="/local-ai/features">Features</a><a href="#engagement">Services</a><a href="/services?interest=consulting#contact">Contact</a></nav>
       <div class="access">
         <button type="button" hidden data-theme-toggle aria-label="Switch to light mode">
           <svg aria-hidden="true" class="sun"><use href="#sun"/></svg>
@@ -49,7 +49,8 @@
   <section class="lead">
     <p class="kicker">AI consulting for small businesses</p>
     <h1>Where does your week go<span>?</span></h1>
-    <p>Pick one task you do over and over. See how much time it takes, then get a plan to test a faster way.</p>
+    <p>We help teams of 5 to 100 people tackle work that keeps piling up. Start with one recurring task. Get a test plan you can use yourself or bring us in to work alongside your team.</p>
+    <div class="jump"><a href="#audit">Run a free audit ↓</a><a href="#engagement">See consulting options</a><a href="/scorecard">Compare campaigns</a></div>
   </section>
   <section class="audit" id="audit" aria-labelledby="audit-heading">
     <div class="controls">
@@ -80,21 +81,27 @@
     </div>
   </section>
   <section id="plan" class="plan" hidden>
-    <div><p class="kicker">Your test plan</p><h2 id="test-name"></h2></div>
+    <div><p class="kicker">Your test plan</p><h2 id="test-name"></h2><p class="audit-context" id="case-example"></p></div>
     <div><ol><li id="prepare"></li><li id="check"></li><li id="judge"></li></ol>
        <div class="actions"><button type="button" id="save">Print or save PDF</button><a href="/services?interest=consulting#contact">Ask for a proposal <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
     </div>
   </section>
   <section id="engagement">
-    <p class="kicker">Paid consulting</p><h2>Put the change to work.</h2>
-    <p>Get help with one process or bring us in each month as your team’s AI department. We agree on the hours, fee, scope and handoff before work starts.</p>
+    <p class="kicker">Working with AutoMinds</p><h2>How much help do you need?</h2>
+    <p>Keep the free plan and try it yourself. If you want help, choose the kind of work you need. We agree on the scope, hours, fee and handoff in writing before paid work starts.</p>
     <div class="stages">
-      <article><span>01</span><h3>Map the handoffs</h3><p>We follow a sample job from intake to approval. You get a process map showing who handles each step and where information can go.</p></article>
-      <article><span>02</span><h3>Test one change</h3><p>We build a working example with approved data. Your team compares time, corrections and missed details with the current process.</p></article>
-      <article><span>03</span><h3>Train your team</h3><p>You get a written procedure, an owner for each check and a way to return to the original process. Ongoing support is optional.</p></article>
+      <article><span>One project</span><h3>Fix a bottleneck</h3><p>Show us where a job gets stuck. We map the steps, test one change with approved examples and measure time and errors. You get a working example, a written procedure and a way to switch back.</p><a href="/services?interest=consulting&amp;focus=project#contact">Scope a project →</a></article>
+      <article><span>Team workshop</span><h3>Teach the process</h3><p>Your staff works through a real task using sample records. Together we flag what needs a human decision. Your team leaves with a repeatable checklist and examples to practice on.</p><a href="/services?interest=consulting&amp;focus=workshop#contact">Plan a workshop →</a></article>
+      <article><span>Monthly support</span><h3>Add an AI specialist</h3><p>Reserve a block of time for maintaining workflows, testing tools and training new staff. We agree on priorities, response times and what happens to unused hours. You review the work each month.</p><a href="/services?interest=consulting&amp;focus=support#contact">Discuss ongoing help →</a></article>
     </div>
     <div class="actions"><a class="request" href="/services?interest=consulting#contact">Request a consulting quote <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/local-ai#gemma">Compare local models</a></div>
     <p class="fine">Your audit numbers stay off the quote form. Software licenses and hosting cost extra.</p>
+  </section>
+  <section id="marketing" class="plan">
+    <div><p class="kicker">Website and marketing reviews</p><h2>Which channel brings in customers?</h2></div>
+    <div><p>We can check how quickly your pages load, whether search engines can find them and where inquiries stop reaching your team. Then we compare campaigns by cost per paying customer. You get a list of fixes in priority order and a scorecard you can keep using.</p>
+      <div class="actions"><a class="request" href="/scorecard">Try the free scorecard</a><a href="/services?interest=consulting&amp;focus=marketing#contact">Ask for a site review</a></div>
+    </div>
   </section>
 </main>
   <footer class="wrap">

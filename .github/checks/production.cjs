@@ -1,0 +1,108 @@
+// Run against the public production domain only. No authentication or form posts.
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const {chromium} = require('playwright-core');
+const base = 'https://autominds.org';
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+const sitemap = fs.readFileSync('sitemap.xml','utf8');
+const paths = [...sitemap.matchAll(/<loc>https:\/\/autominds\.org(\/[^<]*)<\/loc>/g)].map(m=>m[1]);
+for (const required of ['/','/local-ai','/workspace','/model','/local-ai/features','/consulting','/scorecard','/services']) {
+  assert(paths.includes(required),required+' is missing from the sitemap');
+}
+async function match(route, file) {
+  const r=await fetch(base+route, {redirect:'error',cache:'no-store',signal:AbortSignal.timeout(18000)});
+  if(r.status!==200)throw Error(route+' returned HTTP '+r.status);
+  const expected=fs.readFileSync(file);
+  const served=Buffer.from(await r.arrayBuffer());
+  const same=expected.equals(served) || (/\.(html|css|js|txt|xml|svg)$/.test(file) &&
+    expected.toString().replaceAll('\r\n','\n')===served.toString().replaceAll('\r\n','\n'));
+  if(!same)throw Error('Production file differs from this revision: '+route);
+  if(route==='/workspace')assert.match(r.headers.get('content-security-policy')||'',/connect-src 'none'/);
+}
+async function release() {
+  const assets=new Set(['robots.txt','llms.txt','assets/am-local/notes-tools.js','assets/am-local/model.js',
+    'assets/am-local/runtime/wllama-4.1.0.js','assets/am-local/runtime/wllama-4.1.0.wasm']);
+  const files=paths.map(path=>[path,path==='/'?'index.html':path.slice(1)+'.html']);
+  for(const [,file] of files){
+    for(const m of fs.readFileSync(file,'utf8').matchAll(/(?:src|href)="\/(assets\/(?:company|am-local)\/[\w.-]+)(?:[?#][^"]*)?"/g)) assets.add(m[1]);
+  }
+  for(const name of assets)files.push(['/'+name,name]);
+  for(let attempt=0;;attempt++){
+    try{
+      await match('/sitemap.xml','sitemap.xml');
+      for(let i=0;i<files.length;i+=6)await Promise.all(files.slice(i,i+6).map(([url,file])=>match(url,file)));
+      console.log('Production matches',paths.length,'pages and',assets.size+1,'supporting files.');
+      return;
+    }catch(e){
+      if(attempt>=18) throw e;
+      console.log('Waiting for deployment:',e.message);
+      await pause(10000);
+    }
+  }
+}
+async function visit(browser,width) {
+  const c=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce',serviceWorkers:'block'});
+  try{
+    const issues=[];
+    c.on('page',p=>p.on('pageerror',e=>issues.push(e.message)));
+    await c.route('**/*',r=>{
+      const req=r.request();
+      if(req.method()!=='GET'||!req.url().startsWith(base+'/')){
+        issues.push('Unexpected request to '+new URL(req.url()).origin);
+        return r.abort();
+      }
+      return r.continue();
+    });
+    const p=await c.newPage();
+    p.setDefaultTimeout(18000);
+    const load=async path=>{
+      const r=await p.goto(base+path);
+      assert.equal(r.status(),200,path);
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Overflow on '+path);
+    };
+    const run=async selector=>{
+      await p.locator(selector).click();
+      await p.waitForURL(base+'/workspace');
+      await p.locator('[data-example="actions"]').click();
+      await p.locator('#send').click();
+      await p.locator('#thread .assistant').waitFor();
+      assert.match(await p.innerText('#thread .assistant'),/☐/);
+    };
+    await load('/');
+    assert(await p.locator('header a[href="/workspace"]').isVisible());
+    await run('.flagship.local');
+    const pop = p.waitForEvent('popup');
+    await p.locator('#local-model').click();
+    const model=await pop;
+    await model.locator('#choose').waitFor();
+    assert.equal(model.url(),base+'/model');
+    await model.close();
+    await load('/local-ai');
+    await run('header a[href="/workspace"]');
+    await load('/local-ai');
+    await p.locator('header a[href="/local-ai/features"]').click();
+    await p.locator('#company-count:enabled').waitFor();
+    await p.locator('#more').click();
+    await p.locator('#license-tier').selectOption('business');
+    assert.match(await p.innerText('#license-math'),/4 licenses/);
+    await p.locator('#quote').click();
+    await p.locator('#inquiry-tier').waitFor();
+    assert.equal(await p.inputValue('[name=companies]'),'4');
+    assert.equal(await p.inputValue('#inquiry-tier'),'business');
+    await load('/consulting');
+    await p.selectOption('#workflow','invoices');
+    assert.equal(await p.innerText('#delta'),'3 hr less');
+    await p.locator('#marketing a[href="/scorecard"]').click();
+    await p.waitForFunction(()=>document.getElementById('summary')?.innerText.trim().length>4);
+    await p.locator('a[href*="focus=marketing"]').first().click();
+    await p.locator('#contact-form').waitFor();
+    assert.match(await p.inputValue('[name=subject]'),/campaign/);
+    assert.deepEqual(issues,[]);
+    console.log(width+'px passed. Workspace, example, model picker, licenses, audit, scorecard and inquiry pages.');
+  }finally{await c.close()}
+}
+(async()=>{
+  await release();
+  const b=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined});
+  try{for(const width of [390,1366])await visit(b,width)}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

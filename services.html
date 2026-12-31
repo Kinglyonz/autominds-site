@@ -693,11 +693,11 @@ footer {
                 <div class="svc-desc">Conversion-optimized sites with embedded AI chat, smart lead capture, and personalized experiences that turn visitors into revenue.</div>
                 <div class="svc-arrow">Learn more →</div>
             </a>
-            <a href="assessment.html" class="svc-card reveal">
+            <a href="/consulting#marketing" class="svc-card reveal">
                 <div class="svc-num">04</div>
-                <div class="svc-name">Marketing Suite</div>
-                <div class="svc-desc">Full-stack AI marketing — SEO, content, email campaigns, social media, lead generation — all running continuously without you lifting a finger.</div>
-                <div class="svc-arrow">Learn more →</div>
+                <div class="svc-name">Website and campaign review</div>
+                <div class="svc-desc">Check mobile speed, search visibility and inquiry delivery. Compare the cost of winning a customer across your campaigns.</div>
+                <div class="svc-arrow">Explore the scorecard →</div>
             </a>
             <a href="/consulting" class="svc-card reveal">
                 <div class="svc-num">05</div>
@@ -925,6 +925,19 @@ if (consultingInquiry) {
     const form = document.getElementById('contact-form');
     form.elements.subject.value='AI consulting request';
     form.elements.message.placeholder='We spend time each week on…';
+    const options=new Map([
+      ['workshop',['Team workshop','What should your staff be able to do after the session?','How many people will attend, and which task should they practice?']],
+      ['project',['Workflow project','What single improvement would make the biggest difference?','Which step takes the most time or causes the most mistakes?']],
+      ['support',['Monthly AI support','Where could your team use regular help?','What do you need help maintaining, and how often?']],
+      ['marketing',['Website and campaign review','Where do customers find you, and how do they get in touch?','Which page or channel should we review? Leave out customer records and account details.']]
+    ]);
+    const focus=options.get(new URLSearchParams(location.search).get('focus'));
+    if(focus){
+      summary.querySelector('h1').textContent=focus[0];
+      summary.querySelector('p').textContent=focus[1];
+      form.elements.subject.value=focus[0]+' request';
+      form.elements.message.placeholder=focus[2];
+    }
     document.getElementById('contact-btn').textContent='Request a consulting quote →';
     document.querySelector('.inquiry-footer').innerHTML='<a href="/consulting">Consulting</a><a href="/privacy">Privacy</a>';
 }
@@ -1027,6 +1040,8 @@ if (localLicenseInquiry) {
     const form = document.getElementById('contact-form');
     const fields = document.getElementById('inquiry-fields');
     fields.hidden = fields.disabled = false;
+    const companies = new URLSearchParams(location.search).get('companies');
+    if (/^[1-9]\d{0,3}$/.test(companies) && Number(companies)<=1000) form.elements.companies.value=companies;
     form.elements.subject.value = 'AutoMinds Local licensing request';
     form.elements.subject.hidden = true;
     form.querySelector('.local-updates').hidden = false;

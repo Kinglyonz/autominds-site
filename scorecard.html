@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free campaign scorecard | Customer acquisition cost | AutoMinds</title>
+<meta name="description" content="Compare marketing channels by cost per paying customer, lead close rate and revenue per dollar spent. Try a free example or enter your own campaign figures.">
+<link rel="canonical" href="https://autominds.org/scorecard">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/assets/am-local/mark.svg" type="image/svg+xml">
+<meta property="og:title" content="What did each new customer cost? | AutoMinds">
+<meta property="og:url" content="https://autominds.org/scorecard">
+<meta property="og:description" content="Compare your campaigns on the same terms. Calculate acquisition cost, close rate and revenue per dollar spent in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://autominds.org/assets/company/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/am-local/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/company/site.css">
+<link rel="stylesheet" href="/assets/company/scorecard.css">
+<script src="/assets/am-local/theme.js"></script>
+<script defer src="/assets/company/scorecard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.8 8.8 0 019.5 4 8.8 8.8 0 1020 14.5Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="AutoMinds home"><img alt="" src="/assets/am-local/mark.svg" width="38" height="38">AutoMinds</a>
+      <nav aria-label="Company"><a href="/">Products</a><a href="/local-ai/features">Local AI</a><a href="/consulting">Consulting</a><a href="/workspace">Workspace</a></nav>
+      <div class="access">
+        <button type="button" hidden data-theme-toggle aria-label="Switch to light mode">
+          <svg aria-hidden="true" class="sun"><use href="#sun"/></svg>
+          <svg aria-hidden="true" class="moon"><use href="#moon"/></svg>
+        </button>
+        <a class="login" href="https://app.autominds.org/">Sign in <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+
+<main id="main" class="wrap score">
+  <section class="lead" aria-labelledby="question">
+    <p class="kicker">Free campaign scorecard</p>
+    <h1 id="question">What did each new customer cost<span>?</span></h1>
+    <p>A campaign with fewer leads can bring in more buyers. Compare the cost of winning a customer across your channels.</p>
+  </section>
+  <noscript>Enable JavaScript to use this calculator. You can also <a href="/consulting">explore consulting services</a>.</noscript>
+  <div id="tool" hidden>
+    <section class="sheet" aria-labelledby="input-title">
+      <div class="line">
+        <h2 id="input-title">Campaigns <span id="mode">Fictional example</span></h2>
+        <div class="options"><button type="button" id="reset">Reset example</button><button type="button" id="clear">Start blank</button></div>
+      </div>
+      <div class="period">
+        <label for="period">Shared reporting period</label>
+        <input id="period" type="text" value="Last full month" placeholder="e.g. January to March" maxlength="42" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="guide">Use the same dates and cost categories for every channel. Count each new paying customer once. Leave unknown figures blank and use 0 for a measured zero.</p>
+      <div class="grid columns" aria-hidden="true">
+        <span>Channel</span><span>Cost ($)</span><span>Leads</span><span>New customers</span><span>Revenue ($) <small>optional</small></span>
+      </div>
+      <div id="channels"></div>
+      <template id="channel">
+        <fieldset class="entry grid">
+          <legend class="visually-hidden"></legend>
+          <label><span>Channel</span><input data-field="name" type="text" maxlength="32" autocomplete="off" spellcheck="false"></label>
+          <label><span>Cost ($)</span><input data-field="cost" type="number" inputmode="decimal" min="0" max="999999999" step=".01" autocomplete="off"></label>
+          <label><span>Leads</span><input data-field="leads" type="number" inputmode="numeric" min="0" max="999999999" step="1" autocomplete="off"></label>
+          <label><span>New customers</span><input data-field="customers" type="number" inputmode="numeric" min="0" max="999999999" step="1" autocomplete="off"></label>
+          <label><span>Revenue ($) <small>optional</small></span><input data-field="revenue" type="number" inputmode="decimal" min="0" max="999999999" step=".01" autocomplete="off"></label>
+          <button type="button" class="remove"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+          <p class="error" hidden></p>
+        </fieldset>
+      </template>
+      <div class="line under">
+        <button type="button" id="add"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Add channel</button>
+        <span>USD · Figures stay in this tab</span>
+      </div>
+    </section>
+    <section class="results" aria-labelledby="summary">
+      <div class="line">
+        <p class="kicker" id="basis"></p>
+        <button type="button" id="print">Print or save PDF <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      </div>
+      <div role="status" aria-live="polite" aria-atomic="true"><h2 id="summary"></h2><p id="insight"></p></div>
+      <div id="ranking"></div>
+      <template id="result">
+        <article class="metric">
+          <h3></h3>
+          <div class="amount"><span>Cost per customer</span><strong></strong></div>
+          <div class="close"><span>Close rate</span><strong></strong></div>
+          <div class="return"><span>Revenue per $1</span><strong></strong></div>
+          <meter min="0" max="100" aria-hidden="true"></meter>
+        </article>
+      </template>
+      <p class="guide">Shorter bars show lower cost per customer. A dash means a figure is missing or the calculation would divide by zero.</p>
+      <details>
+        <summary>How to read the results</summary>
+        <p>Cost per customer divides the channel’s total cost by its new paying customers. Include staff time, commissions and advertising costs for a fuller picture.</p>
+        <p>Close rate is the share of leads who became paying customers. Give every channel the same time to close. Revenue per dollar divides sales from those customers by channel cost. Check delivery costs and refunds before judging profitability.</p>
+        <p>Small samples can change the order quickly. Check another period before moving your budget. We don’t save your entries or send them with a quote request.</p>
+      </details>
+    </section>
+  </div>
+  <section class="help">
+    <div><p class="kicker">Marketing consulting</p><h2>Where do leads drop off?</h2>
+    <p>We can trace a visit from the first click through the quote and sale, then show your team how to check the numbers each month.</p></div>
+    <a href="/services?interest=consulting&amp;focus=marketing#contact">Request a marketing quote <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </section>
+</main>
+  <footer class="wrap">
+    <div class="base">
+      <a class="brand" href="/" aria-label="AutoMinds home"><img alt="" src="/assets/am-local/mark.svg" width="36" height="36">AutoMinds</a>
+      <nav aria-label="Products and services"><a href="/local-ai">AutoMinds Local</a><a href="/workspace">Workspace</a><a href="https://sayw3l.com/">SayW3L</a><a href="/#ultron">Assistant</a><a href="/services">Services</a><a href="/services#contact">Contact</a><a href="https://app.autominds.org/">Sign in</a></nav>
+    </div>
+    <div class="legal">
+      <span>© 2026 AutoMinds LLC</span>
+      <a href="mailto:admin@autominds.org">admin@autominds.org</a>
+      <a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+    </div>
+  </footer>
+</body>
+</html>

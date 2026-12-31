@@ -1,0 +1,24 @@
+name: Check live AutoMinds site
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-site-production
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare browser driver
+        run: npm install --prefix .github/checks --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.58.2
+      - name: Verify deployed files and signed-out visitor journeys
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node .github/checks/production.cjs

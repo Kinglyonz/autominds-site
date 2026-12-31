@@ -11,6 +11,9 @@
 - [Free workflow audit](https://autominds.org/consulting) compares time spent on one task with a review-inclusive target. Paid consulting is scoped separately.
 - [Local tools](https://autominds.org/workspace) use browser-based rules for notes. [Local model chat](https://autominds.org/model) uses a visitor's own compatible GGUF file.
 
+- [Business features](https://autominds.org/local-ai/features) explains document questions, hosting requirements and how to estimate fees for multiple companies.
+- [Campaign scorecard](https://autominds.org/scorecard) compares channels using leads, customers, costs and optional sales figures. Visitors can use the tool without sharing the numbers.
+
 ## AutoMinds Local licensing
 
 - [Company licenses](https://autominds.org/local-ai#license) cover a named company, its approved users and one identified server. Multiple companies on one partner server need separate licenses and a hosting agreement.

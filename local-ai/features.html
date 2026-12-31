@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private AI for businesses and hosting partners | AutoMinds Local features</title>
+<meta name="description" content="See how private AI on your server handles documents, what a company license covers, and how to compare costs across multiple businesses sharing one host.">
+<link rel="canonical" href="https://autominds.org/local-ai/features">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/assets/am-local/mark-gradient.svg" type="image/svg+xml">
+<meta property="og:title" content="AutoMinds Local | What can your business run on its own server?">
+<meta property="og:url" content="https://autominds.org/local-ai/features">
+<meta property="og:description" content="Try a task, see where your data goes and work out the cost of licensing one or several companies.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://autominds.org/assets/am-local/local-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/am-local/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/company/site.css?v=mobile">
+<link rel="stylesheet" href="/assets/am-local/features.css">
+<script src="/assets/am-local/theme.js"></script>
+<script defer src="/assets/am-local/features.js"></script>
+<script defer src="/assets/am-local/pricing.js?v=scope"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.8 8.8 0 019.5 4 8.8 8.8 0 1020 14.5Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="AutoMinds home"><img alt="" src="/assets/am-local/mark.svg" width="38" height="38">AutoMinds</a>
+      <nav aria-label="AutoMinds Local"><a href="/local-ai">Local AI</a><a href="/workspace">Workspace</a><a href="/local-ai#pricing">Pricing</a><a href="/consulting">Consulting</a></nav>
+      <div class="access">
+        <button type="button" hidden data-theme-toggle aria-label="Switch to light mode">
+          <svg aria-hidden="true" class="sun"><use href="#sun"/></svg>
+          <svg aria-hidden="true" class="moon"><use href="#moon"/></svg>
+        </button>
+        <a class="login" href="https://app.autominds.org/">Sign in <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+
+<main class="wrap features" id="main">
+  <section class="overview">
+    <div class="hero-copy">
+      <p class="kicker">AutoMinds Local · Business features</p>
+      <h1>Put your server to work<span>.</span></h1>
+      <p>Give your team a place to check a contract, prepare a client update or pull tasks from a call. The AI runs on the server you choose. You decide who has access.</p>
+      <div class="links"><a class="solid" href="/workspace">Open workspace <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#licensing">Estimate licenses</a></div>
+      <small>Try the free browser tools without signing in. Use sample notes.</small>
+    </div>
+    <article class="proof">
+      <div class="topline"><strong>Work order 204</strong><span>Fictional example</span></div>
+      <div class="sheet"><div class="source"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z M14 3v5h5M9 12h6M9 16h4"/></svg>Installation agreement · Page 2</div>
+        <p>Base installation includes labor and hardware. <mark>After-hours access requires written approval.</mark> The building manager must confirm access before dispatch.</p>
+      </div>
+      <p class="ask">Can we send a crew tonight?</p>
+      <div class="answer"><img src="/assets/am-local/mark-gradient.svg" width="28" height="28" alt="AutoMinds"><div><strong>Check for written approval first.</strong><p>The agreement says who must confirm access. It doesn’t show that approval was given.</p></div></div>
+      <p class="caption">Illustration of a licensed document review. Check the cited page before scheduling the crew.</p>
+    </article>
+  </section>
+  <section id="workflows" class="section">
+    <p class="kicker">Everyday work</p>
+    <h2>Where does the work happen?</h2>
+    <div class="rows">
+      <article><div><span>In this browser</span><h3>Turn a call into a checklist</h3></div><div><p>Paste notes or open a text file. The browser picks out commitments and unresolved questions using text rules. Review, copy or save the result. You can try this on a phone.</p><a href="/workspace#actions">Run the sample checklist <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></article>
+      <article><div><span>On your computer</span><h3>Chat with a model you own</h3></div><div><p>Choose a compatible GGUF text model. The browser downloads the runtime from AutoMinds. The model file and messages stay on the device. Speed and memory limits depend on your hardware.</p><a href="/model">Load a local model <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></article>
+      <article><div><span>On a licensed host</span><h3>Check the source document</h3></div><div><p>Ask about a text-based PDF, Word document, Excel workbook or CSV. Review the page, paragraph or row cited in the answer. Scans need text recognition first. Team access requires a configured Windows host, a company license and enrolled users.</p><a href="/services?interest=local-ai#contact">Discuss your files and setup <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></article>
+    </div>
+  </section>
+  <section class="section license" id="licensing">
+    <div>
+      <p class="kicker">Companies and hosting partners</p>
+      <h2>One server can serve several companies.</h2>
+      <p>Each company needs its own license on that server. Give each business a separate user list, expiration date and usage report. Adding a second server for the same company requires another license.</p>
+      <p>A partner can provide the hardware under a separate hosting agreement. AutoMinds issues the licenses. A host handles one generation at a time, so plan capacity around the busiest hour.</p>
+      <a href="/local-ai#costs">Compare the full cost with your AI bill <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="estimate">
+      <h3>Monthly software estimate</h3>
+      <p>One server, same plan for each company</p>
+      <label for="company-count">Companies on this server</label>
+      <div class="adjust"><button aria-label="Remove one company" id="less" type="button" disabled>−</button><input id="company-count" type="number" min="1" max="1000" step="1" required value="3" inputmode="numeric" disabled><button type="button" aria-label="Add one company" id="more" disabled>+</button></div>
+      <label for="license-tier">License plan</label>
+      <select id="license-tier" disabled><option>See current plans</option></select>
+      <div class="figure" aria-live="polite" aria-atomic="true"><output id="license-total" for="company-count license-tier">By quote</output><p id="license-math">Check the pricing page for current rates.</p></div>
+      <small id="price-status" hidden></small>
+      <small>USD before tax. Excludes setup, hardware, hosting and support. This estimate doesn’t confirm server capacity.</small>
+      <a class="solid" id="quote" href="/services?interest=local-ai#contact">Request a quote <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+  <section class="section decision">
+    <p class="kicker">Before a company rollout</p>
+    <h2>What to check before you switch</h2>
+    <details open><summary>Which subscriptions could you cancel?</summary><p>Choose one recurring task. Compare the cost of the subscriptions you can retire with licensing, hardware, electricity, review time and any cloud services you keep. AutoMinds charges by company and server, with no per-token fee.</p></details>
+    <details><summary>Who can see the work?</summary><p>The licensed workspace sends requests to your approved host over an encrypted connection. There is no automatic fallback to a cloud AI provider. Usage logs exclude prompt and answer text. Server administrators have privileged access. Review the operator, network, backups and applicable requirements before using sensitive files.</p></details>
+    <details id="models"><summary>What did the local model tests show?</summary><p>In five text tasks on one laptop, Gemma 4 E4B handled a corrected deadline better. Qwen2.5 7B correctly applied an “over $500” rule to a $500 order. Both models calculated the same monthly reduction. We ran each task once, using Q4_K_M model files. These results cover text only. The current Windows host uses Qwen.</p><p><a href="/local-ai#gemma">See the comparison</a></p></details>
+    <details><summary>Can someone train our staff?</summary><p>Ask for a working session around one business process. Your team practices on approved examples, checks the output and leaves with steps to repeat. Implementation and ongoing consulting are available separately.</p><p><a href="/consulting#engagement">Review consulting options</a></p></details>
+  </section>
+</main>
+  <footer class="wrap">
+    <div class="base">
+      <a class="brand" href="/" aria-label="AutoMinds home"><img alt="" src="/assets/am-local/mark.svg" width="36" height="36">AutoMinds</a>
+      <nav aria-label="Products and services"><a href="/local-ai">AutoMinds Local</a><a href="/workspace">Workspace</a><a href="https://sayw3l.com/">SayW3L</a><a href="/#ultron">Assistant</a><a href="/services">Services</a><a href="/services#contact">Contact</a><a href="https://app.autominds.org/">Sign in</a></nav>
+    </div>
+    <div class="legal">
+      <span>© 2026 AutoMinds LLC</span>
+      <a href="mailto:admin@autominds.org">admin@autominds.org</a>
+      <a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+    </div>
+  </footer>
+</body>
+</html>

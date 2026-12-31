@@ -92,6 +92,12 @@ $('note-file').onchange=async e=>{
   finally{if(token===cycle){fileLoading=false;update()}}
 };
 update();
+// Only the built-in examples can be opened by a share link.
+const demo=location.hash.slice(1);
+if(['call','actions','brief','reply'].includes(demo)&&!input.value){
+  mode.value=demo;input.value=sample[demo];update();
+  $('chat').requestSubmit();
+}
 async function detect(){
   try{
     if(!globalThis.LanguageModel||await LanguageModel.availability()!=='available')return;
