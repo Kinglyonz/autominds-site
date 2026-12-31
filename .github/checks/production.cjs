@@ -45,12 +45,15 @@ async function visit(browser,width) {
   try{
     const issues=[];
     c.on('page',p=>p.on('pageerror',e=>issues.push(e.message)));
-    await c.route('**/*',r=>{
+    let resume;
+    const gate=new Promise(resolve=>{resume=resolve});
+    await c.route('**/*',async r=>{
       const req=r.request();
       if(req.method()!=='GET'||!req.url().startsWith(base+'/')){
         issues.push('Unexpected request to '+new URL(req.url()).origin);
         return r.abort();
       }
+      if(req.url()===base+'/assets/am-local/notes-tools.js')await gate;
       return r.continue();
     });
     const p=await c.newPage();
@@ -69,9 +72,6 @@ async function visit(browser,width) {
       assert.match(await p.innerText('#thread .assistant'),/☐/);
     };
     // A low-bandwidth visitor must never hit a sample button with no handler yet.
-    let resume;
-    const gate=new Promise(resolve=>{resume=resolve});
-    await p.route('**/notes-tools.js',async route=>{await gate;await route.fallback()},{times:1});
     try{
       await p.goto(base+'/workspace',{waitUntil:'commit'});
       await p.locator('#sample').waitFor();
