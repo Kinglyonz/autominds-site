@@ -2,10 +2,10 @@ import {processNotes} from './notes-tools.js';
 const $=id=>document.getElementById(id);
 const mode=$('mode'),input=$('message'),send=$('send'),thread=$('thread'),problem=$('problem');
 const sample={
-  call:'We agreed to launch the new scheduling page on Friday.\nPriya will confirm the final copy by Wednesday.\nMarcus will test the booking link.\nWho will cover the weekend?\nThe team reviewed last month’s support tickets.',
-  brief:'In June, Northline answered 1,240 tickets, up from 1,100 in May. Median response time fell from 40 to 26 minutes. Weekend coverage is still limited. A two-week trial of Saturday shifts starts July 8. The budget for a permanent change is pending.',
+  call:'The permit was approved.\nThe electrician will confirm the panel rating by Wednesday.\nThe site lead will test the backup circuit.\nBook the final inspection by Friday.\nWho will call the inspector?',
+  brief:'In June, the dispatch desk answered 1,240 tickets, up from 1,100 in May. Median response time fell from 40 to 26 minutes. Weekend coverage is still limited. A two-week trial of Saturday shifts starts July 8. The budget for a permanent change is pending.',
   reply:'The export issue is resolved.\nThe analytics view is still under review.\nWe will send another update by Thursday.',
-  actions:'Priya will confirm the vendor quote by Wednesday.\nMarcus will test the new workflow.\nBook the walkthrough by Friday.\nWe still need to choose a time for training.',
+  actions:'The print shop will send the revised proof by Wednesday.\nThe installer will check the wall measurements.\nConfirm the delivery window by Friday.\nWho can meet the driver?',
   chat:'What are two ways to shorten a weekly planning meeting?'
 };
 let running=false,session,cycle=0,fileLoading=false;

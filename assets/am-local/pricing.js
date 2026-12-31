@@ -2,7 +2,7 @@
   'use strict';
   const byId = id => document.getElementById(id);
   const status = byId('price-status');
-  const inquiry = document.documentElement.classList.contains('local-inquiry') && byId('inquiry-tier');
+  const inquiry = !document.documentElement.classList.contains('consulting-inquiry') && document.documentElement.classList.contains('local-inquiry') && byId('inquiry-tier');
   if (!status && !inquiry) return;
 
   const money = amount => amount.toLocaleString('en-US', {

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI consulting for small businesses | Free workflow audit | AutoMinds</title>
+<meta name="description" content="Estimate the time your team spends on follow-ups, quotes, invoices or reports. Get a free test plan in your browser or ask AutoMinds to implement it.">
+<link rel="canonical" href="https://autominds.org/consulting">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/assets/am-local/mark.svg" type="image/svg+xml">
+<meta property="og:title" content="Which task costs your team the most time? | AutoMinds">
+<meta property="og:url" content="https://autominds.org/consulting">
+<meta property="og:description" content="Run a free workflow audit. Compare time spent today with a target that includes review. Get a test plan without submitting your email.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://autominds.org/assets/company/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/am-local/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/company/site.css">
+<link rel="stylesheet" href="/assets/company/consulting.css">
+<script src="/assets/am-local/theme.js"></script>
+<script defer src="/assets/company/consulting.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"AI workflow consulting","serviceType":"Business process assessment and AI implementation","url":"https://autominds.org/consulting","provider":{"@type":"Organization","name":"AutoMinds","url":"https://autominds.org/"}}
+</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.8 8.8 0 019.5 4 8.8 8.8 0 1020 14.5Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="AutoMinds home"><img alt="" src="/assets/am-local/mark.svg" width="38" height="38">AutoMinds</a>
+      <nav aria-label="Company"><a href="/">Products</a><a href="/local-ai">Local AI</a><a href="#engagement">How we help</a><a href="/services?interest=consulting#contact">Contact</a></nav>
+      <div class="access">
+        <button type="button" hidden data-theme-toggle aria-label="Switch to light mode">
+          <svg aria-hidden="true" class="sun"><use href="#sun"/></svg>
+          <svg aria-hidden="true" class="moon"><use href="#moon"/></svg>
+        </button>
+        <a class="login" href="https://app.autominds.org/">Sign in <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+<main id="main" class="wrap advice">
+  <section class="lead">
+    <p class="kicker">AI consulting for small businesses</p>
+    <h1>Where does your week go<span>?</span></h1>
+    <p>Pick one task you do over and over. See how much time it takes, then get a plan to test a faster way.</p>
+  </section>
+  <section class="audit" id="audit" aria-labelledby="audit-heading">
+    <div class="controls">
+      <h2 id="audit-heading">Free workflow audit</h2>
+      <p>Try the example or enter your own numbers. No email required.</p>
+      <label for="workflow">What does your team do most often?</label>
+      <select id="workflow"><option value="calls">Follow up after client calls</option><option value="quotes">Prepare customer quotes</option><option value="invoices">Check invoices against orders</option><option value="reports">Compile weekly reports</option></select>
+      <label for="runs">How many times per week across the team?</label>
+      <input id="runs" type="number" min="1" max="100000" step="1" value="24" inputmode="numeric" required>
+      <div class="timing">
+        <div><label for="current">Minutes per task now</label><input id="current" type="number" min="1" max="10080" step="1" value="15" inputmode="numeric" required></div>
+        <div><label for="target">Target minutes per task</label><input id="target" type="number" min="1" max="10080" step="1" value="8" inputmode="numeric" required></div>
+      </div>
+      <p class="help">Include time for checking and correcting the work in both estimates.</p>
+      <button type="button" class="plain" id="reset">Reset example</button>
+    </div>
+    <div class="readout">
+      <noscript>Enable JavaScript for the calculator or use the consulting link below.</noscript>
+      <div id="result" hidden>
+        <div class="legend"><strong id="example">Example</strong><span>Weekly workload</span></div>
+        <div role="status" aria-live="polite" aria-atomic="true"><h2 id="delta"></h2><p id="interpret"></p></div>
+        <div class="scale"><div>Today <strong id="now-time"></strong></div><meter id="before" min="0" max="100" aria-label="Current time relative to longer estimate"></meter>
+        <div>Target <strong id="goal-time"></strong></div><meter id="after" min="0" max="100" aria-label="Target time relative to longer estimate"></meter></div>
+        <p class="formula" id="math"></p>
+        <p class="fine">These figures stay in this tab. They’re estimates based on your inputs. Actual results depend on the work and the time spent on corrections.</p>
+      </div>
+      <p id="problem" role="alert" hidden></p>
+    </div>
+  </section>
+  <section id="plan" class="plan" hidden>
+    <div><p class="kicker">Your test plan</p><h2 id="test-name"></h2></div>
+    <div><ol><li id="prepare"></li><li id="check"></li><li id="judge"></li></ol>
+       <div class="actions"><button type="button" id="save">Print or save PDF</button><a href="/services?interest=consulting#contact">Ask for a proposal <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+  </section>
+  <section id="engagement">
+    <p class="kicker">Paid consulting</p><h2>Put the change to work.</h2>
+    <p>Get help with one process or bring us in each month as your team’s AI department. We agree on the hours, fee, scope and handoff before work starts.</p>
+    <div class="stages">
+      <article><span>01</span><h3>Map the handoffs</h3><p>We follow a sample job from intake to approval. You get a process map showing who handles each step and where information can go.</p></article>
+      <article><span>02</span><h3>Test one change</h3><p>We build a working example with approved data. Your team compares time, corrections and missed details with the current process.</p></article>
+      <article><span>03</span><h3>Train your team</h3><p>You get a written procedure, an owner for each check and a way to return to the original process. Ongoing support is optional.</p></article>
+    </div>
+    <div class="actions"><a class="request" href="/services?interest=consulting#contact">Request a consulting quote <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/local-ai#gemma">Compare local models</a></div>
+    <p class="fine">Your audit numbers stay off the quote form. Software licenses and hosting cost extra.</p>
+  </section>
+</main>
+  <footer class="wrap">
+    <div class="base">
+      <a class="brand" href="/" aria-label="AutoMinds home"><img alt="" src="/assets/am-local/mark.svg" width="36" height="36">AutoMinds</a>
+      <nav aria-label="Products and services"><a href="/local-ai">AutoMinds Local</a><a href="/workspace">Workspace</a><a href="https://sayw3l.com/">SayW3L</a><a href="/#ultron">Assistant</a><a href="/services">Services</a><a href="/services#contact">Contact</a><a href="https://app.autominds.org/">Sign in</a></nav>
+    </div>
+    <div class="legal">
+      <span>© 2026 AutoMinds LLC</span>
+      <a href="mailto:admin@autominds.org">admin@autominds.org</a>
+      <a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+    </div>
+  </footer>
+</body>
+</html>

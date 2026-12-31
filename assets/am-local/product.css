@@ -40,7 +40,7 @@ figure img{display:block;width:90%;height:auto;filter:drop-shadow(0 25px 32px #0
 .benefits>div{padding:0 11%;border-right:1px solid var(--edge)}
 .benefits>div:first-child{padding-left:0}.benefits>div:last-child{padding-right:0;border:0}
 .benefits svg{width:27px;height:27px;color:var(--blue)}
-.benefits h3{font-size:23px;letter-spacing:-.035em;margin:13px 0 9px}
+.benefits h2{font-size:23px;letter-spacing:-.035em;margin:13px 0 9px}
 .benefits p,.fine,.save-row p,.list p,.review,li{color:var(--muted);line-height:1.6}
 .band{border-block:1px solid var(--edge);background:#0a0a0e}
 .block{padding:clamp(56px,6vw,90px) 0}
@@ -115,7 +115,7 @@ h1{font-size:7.45vw}.buttons{gap:10px}.buttons .pill{font-size:14px;gap:7px;padd
 figure{width:min(100%,425px);justify-self:center}figure img{width:94%}
 .eyebrow{font-size:11px}.buttons .pill{min-height:46px}
 .benefits{gap:24px;padding:33px 0}.benefits>div{border:none;padding:0 0 0 41px!important;position:relative}
-.benefits svg{position:absolute;left:0;top:2px;width:23px}.benefits h3{margin:0 0 7px;font-size:21px}
+.benefits svg{position:absolute;left:0;top:2px;width:23px}.benefits h2{margin:0 0 7px;font-size:21px}
 .questions{gap:30px}.save-row{flex-direction:column;align-items:flex-start;gap:12px}
 .switch{gap:6px}.switch button{font-size:13px;padding:0 11px;min-height:42px}
 .sample article{min-height:0}.sample-out{border-left:0;border-top:1px solid var(--edge)}

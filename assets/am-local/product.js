@@ -3,15 +3,15 @@
   const call=[el('input-text').textContent,el('instruction').textContent,Array.from(el('output-text').children,p=>p.textContent),el('review-text').textContent];
   const cases={call,
     report:[
-      'In June, Northline answered 1,240 tickets versus 1,100 in May. Median response time fell from 40 to 26 minutes. Weekend coverage is still limited. A two-week trial of Saturday shifts starts July 8. No budget has been approved for a permanent change.',
+      'In June, the dispatch desk answered 1,240 tickets versus 1,100 in May. Median response time fell from 40 to 26 minutes. Weekend coverage is still limited. A two-week trial of Saturday shifts starts July 8. No budget has been approved for a permanent change.',
       'Write a three-line summary for a director covering results, risks and the next step.',
       ['Results: May to June saw 1,100 and 1,240 tickets answered respectively, with response times dropping from 40 to 26 minutes.','Risks: Weekend coverage remains limited, and no budget has been approved for permanent Saturday shifts.','Next step: A two-week trial of Saturday shifts begins July 8.'],
       'Check the numbers against the report. The trial has a start date, but permanent funding is still unapproved.'
     ],
     reply:[
-      'Alex tested the new dashboard. The export issue is resolved. The analytics view is still under review. We will send another update by Thursday.',
+      'The billing office retested the monthly export. The export issue is resolved. The analytics view is still under review. We will send another update by Thursday.',
       'Draft a short thank-you email. Avoid promising a release date.',
-      ['Subject: Update on New Dashboard Testing','Hi Alex,','Thank you for testing the new dashboard. We’re glad to hear that the export issue has been resolved. The analytics view is still under review, and we will send you another update by Thursday.','Best,\n[Your Name]'],
+      ['Subject: Monthly export fixed','Thanks for retesting the export. The file now downloads correctly. We’re still checking the analytics view and will send an update by Thursday.'],
       'Check the commitment. Thursday is an update deadline. Review and sign the draft before sending it yourself.'
     ]};
   const buttons=[...document.querySelectorAll('[data-case]')];

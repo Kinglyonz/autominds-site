@@ -1,0 +1,58 @@
+[hidden]{display:none!important}
+.advice{max-width:70rem}
+.advice h1,.advice h2,.advice h3{font-family:var(--display);letter-spacing:-.05em;line-height:1.06;text-wrap:balance}
+.advice p,.advice li{color:var(--text)}
+.lead{padding:clamp(42px,5vw,72px) 0 36px}
+.advice .kicker{font-weight:600;color:var(--accent);font-size:14px;letter-spacing:.015em;margin-bottom:15px}
+.lead h1{font-size:clamp(2.6rem,5.8vw,5rem)}
+.lead h1 span{color:var(--accent)}
+.lead p:last-child,#engagement h2+p{font-size:clamp(17px,1.4vw,20px);max-width:64ch;margin-top:18px;line-height:1.55}
+.audit{border:1px solid var(--edge);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.audit>div{padding:clamp(22px,3.1vw,44px);min-width:0}
+.controls{background:var(--surface)}
+.controls h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+.controls p{font-size:14px}
+.controls label{display:block;font-size:14px;font-weight:550;margin:19px 0 7px}
+.controls input,.controls select{font:inherit;color:var(--ink);font-size:16px;background:var(--paper);border:1px solid var(--hover);padding:11px 12px;min-width:0;width:100%;border-radius:10px}
+.controls select{cursor:pointer;text-overflow:ellipsis}
+.timing{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.timing>div{display:flex;flex-direction:column;justify-content:space-between}
+.advice .help,.advice .fine{font-size:13px;color:var(--muted);margin-top:14px}
+.controls button{font-weight:600;color:var(--accent);margin-top:12px;font-size:14px}
+.readout{background:linear-gradient(140deg,#38bdf812,transparent 80%),var(--paper);display:flex;flex-direction:column;justify-content:center}
+.legend,.scale div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px}
+.legend{color:var(--text)}
+.legend strong{color:var(--accent);font-weight:600}
+#delta{font-size:clamp(36px,4.5vw,60px);margin:25px 0 8px;overflow-wrap:anywhere}
+.scale{margin:32px 0 20px}
+.scale strong{font-variant-numeric:tabular-nums}
+.scale meter{appearance:none;display:block;width:100%;height:13px;margin:7px 0 18px;border-radius:10px;border:0;overflow:hidden;background:var(--edge);--fill:var(--muted)}
+.scale meter::-webkit-meter-bar{border:none;background:var(--edge);height:100%}
+.scale meter::-webkit-meter-optimum-value{background:var(--fill);border-radius:12px}
+.scale meter::-moz-meter-bar{background:var(--fill);border-radius:12px}
+.scale #after{--fill:var(--accent)}
+.advice .formula{font-size:15px;border-bottom:1px solid var(--edge);padding-bottom:22px;color:var(--ink)}
+.plan{display:grid;grid-template-columns:1fr 1.55fr;gap:40px;padding:56px 0}
+.plan h2,#engagement h2{font-size:clamp(32px,4vw,49px)}
+.plan ol{margin:0 0 28px;padding-left:1.35rem}
+.plan li{margin-bottom:13px;padding-left:.55rem}
+.plan li::marker{color:var(--accent);font-weight:650}
+.advice .actions,.advice .actions a{display:flex;align-items:center;gap:10px}
+.advice .actions{gap:22px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.actions button,.actions a.request{border:1px solid var(--hover);border-radius:99px;min-height:48px;padding:12px 21px}
+.advice .actions a{color:var(--accent)}
+.advice .actions a.request{background:var(--accent);color:var(--paper);border:0}
+.actions a:hover,.actions button:hover{text-decoration:underline;text-underline-offset:4px}
+#engagement{border-top:1px solid var(--edge);padding:56px 0}
+.stages{display:grid;gap:34px;grid-template-columns:repeat(3,1fr);margin:36px 0}
+.stages article{border-top:1px solid var(--edge);padding-top:18px}
+.stages span{color:var(--accent);font-size:14px;font-weight:600}
+.stages h3{font-size:24px;margin:12px 0}
+.stages p{font-size:15px}
+@media(max-width:850px){.audit,.plan,.stages{grid-template-columns:1fr}.plan{gap:20px}.timing{gap:12px}.stages{gap:20px}}
+@media(max-width:510px){.wrap{width:91%}.controls label{font-size:13px}.audit>div{padding:20px 17px}.timing{gap:8px}.lead{padding:34px 0 24px}.advice .actions{gap:16px;font-size:14px}.audit{border-radius:17px}.readout{border-top:1px solid var(--edge)}.plan,#engagement{padding:36px 0}}
+@media print{
+ :root{color-scheme:light!important;--paper:white!important;--ink:black!important;--text:#222!important;--muted:#444!important;--edge:#ccc!important;--surface:white!important;--accent:#164775!important}
+ header,footer,.advice .actions,#engagement,.controls button,.lead p:last-child,.skip{display:none!important}
+ .advice{width:100%}.audit{grid-template-columns:1fr 1fr}.audit>div{padding:16px}.lead{padding:0 0 20px}.lead h1{font-size:34px}.plan{display:block;padding:18px 0}.plan h2{font-size:25px;margin-bottom:12px}.plan li{font-size:13px}.controls input,.controls select{font-size:12px;padding:6px}.scale{margin:15px 0}.scale meter{print-color-adjust:exact}.controls h2{font-size:21px}#delta{font-size:32px}
+}

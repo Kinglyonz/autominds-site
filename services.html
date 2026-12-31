@@ -3,25 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoMinds — AI That Works While You Sleep</title>
-    <meta name="description" content="AutoMinds deploys AI agents, automation, AI websites, marketing, and consulting — your AI team running 24/7.">
+    <title>AI consulting, workflow automation and private AI | AutoMinds</title>
+    <meta name="description" content="Plan and test one change to your business process. Explore AI consulting, workflow automation, websites and private AI deployment with AutoMinds.">
     <link rel="canonical" href="https://autominds.org/services">
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://autominds.org/services">
-    <meta property="og:title" content="AutoMinds — AI That Works While You Sleep">
-    <meta property="og:description" content="AutoMinds deploys AI agents, automation, AI websites, marketing, and consulting — your AI team running 24/7.">
+    <meta property="og:title" content="AI consulting, workflow automation and private AI | AutoMinds">
+    <meta property="og:description" content="Plan and test one change to your business process. Explore AI consulting, workflow automation, websites and private AI deployment with AutoMinds.">
     <meta property="og:image" content="https://autominds.org/assets/og-image.png">
     <meta property="og:site_name" content="AutoMinds">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="AutoMinds — AI That Works While You Sleep">
-    <meta name="twitter:description" content="AutoMinds deploys AI agents, automation, AI websites, marketing, and consulting — your AI team running 24/7.">
+    <meta name="twitter:title" content="AI consulting, workflow automation and private AI | AutoMinds">
+    <meta name="twitter:description" content="Plan and test one change to your business process. Explore AI consulting, workflow automation, websites and private AI deployment with AutoMinds.">
     <meta name="twitter:image" content="https://autominds.org/assets/og-image.png">
     <script defer src="/assets/am-local/measurement.js"></script>
-    <script defer src="/assets/am-local/pricing.js"></script>
+    <script defer src="/assets/am-local/pricing.js?v=scope"></script>
     <script>
-    if (new URLSearchParams(location.search).get('interest') === 'local-ai') {
+    const consultingInquiry = new URLSearchParams(location.search).get('interest') === 'consulting';
+    if (consultingInquiry) {
+        document.documentElement.classList.add('local-inquiry','consulting-inquiry');
+        document.title = 'Request a consulting quote | AutoMinds';
+    } else if (new URLSearchParams(location.search).get('interest') === 'local-ai') {
         document.documentElement.classList.add('local-inquiry');
         document.title = 'Request a quote | AutoMinds Local';
     }
@@ -585,7 +589,7 @@ footer {
             <a href="https://sayw3l.com/">SayW3L</a>
             <a href="#services">Services</a>
             <a href="#pricing">Pricing</a>
-            <a href="assessment.html">Assessment</a>
+            <a href="/consulting">Consulting</a>
             <a href="email.html">Free Demo</a>
             <a href="#contact">Contact</a>
             <a href="https://link.msgsndr.com/widget/booking/8wGkI1lxwA1KTFDFo8xr" target="_blank" class="nav-cta">Book a Call</a>
@@ -600,13 +604,13 @@ footer {
     <div class="hero-content">
         <div class="hero-eyebrow">
             <span class="dot"></span>
-            AI Agents &amp; Intelligent Solutions
+            Consulting and implementation
         </div>
-        <h1 class="hero-title">AI that works<br>while you sleep.</h1>
-        <p class="hero-sub">AI agents. Automated workflows. AI websites.<br>Marketing on autopilot. Your entire back office — running 24/7.</p>
+        <h1 class="hero-title">What slows your<br>team down?</h1>
+        <p class="hero-sub">We help small teams spend less time writing follow-ups, checking invoices and rebuilding reports. Start by measuring one task.</p>
         <div class="hero-actions">
-            <a href="assessment.html" class="btn-main">Get Started →</a>
-            <a href="email.html" class="btn-ghost">Try Free Email Agent</a>
+            <a href="/consulting" class="btn-main">Free workflow audit →</a>
+            <a href="/services?interest=consulting#contact" class="btn-ghost">Request a consulting quote</a>
         </div>
     </div>
     <div class="hero-scroll">
@@ -618,8 +622,8 @@ footer {
 <!-- ═══ Vision Statement ═══ -->
 <section class="vision">
     <h2 class="reveal">
-        <span>The future of work isn't remote.</span><br>
-        It's <em>autonomous.</em>
+        <span>Start with one process.</span><br>
+        Measure <em>what changes.</em>
     </h2>
 </section>
 
@@ -634,12 +638,12 @@ footer {
             <div class="agent-content" id="agent-content">
                 <div class="ami-label"><span class="line"></span> <span id="agent-tag">Flagship</span></div>
                 <h2 class="ami-title" id="agent-title">Meet AMI.</h2>
-                <p class="ami-desc" id="agent-desc">AutoMinds Intelligence — AI agents that work like full-time hires. Trained on your data, integrated into your tools, running every second of every day.</p>
+                <p class="ami-desc" id="agent-desc">An assistant for routine work. For instance, it could draft a reply from a service request and flag missing details for your team.</p>
                 <div class="ami-features" id="agent-features">
-                    <div class="ami-feat"><span class="icon"></span> Trained on your company knowledge</div>
+                    <div class="ami-feat"><span class="icon"></span> Work from approved company references</div>
                     <div class="ami-feat"><span class="icon"></span> CRM, Slack, email &amp; tool integrations</div>
-                    <div class="ami-feat"><span class="icon"></span> Works 24/7 — no PTO, no turnover</div>
-                    <div class="ami-feat"><span class="icon"></span> Fraction of the cost of a hire</div>
+                    <div class="ami-feat"><span class="icon"></span> Choose which steps need a person</div>
+                    <div class="ami-feat"><span class="icon"></span> Compare time and corrections</div>
                 </div>
                 <a href="assessment.html" class="btn-main" id="agent-cta">Deploy Your First AMI →</a>
             </div>
@@ -654,11 +658,11 @@ footer {
 <!-- ═══ Never Late. Never Quits. ═══ -->
 <section class="never">
     <div class="never-lines">
-        <div class="never-line">Never <em>shows up late.</em></div>
-        <div class="never-line">Never <em>calls out sick.</em></div>
-        <div class="never-line">Never <em>asks for a raise.</em></div>
+        <div class="never-line">Which <em>steps repeat?</em></div>
+        <div class="never-line">Who <em>checks the result?</em></div>
+        <div class="never-line">Did it <em>save time?</em></div>
     </div>
-    <p class="never-sub">Your AI workforce runs 24/7/365 — no HR, no overhead, no excuses. Just results.</p>
+    <p class="never-sub">Compare a week of work with the same tasks after the change. Include time spent fixing errors.</p>
 </section>
 
 <!-- ═══ Services ═══ -->
@@ -666,7 +670,7 @@ footer {
     <div class="section-inner">
         <div class="sh reveal">
             <div class="sh-label"><span class="line"></span> What we build</div>
-            <h2>Beyond AI agents.</h2>
+            <h2>Ways we can help.</h2>
             <p>Explore local AI, automation, websites, marketing and consulting.</p>
         </div>
         <div class="services-grid">
@@ -695,10 +699,10 @@ footer {
                 <div class="svc-desc">Full-stack AI marketing — SEO, content, email campaigns, social media, lead generation — all running continuously without you lifting a finger.</div>
                 <div class="svc-arrow">Learn more →</div>
             </a>
-            <a href="assessment.html" class="svc-card reveal">
+            <a href="/consulting" class="svc-card reveal">
                 <div class="svc-num">05</div>
                 <div class="svc-name">AI Consulting</div>
-                <div class="svc-desc">Strategic AI roadmap for your business. We map your highest-ROI opportunities and build a phased implementation plan tailored to your scale.</div>
+                <div class="svc-desc">Try the free workflow audit, then ask for a fixed project or a monthly block of consulting hours.</div>
                 <div class="svc-arrow">Learn more →</div>
             </a>
         </div>
@@ -737,8 +741,8 @@ footer {
     <div class="section-inner">
         <div class="sh reveal" style="text-align: center;">
             <div class="sh-label" style="justify-content: center;"><span class="line"></span> Pricing</div>
-            <h2>Simple pricing. Real results.</h2>
-            <p style="margin-left:auto;margin-right:auto;">No per-seat fees. No hidden costs. Just AI that pays for itself.</p>
+            <h2>Monthly service plans.</h2>
+            <p style="margin-left:auto;margin-right:auto;">Consulting and AutoMinds Local licenses are quoted separately.</p>
         </div>
         <div class="pricing-grid">
             <div class="price-card reveal">
@@ -878,8 +882,8 @@ footer {
 <!-- ═══ Final CTA ═══ -->
 <section class="final-cta">
     <div class="final-cta-glow"></div>
-    <h2 class="reveal">Let's build your<br>AI team.</h2>
-    <p class="reveal">Stop hiring for tasks that never sleep. Start deploying intelligence.</p>
+    <h2 class="reveal">Where should<br>you start?</h2>
+    <p class="reveal">Bring a process you know well and one example of what gets in the way.</p>
     <div class="actions reveal">
         <a href="https://link.msgsndr.com/widget/booking/8wGkI1lxwA1KTFDFo8xr" target="_blank" class="btn-main">Book a Free Strategy Call →</a>
         <a href="assessment.html" class="btn-ghost">Take the AI Assessment</a>
@@ -896,7 +900,7 @@ footer {
         <div class="footer-links">
             <a href="email.html">Email Agent</a>
             <a href="#pricing">Pricing</a>
-            <a href="assessment.html">Assessment</a>
+            <a href="/consulting">Consulting</a>
             <a href="https://link.msgsndr.com/widget/booking/8wGkI1lxwA1KTFDFo8xr" target="_blank">Book a Call</a>
             <a href="#contact">Contact</a>
             <a href="privacy.html">Privacy</a>
@@ -909,11 +913,25 @@ footer {
 
 <!-- ═══ GSAP ScrollTrigger ═══ -->
 <script>
-const localLicenseInquiry = document.documentElement.classList.contains('local-inquiry');
-document.querySelector(localLicenseInquiry ? 'footer .am-settings' : '.inquiry-footer .am-settings').remove();
+const focusedInquiry = document.documentElement.classList.contains('local-inquiry');
+const localLicenseInquiry = focusedInquiry && !consultingInquiry;
+if (consultingInquiry) {
+    const summary = document.querySelector('.inquiry-summary');
+    summary.innerHTML = '<a href="/consulting">← Free workflow audit</a>' +
+        '<h1>Talk to a consultant<span>.</span></h1>' +
+        '<p>Which task keeps coming back? Tell us how you handle it today and what you would like to change.</p>' +
+        '<div class="inquiry-cost"><strong>Project or monthly support</strong><span>We agree on hours, deliverables and price before any paid work.</span></div>' +
+        '<p>Your audit results stay in your browser. Share only the details you want us to review.</p>';
+    const form = document.getElementById('contact-form');
+    form.elements.subject.value='AI consulting request';
+    form.elements.message.placeholder='We spend time each week on…';
+    document.getElementById('contact-btn').textContent='Request a consulting quote →';
+    document.querySelector('.inquiry-footer').innerHTML='<a href="/consulting">Consulting</a><a href="/privacy">Privacy</a>';
+}
+document.querySelector(focusedInquiry ? 'footer .am-settings' : '.inquiry-footer .am-settings').remove();
 // Keep third-party animation scripts off license requests.
 async function animateServices() {
-if (!localLicenseInquiry && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (!focusedInquiry && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for (const module of ['gsap.min.js', 'ScrollTrigger.min.js']) {
         const loaded = await new Promise(resolve => {
             const script = document.createElement('script');
@@ -925,7 +943,7 @@ if (!localLicenseInquiry && !matchMedia('(prefers-reduced-motion: reduce)').matc
         if (!loaded) break;
     }
 }
-if (!localLicenseInquiry && window.gsap && window.ScrollTrigger) {
+if (!focusedInquiry && window.gsap && window.ScrollTrigger) {
 gsap.registerPlugin(ScrollTrigger);
 
 // Hero entrance
@@ -1056,12 +1074,12 @@ const agentData = {
     ami: {
         tag: 'Flagship',
         title: 'Meet AMI.',
-        desc: 'AutoMinds Intelligence — AI agents that work like full-time hires. Trained on your data, integrated into your tools, running every second of every day.',
+        desc: 'An assistant for routine work. For instance, it could draft a reply from a service request and flag missing details for your team.',
         features: [
-            'Trained on your company knowledge',
+            'Work from approved company references',
             'CRM, Slack, email &amp; tool integrations',
-            'Works 24/7 — no PTO, no turnover',
-            'Fraction of the cost of a hire',
+            'Choose which steps need a person',
+            'Compare time and corrections',
         ],
         cta: 'Deploy Your First AMI →',
     },

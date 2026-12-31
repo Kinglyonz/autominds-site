@@ -31,4 +31,7 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url><loc>https://autominds.org/consulting</loc></url>
+  <url><loc>https://autominds.org/workspace</loc></url>
+  <url><loc>https://autominds.org/model</loc></url>
 </urlset>

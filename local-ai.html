@@ -36,12 +36,12 @@
 <link rel="preload" href="/assets/am-local/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/am-local/theme.js"></script>
 <link rel="stylesheet" href="/assets/am-local/calculator.css">
-<link rel="stylesheet" href="/assets/am-local/product.css">
+<link rel="stylesheet" href="/assets/am-local/product.css?v=field">
 <link rel="stylesheet" href="/assets/am-local/measurement.css">
 <script defer src="/assets/am-local/measurement.js"></script>
 <script defer src="/assets/am-local/calculator.js"></script>
 <script defer src="/assets/am-local/pricing.js"></script>
-<script defer src="/assets/am-local/product.js"></script>
+<script defer src="/assets/am-local/product.js?v=field"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -67,32 +67,32 @@
 <div class="copy">
 <div class="eyebrow">AutoMinds Local</div>
 <h1>Private AI.<br>Your server<span>.</span></h1>
-<p>Turn notes into tasks, summarize reports and draft updates on your own server or an approved partner’s server.</p>
+<p>Prepare client follow-ups and check reports against your files. Run the model on your company server or an approved partner’s host.</p>
 <div class="buttons"><a class="pill primary" href="/workspace">Open workspace <svg><use href="#next"/></svg></a>
 <a class="pill" data-license-link="header" href="/services?interest=local-ai#contact">Request a quote <svg><use href="#next"/></svg></a>
 </div>
 </div>
-<figure><img src="/assets/am-local/server-blue.png" alt="Concept illustration of a local AI server with a glowing blue processor layer" fetchpriority="high" width="1024" height="1024"></figure>
+<figure><img src="/assets/am-local/server-blue-v2.webp" alt="Concept illustration of a local AI server with a glowing blue processor layer" fetchpriority="high" width="1024" height="1024"></figure>
 </section>
 <aside class="wrap am-choice" id="am-choice" aria-label="Optional inquiry analytics" hidden></aside>
 <section class="wrap benefits" aria-label="How it works">
-<div><svg><use href="#lock"/></svg><h3>Company access</h3><p>Each user signs in with a certificate tied to their company’s workspace.</p></div>
-<div><svg><use href="#code"/></svg><h3>Local model and API</h3><p>Run text tasks on the approved server. The assistant has no cloud AI fallback.</p></div>
-<div><svg><use href="#server"/></svg><h3>One license per company</h3><p>Share a server across clients. Each company needs its own AutoMinds license on that server.</p></div>
+<div><svg><use href="#lock"/></svg><h2>Company access</h2><p>Each user signs in with a certificate tied to their company’s workspace.</p></div>
+<div><svg><use href="#code"/></svg><h2>Local model and API</h2><p>Run text tasks on the approved server. The assistant has no cloud AI fallback.</p></div>
+<div><svg><use href="#server"/></svg><h2>One license per company</h2><p>Share a server across clients. Each company needs its own AutoMinds license on that server.</p></div>
 </section>
 <section id="examples" class="band"><div class="wrap block">
 <div class="eyebrow">Workspace preview</div>
-<h2>From rough notes to usable work<span>.</span></h2>
-<p class="lede">Pick a task to compare a fictional input with a recorded local result. No live model runs on this page.</p>
+<h2>Who owns the next step<span>?</span></h2>
+<p class="lede">These examples use fictional records. Compare each draft with the original before acting on it.</p>
 <div class="switch" role="group" aria-label="Choose a sample task"><button aria-pressed="true" data-case="call">Call notes</button><button aria-pressed="false" data-case="report">Report summary</button><button aria-pressed="false" data-case="reply">Client update</button></div>
 <div class="sample">
-<article class="sample-in"><div class="eyeline"><span class="circle">01</span> Original notes</div><p id="input-text">Priya will confirm the vendor quote by Wednesday. Marcus will test the new workflow, but no date was set. Book the walkthrough by Friday. Nobody has been assigned to book it.</p>
+<article class="sample-in"><div class="eyeline"><span class="circle">01</span> Original notes</div><p id="input-text">The electrician will confirm the panel rating by Wednesday. The site lead will test the backup circuit. Book the final inspection by Friday. We still need someone to make that call.</p>
 <p class="prompt" id="instruction">List each task with its owner and due date. Mark missing information as unknown.</p></article>
 <article class="sample-out" aria-live="polite"><div class="eyeline"><img src="/assets/am-local/mark.svg" width="23" height="23" alt=""> AutoMinds Local</div>
-<div id="output-text"><p>Confirm vendor quote by Wednesday, Priya</p><p>Test new workflow, Marcus, unknown</p><p>Book walkthrough by Friday, unknown</p></div>
+<div id="output-text"><p>Confirm panel rating · Electrician · Wednesday</p><p>Test backup circuit · Site lead · Date unknown</p><p>Book inspection · Owner unknown · Friday</p></div>
 </article>
 </div>
-<div class="review"><svg><use href="#check"/></svg><span id="review-text">Check the gaps. Marcus needs a deadline and Friday’s walkthrough still needs an owner.</span></div>
+<div class="review"><svg><use href="#check"/></svg><span id="review-text">The circuit test needs a deadline. Friday is the deadline to book the inspection. The inspection date is still open.</span></div>
 </div></section>
 <section id="costs" class="wrap block">
 <div class="eyebrow">Cost calculator</div><h2>Would local AI cost less<span>?</span></h2>
@@ -107,13 +107,13 @@
 <div class="prices">
 <article><h3>Starter</h3><p>Up to 10 users</p>
 <div class="amount" data-rate="starter">By quote</div>
-<a class="pill" data-license-link="pricing" aria-label="Request a Starter quote" href="/services?interest=local-ai&amp;plan=starter#contact">Get a quote <svg><use href="#go"/></svg></a></article>
+<a class="pill" data-license-link="pricing" aria-label="Get a quote for Starter" href="/services?interest=local-ai&amp;plan=starter#contact">Get a quote <svg><use href="#go"/></svg></a></article>
 <article><h3>Business</h3><p>Up to 25 users</p>
 <div class="amount" data-rate="business">By quote</div>
-<a class="pill" data-license-link="pricing" aria-label="Request a Business quote" href="/services?interest=local-ai&amp;plan=business#contact">Get a quote <svg><use href="#go"/></svg></a></article>
+<a class="pill" data-license-link="pricing" aria-label="Get a quote for Business" href="/services?interest=local-ai&amp;plan=business#contact">Get a quote <svg><use href="#go"/></svg></a></article>
 <article><h3>Professional</h3><p>Up to 50 users</p>
 <div class="amount" data-rate="professional">By quote</div>
-<a class="pill" data-license-link="pricing" aria-label="Request a Professional quote" href="/services?interest=local-ai&amp;plan=professional#contact">Get a quote <svg><use href="#go"/></svg></a></article>
+<a class="pill" data-license-link="pricing" aria-label="Get a quote for Professional" href="/services?interest=local-ai&amp;plan=professional#contact">Get a quote <svg><use href="#go"/></svg></a></article>
 <article><h3>Enterprise</h3><p>100+ users · Capacity review</p>
 <div class="amount" data-rate="enterprise">By quote</div>
 <a class="pill" data-license-link="pricing" aria-label="Request an Enterprise quote" href="/services?interest=local-ai&amp;plan=enterprise#contact">Get a quote <svg><use href="#go"/></svg></a></article>
@@ -126,12 +126,14 @@
 <section class="wrap block questions" id="faq">
 <div><div class="eyebrow">Before you start</div><h2>Questions<span>?</span></h2><a class="text-link" data-license-link="faq" href="/services?interest=local-ai#contact">Talk to AutoMinds <svg><use href="#go"/></svg></a></div>
 <div class="list">
+<details><summary>What stays on my device?</summary><p>The <a class="inquiry-email" href="/workspace">browser tools</a> organize pasted notes using local rules. If you <a class="inquiry-email" href="/model">load a compatible GGUF file</a>, that model runs in the browser too. You can try the note tools on a phone. Larger models may need a computer with more memory. Use sample text on the public site.</p><p>In the licensed workspace, your team connects to the approved server. The model can use documents you provide for a task. You decide which files and business rules to share.</p></details>
+<details id="gemma"><summary>How does this compare with Gemma 4?</summary><p><a class="inquiry-email" href="https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/" rel="noreferrer">Gemma 4</a> is a family of models from Google. You can run one locally yourself. AutoMinds provides a workspace for your company, including document questions, user permissions and usage reports.</p><p>We tested Gemma 4 E4B and Qwen2.5 7B on the same laptop with five fictional tasks. Gemma handled a corrected meeting deadline better. Qwen correctly applied a rule for orders over $500 when the amount was exactly $500. Each task ran once. We use Qwen in the current Windows build and recommend checking both models against your own examples.</p><p><a class="inquiry-email" href="/consulting">Plan a workflow test</a></p></details>
 <details id="license"><summary>What does the license cover?</summary><p>Each license covers one named company, its enrolled users and one identified server for the agreed term. A second company or server requires another license. Access ends at expiry unless renewed. You retain your data. The license does not transfer ownership of our software or include redistribution rights. The signed order and applicable third-party terms govern use.</p></details>
 <details><summary>Can we host more than one company?</summary><p>Yes, subject to a separate hosting agreement and a capacity review. Three companies on one server need three AutoMinds licenses. Each has a separate user list and term. The operator manages the hardware. AutoMinds issues the licenses.</p><p>The server handles one generation at a time and reloads the model when switching companies. If your policies require dedicated hardware or separate administration, request a dedicated deployment.</p></details>
 <details><summary>Can this replace our cloud AI subscriptions?</summary><p>Start with one task. Compare accuracy, response time and editing time on examples your team approves. Some tasks may still need a cloud model. Count savings only when a bill can be reduced or retired.</p></details>
 <details><summary>Where do prompts go?</summary><p>Text travels over an encrypted connection to the approved model server. For a hosted deployment, that server belongs to your partner. The application records access and usage without putting prompt or answer text in its logs. Administrators have privileged access to the host. Review logging, backups and your organization’s data policy before use.</p></details>
 <details><summary>What does deployment require?</summary><p>We review the Windows server, memory and graphics capacity, model rights, network controls and user certificates. The customer and operator approve the workload and access plan before launch. Government and regulated uses need separate reviews and approvals.</p></details>
-<details id="data-use"><summary>What happens to information I enter on this site?</summary><p>The calculator runs in your browser. Its figures stay in this tab. Your browser can remember your light or dark mode preference. The examples use fictional notes. The assistant runs separately on an approved server.</p><p>Our inquiry form uses FormSubmit to forward your name, email, subject, deployment details, message and any updates request to AutoMinds. Describe the task in general terms and leave out client files and sensitive information. You can also email <a class="inquiry-email" href="mailto:admin@autominds.org">admin@autominds.org</a> directly.</p>
+<details id="data-use"><summary>What happens to information I enter on this site?</summary><p>The calculator runs in your browser. Its figures stay in this tab. Your browser can remember your light or dark mode preference. The examples use fictional notes. Browser tools run locally. A licensed team workspace runs on the approved server.</p><p>Our inquiry form uses FormSubmit to forward your name, email, subject, deployment details, message and any updates request to AutoMinds. Describe the task in general terms and leave out client files and sensitive information. You can also email <a class="inquiry-email" href="mailto:admin@autominds.org">admin@autominds.org</a> directly.</p>
 <p>Optional analytics are off by default. If you allow them, we load Google Tag Manager to count which license inquiry link you select and when FormSubmit accepts an inquiry. Google receives network information such as your IP address. These events exclude form fields, calculator amounts and chat content. We disable advertising and session recording for this measurement.</p>
 <p>Your browser stores your choice for this page and the Services page. For a link that opens the form in this tab, we briefly remember the link position so it can be counted on arrival. Use Analytics settings in either footer to change your choice at any time. We respect Do Not Track and Global Privacy Control. You can use the site with analytics off.</p></details>
 <details><summary>How do existing customers sign in?</summary><p>Open the <a class="inquiry-email" href="https://app.autominds.org/">customer portal</a>. Your organization provides the approved workspace address and access instructions.</p></details>

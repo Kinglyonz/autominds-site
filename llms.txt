@@ -8,6 +8,9 @@
 - [SayW3L](https://sayw3l.com/) finds a reply and its source in your files while you are on a call. It has its own pricing and data flow.
 - [AutoMinds Assistant](https://autominds.org/#ultron) is a desktop assistant in development, based on Open Ultron.
 
+- [Free workflow audit](https://autominds.org/consulting) compares time spent on one task with a review-inclusive target. Paid consulting is scoped separately.
+- [Local tools](https://autominds.org/workspace) use browser-based rules for notes. [Local model chat](https://autominds.org/model) uses a visitor's own compatible GGUF file.
+
 ## AutoMinds Local licensing
 
 - [Company licenses](https://autominds.org/local-ai#license) cover a named company, its approved users and one identified server. Multiple companies on one partner server need separate licenses and a hosting agreement.
