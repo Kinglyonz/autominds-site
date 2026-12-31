@@ -19,9 +19,12 @@
     <meta name="twitter:description" content="AutoMinds deploys AI agents, automation, AI websites, marketing, and consulting — your AI team running 24/7.">
     <meta name="twitter:image" content="https://autominds.org/assets/og-image.png">
     <script defer src="/assets/am-local/measurement.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+    if (new URLSearchParams(location.search).get('interest') === 'local-ai') {
+        document.documentElement.classList.add('local-inquiry');
+        document.title = 'Request a quote | AutoMinds Local';
+    }
+    </script>
     <link rel="icon" type="image/svg+xml" href="logo_white.svg">
     <style>
 /* ═══════════════════════════════════════════════
@@ -29,6 +32,8 @@
    Monochrome + Neon Blue · Scroll-Driven · Premium
    ═══════════════════════════════════════════════ */
 
+@font-face{font-family:Inter;src:url(/assets/am-local/Inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(/assets/am-local/SpaceGrotesk.woff2) format('woff2');font-weight:300 700;font-display:swap}
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
@@ -474,9 +479,9 @@ footer {
 }
 .contact-or a { color: var(--accent); text-decoration: none; }
 .contact-or a:hover { text-decoration: underline; }
-.contact-form .pilot-updates{font-size:.9rem;line-height:1.55;display:flex;align-items:flex-start;gap:10px}
-.contact-form .pilot-updates[hidden]{display:none}
-.contact-form .pilot-updates input{width:18px;height:18px;margin-top:2px;padding:0;flex:none;accent-color:var(--accent)}
+.contact-form .local-updates{font-size:.9rem;line-height:1.55;display:flex;align-items:flex-start;gap:10px}
+.contact-form .local-updates[hidden]{display:none}
+.contact-form .local-updates input{width:18px;height:18px;margin-top:2px;padding:0;flex:none;accent-color:var(--accent)}
 .contact-form input:focus-visible,.contact-form textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* ─── Section Headers ─── */
@@ -509,6 +514,59 @@ footer {
     .footer-inner { flex-direction: column; gap: 1.5rem; text-align: center; }
     .footer-links { flex-wrap: wrap; justify-content: center; }
 }
+/* The licensing inquiry reuses the existing contact action without the general-services navigation. */
+.inquiry-brand,.inquiry-summary,.inquiry-footer{display:none}
+.contact-form [hidden]{display:none!important}
+.contact-form input,.contact-form textarea{font-family:var(--font)}
+.contact-form .btn-main{color:#03121b}
+.contact .contact-or{color:#b6c1d0}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#aab4c3}
+.contact-form input,.contact-form textarea{border-color:#414754}
+.contact-form button:disabled{opacity:.65;cursor:wait}
+.contact .local-updates{color:#c0c9d7}
+.local-inquiry{color-scheme:dark}
+.local-inquiry body{min-height:100vh;background:radial-gradient(ellipse 700px 520px at 22% 18%,#0d28398c,transparent 80%),#080a0e}
+.local-inquiry body>section:not(.contact),.local-inquiry .nav,.local-inquiry footer,.local-inquiry .contact .sh{display:none}
+.local-inquiry .contact{width:min(1120px,90%);max-width:none;padding:0 0 32px}
+.local-inquiry .inquiry-brand,.local-inquiry .inquiry-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.local-inquiry .inquiry-brand{padding:21px 0;border-bottom:1px solid #293442}
+.local-inquiry .nav-brand{font-size:22px;letter-spacing:-.035em}
+.local-inquiry .inquiry-footer{justify-content:center;padding-top:16px;column-gap:22px;color:#c0c9d7}
+.local-inquiry .inquiry-intro{display:grid;grid-template-columns:1fr 1.33fr;gap:clamp(24px,6vw,90px);margin:clamp(32px,5vw,68px) 0}
+.local-inquiry .inquiry-summary{display:block}
+.local-inquiry .inquiry-summary h1{font-family:var(--display);font-size:clamp(44px,5vw,68px);letter-spacing:-.05em;line-height:1.03;margin:24px 0}
+.local-inquiry .inquiry-summary p{font-size:17px;line-height:1.6;color:#bec9d9;max-width:40ch;margin-bottom:22px}
+.local-inquiry .inquiry-summary a,.local-inquiry .inquiry-summary h1 span,.local-inquiry .contact a:hover{color:var(--accent)}
+.local-inquiry .inquiry-cost{border-top:1px solid #293442;color:#c0c9d7;padding:20px 0 12px}
+.local-inquiry .inquiry-cost strong{display:block;font:600 30px var(--display);color:white;letter-spacing:-.025em}
+.local-inquiry .inquiry-panel{align-self:start;background:#10141b;border:1px solid #293442;border-radius:20px;padding:clamp(20px,3vw,38px)}
+.local-inquiry .contact-form{margin:0;gap:15px;opacity:1;transform:none}
+.local-inquiry .contact-row{gap:14px}
+.local-inquiry #inquiry-fields{border:0;display:grid;gap:14px;min-width:0}
+.local-inquiry #inquiry-fields legend{font:600 19px var(--display);margin:3px 0 10px}
+.local-inquiry #inquiry-fields label{display:grid;gap:6px;color:#c0c9d7;font-size:14px}
+.local-inquiry .contact-form :is(input:not([type="checkbox"]),textarea,select){font:400 16px/1.45 var(--font);color:#f7f8fa;background:#0c1016;border:1px solid #46505c;border-radius:10px;min-width:0;width:100%;padding:11px 13px}
+.local-inquiry .contact-form input.ohnohoney{display:none}
+.local-inquiry .contact-form textarea{min-height:105px}
+.local-inquiry .contact-form :focus-visible,.local-inquiry .contact a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.local-inquiry .contact-form .btn-main{font-size:16px;align-self:stretch;justify-content:center}
+.local-inquiry .contact-or{margin-top:18px;overflow-wrap:anywhere}
+.local-inquiry .contact-success{color:#c0e6ff;margin:0}
+.local-inquiry .am-choice{display:flex;padding:16px 0;border-top:1px solid #293442;margin:0}
+@media(max-width:1000px){.nav-links{gap:1rem}.nav-links a{font-size:.8rem}.nav-links a:nth-child(5),.nav-links a:nth-child(6){display:none}}
+@media(max-width:850px){
+.local-inquiry .inquiry-intro{grid-template-columns:minmax(0,1fr)}
+.local-inquiry .inquiry-summary h1{margin:16px 0}
+.local-inquiry .inquiry-summary p{max-width:none;font-size:16px;margin-bottom:14px}
+.local-inquiry .inquiry-cost{padding-top:14px}.local-inquiry .am-choice{display:grid}
+.footer-inner{flex-wrap:wrap;gap:16px}
+}
+@media(max-width:640px){
+.local-inquiry .inquiry-brand{font-size:13px}.local-inquiry .nav-brand{font-size:18px;gap:5px}.local-inquiry .nav-brand img{width:24px}
+.local-inquiry .inquiry-panel{padding:18px}
+.local-inquiry .inquiry-footer{gap:8px 18px}
+.local-inquiry .inquiry-summary h1{font-size:clamp(36px,10vw,42px)}
+}
     </style>
     <link rel="stylesheet" href="/assets/am-local/measurement.css">
 </head>
@@ -517,13 +575,13 @@ footer {
 <!-- ═══ Nav ═══ -->
 <nav class="nav">
     <div class="nav-inner">
-        <a href="#" class="nav-brand">
+        <a href="/" class="nav-brand">
             <img src="logo_white.svg" alt="AutoMinds">
             AutoMinds
         </a>
         <div class="nav-links">
             <a href="ami.html">AMI Suite</a>
-            <a href="/">SayWel</a>
+            <a href="/saywel">SayWel</a>
             <a href="#services">Services</a>
             <a href="#pricing">Pricing</a>
             <a href="assessment.html">Assessment</a>
@@ -614,7 +672,7 @@ footer {
             <a href="/local-ai" class="svc-card svc-local">
                 <div>
                     <h3 class="svc-name">AutoMinds Local</h3>
-                    <p class="svc-desc">Try one task on a computer you control. Compare the cost and quality of a local model with your current tools.</p>
+                    <p class="svc-desc">Use a private AI workspace on your server or a partner’s host. Each company licenses its own access through AutoMinds.</p>
                 </div>
                 <span class="svc-arrow">Explore local AI <span aria-hidden="true">→</span></span>
             </a>
@@ -748,28 +806,61 @@ footer {
 
 <!-- ═══ Contact ═══ -->
 <section class="contact" id="contact">
+    <div class="inquiry-brand">
+        <a href="/" class="nav-brand"><img src="/assets/am-local/mark-gradient.svg" alt="">AutoMinds</a>
+        <a href="https://app.autominds.org/">Customer sign in ↗</a>
+    </div>
+    <div class="inquiry-intro">
+        <div class="inquiry-summary">
+            <a href="/local-ai">← AutoMinds Local</a>
+            <h1>Request a quote<span>.</span></h1>
+            <p>Tell us who will use the service and where it will run. AutoMinds reviews your setup and confirms the price before activation.</p>
+            <div class="inquiry-cost"><strong>From $199</strong> per company, per server, each month</div>
+            <p>Three companies sharing one server need three licenses. That starts at $597 a month before setup, hosting and tax.</p>
+            <a href="/local-ai#costs">Compare your costs →</a>
+        </div>
+        <div class="inquiry-panel">
     <div class="sh reveal">
         <div class="sh-label"><span class="line"></span> Get in touch</div>
         <h2>Let's talk.</h2>
         <p>Question, idea, or ready to start? Drop us a line.</p>
     </div>
-    <aside class="am-choice" id="am-choice" aria-label="Optional pilot analytics" hidden></aside>
-    <form class="contact-form reveal" id="contact-form">
+    <form class="contact-form reveal" id="contact-form" method="post" aria-label="Contact AutoMinds">
         <div class="contact-row">
             <input type="text" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name" required>
             <input type="email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address" required>
         </div>
+        <fieldset id="inquiry-fields" disabled hidden>
+            <legend>Deployment details</legend>
+            <label>Organization<input required name="company" autocomplete="organization" maxlength="120" placeholder="Company or agency name"></label>
+            <label>Hosting preference
+                <select name="hosting">
+                    <option>Our own server</option>
+                    <option>A hosting partner</option>
+                    <option>We host multiple companies</option>
+                    <option selected>Help us decide</option>
+                </select>
+            </label>
+            <div class="contact-row">
+                <label>Companies<input type="number" name="companies" value="1" min="1" max="1000" step="1" inputmode="numeric" required></label>
+                <label>Servers<input type="number" name="servers" value="1" min="1" max="1000" step="1" inputmode="numeric" required></label>
+            </div>
+        </fieldset>
         <input type="text" name="subject" placeholder="Subject (optional)" aria-label="Subject (optional)">
         <textarea name="message" placeholder="Your message..." required aria-label="Your message" aria-describedby="inquiry-note"></textarea>
-        <label class="pilot-updates" hidden><input type="checkbox" name="pilotUpdates" value="yes">Email me occasional AutoMinds Local product updates (optional).</label>
+        <label class="local-updates" hidden><input type="checkbox" name="localUpdates" value="yes">Email me occasional AutoMinds Local product updates (optional).</label>
         <p id="inquiry-note" class="contact-or" style="margin:0;line-height:1.55">FormSubmit forwards this form to AutoMinds. Please leave out sensitive details and client records.</p>
         <!-- honeypot -->
         <input type="text" name="website" class="ohnohoney" tabindex="-1" autocomplete="off">
         <input type="hidden" name="_ts" id="form-ts" value="">
         <button type="submit" class="btn-main" id="contact-btn">Send Message →</button>
     </form>
-    <div class="contact-success" id="contact-success">Message sent! We'll get back to you within 24 hours.</div>
+    <div class="contact-success" role="status" id="contact-success">Your request was submitted. Thank you for contacting AutoMinds.</div>
     <div class="contact-or">Or email us directly at <a href="mailto:admin@autominds.org">admin@autominds.org</a></div>
+        </div>
+    </div>
+    <aside class="am-choice" id="am-choice" aria-label="Optional inquiry analytics" hidden></aside>
+    <div class="inquiry-footer"><a href="/local-ai#license">License terms</a><a href="/local-ai#data-use">Data use</a><button type="button" class="am-settings" aria-controls="am-choice" hidden>Analytics settings</button></div>
 </section>
 
 <!-- ═══ Final CTA ═══ -->
@@ -805,10 +896,24 @@ footer {
 </footer>
 
 <!-- ═══ GSAP ScrollTrigger ═══ -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-if (window.gsap && window.ScrollTrigger) {
+const localLicenseInquiry = document.documentElement.classList.contains('local-inquiry');
+document.querySelector(localLicenseInquiry ? 'footer .am-settings' : '.inquiry-footer .am-settings').remove();
+// Keep third-party animation scripts off license requests.
+async function animateServices() {
+if (!localLicenseInquiry && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const module of ['gsap.min.js', 'ScrollTrigger.min.js']) {
+        const loaded = await new Promise(resolve => {
+            const script = document.createElement('script');
+            script.onload = () => resolve(true);
+            script.onerror = () => resolve(false);
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/' + module;
+            document.head.append(script);
+        });
+        if (!loaded) break;
+    }
+}
+if (!localLicenseInquiry && window.gsap && window.ScrollTrigger) {
 gsap.registerPlugin(ScrollTrigger);
 
 // Hero entrance
@@ -883,14 +988,20 @@ gsap.to('.ami-sphere', {
     });
 }
 
+}
+animateServices();
+
 // ═══ Contact Form ═══
 document.getElementById('form-ts').value = Date.now().toString();
-const localPilotInquiry = new URLSearchParams(location.search).get('interest') === 'local-ai';
-if (localPilotInquiry) {
+if (localLicenseInquiry) {
     const form = document.getElementById('contact-form');
-    if (!form.elements.subject.value) form.elements.subject.value = 'AutoMinds Local pilot inquiry';
-    form.querySelector('.pilot-updates').hidden=false;
-    form.elements.message.placeholder = 'Which task would you like to try? Please leave out confidential information.';
+    const fields = document.getElementById('inquiry-fields');
+    fields.hidden = fields.disabled = false;
+    form.elements.subject.value = 'AutoMinds Local licensing request';
+    form.elements.subject.hidden = true;
+    form.querySelector('.local-updates').hidden = false;
+    form.elements.message.placeholder = 'What would you like to use AutoMinds Local for?';
+    document.getElementById('contact-btn').textContent = 'Request a quote →';
 }
 document.getElementById('contact-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -902,6 +1013,7 @@ document.getElementById('contact-form').addEventListener('submit', async (e) => 
     // timing check — humans take > 2s to fill a form
     const elapsed = Date.now() - Number(data._ts);
     if (elapsed < 2000) return;
+    const action = btn.textContent;
     btn.textContent = 'Sending...';
     btn.disabled = true;
     try {
@@ -910,17 +1022,18 @@ document.getElementById('contact-form').addEventListener('submit', async (e) => 
             method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ name: data.name, email: data.email, _replyto: data.email,
                                    _subject: data.subject || 'Website contact', message: data.message,
-                                   ...(localPilotInquiry && data.pilotUpdates === 'yes' ? {Local_updates:'Requested'} : {}),
+                                   ...(localLicenseInquiry ? {Organization:data.company, Hosting:data.hosting, Companies:data.companies, Servers:data.servers} : {}),
+                                   ...(localLicenseInquiry && data.localUpdates === 'yes' ? {Local_updates:'Requested'} : {}),
                                    _template: 'table', _captcha: 'false' }),
         });
         const reply = await r.json().catch(() => ({}));
         if (r.ok && String(reply.success) === 'true') {
             form.style.display = 'none';
             document.getElementById('contact-success').style.display = 'block';
-            if (localPilotInquiry) document.dispatchEvent(new Event('am-pilot-accepted'));
+            if (localLicenseInquiry) document.dispatchEvent(new Event('am-license-accepted'));
         } else { throw new Error(); }
     } catch {
-        btn.textContent = 'Send Message →';
+        btn.textContent = action;
         btn.disabled = false;
         alert('Something went wrong. Please email us directly at admin@autominds.org');
     }
@@ -943,14 +1056,14 @@ const agentData = {
     silo: {
         tag: 'On-Premise',
         title: 'Meet SILO.',
-        desc: 'Secure Isolated Local Operations — runs entirely on your hardware, never touches the network. Maximum data privacy for sensitive operations, with zero external dependencies.',
+        desc: 'Plan an on-premises AI environment for workloads that need dedicated hardware and customer-managed access.',
         features: [
-            '100% air-gapped — never phones home',
-            'Runs on your own hardware or private cloud',
-            'Full compliance for regulated industries',
-            'Same intelligence, total data sovereignty',
+            'Network and connectivity review',
+            'Hosting and hardware assessment',
+            'Review of applicable compliance requirements',
+            'Data access and retention planning',
         ],
-        cta: 'Deploy SILO →',
+        cta: 'Discuss SILO →',
     },
 };
 

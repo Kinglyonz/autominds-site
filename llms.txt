@@ -1,17 +1,23 @@
 # AutoMinds
 
-> AutoMinds offers a local AI pilot for businesses and a separate meeting assistant called SayWel.
+> AutoMinds builds AI software for teams and individuals, with separate products for private server-based AI and live conversation cues.
 
-## AutoMinds Local
+## Products
 
-- [Business pilot](https://autominds.org/local-ai): Test one text workflow on one compatible Windows computer with a local model.
-- [Examples](https://autominds.org/local-ai#examples): Fictional meeting notes, reports and client emails.
-- [Cost comparison](https://autominds.org/local-ai#costs): Include retained cloud costs, equipment, power and human review.
-- [Pilot pricing](https://autominds.org/local-ai#pricing): $750 for a 30-day evaluation. Optional continuation is $199 per month per server.
-- [License summary](https://autominds.org/local-ai#license): One organization for internal use. Multi-client hosting requires a separate review and agreement.
-- [Inquiries](https://autominds.org/services?interest=local-ai#contact): Describe a workflow without sending sensitive data.
+- [AutoMinds Local](https://autominds.org/local-ai) runs text workflows on a company server or an approved partner host.
+- [SayWel](https://autominds.org/saywel) shows conversation cues from a user's own notes, slides or résumé. It has its own pricing and data flow.
+- [AutoMinds Assistant](https://autominds.org/#ultron) is a desktop assistant in development, based on Open Ultron.
 
-## Other products
+## AutoMinds Local licensing
 
-- [SayWel](https://autominds.org/): A separate meeting assistant with its own pricing and data flow.
-- [AutoMinds Services](https://autominds.org/services): AI and automation services.
+- [Company licenses](https://autominds.org/local-ai#license) cover a named company, its approved users and one identified server. Multiple companies on one partner server need separate licenses and a hosting agreement.
+- [Pricing](https://autominds.org/local-ai#pricing) starts at $199 per month per company on one server. Setup, hosting and hardware are separate.
+- [Examples](https://autominds.org/local-ai#examples) use fictional meeting notes, reports and client emails.
+- [Cost comparison](https://autominds.org/local-ai#costs) includes retained cloud costs, equipment, power and human review.
+- [License inquiries](https://autominds.org/services?interest=local-ai#contact) should describe the intended workflow without sensitive data.
+
+## Company
+
+- [AutoMinds](https://autominds.org/) presents the company's products and services.
+- [Services](https://autominds.org/services) include AI and business process automation.
+- [Contact](https://autominds.org/services#contact) for deployment or product questions.

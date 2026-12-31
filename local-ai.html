@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoMinds Local | Private AI on your server</title>
-<meta name="description" content="Run a business assistant on your own computer. See local AI examples, estimate the cost against your cloud bill, and explore a 30-day pilot for one workflow.">
+<meta name="description" content="Run AI on your company server or an approved partner host. Compare costs and request an AutoMinds license for each company on each server.">
 <meta name="theme-color" content="#050505">
 <meta property="og:title" content="AutoMinds Local · Private AI on your server">
-<meta property="og:description" content="Explore a local assistant for everyday work and compare your actual costs.">
+<meta property="og:description" content="Private workspaces for writing, reports and meeting notes, licensed per company on each server.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://autominds.org/local-ai">
 <meta property="og:url" content="https://autominds.org/local-ai">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="AutoMinds Local with an illustration of a local AI server.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AutoMinds Local | Private AI on your server">
-<meta name="twitter:description" content="Try examples and compare the cost of running a local AI assistant on your own Windows computer.">
+<meta name="twitter:description" content="Explore private AI for your team or clients and estimate the cost of licensing each company on your server.">
 <meta name="twitter:image" content="https://autominds.org/assets/am-local/local-preview.jpg">
 <script type="application/ld+json">
 {
@@ -27,12 +27,9 @@
   "name":"AutoMinds Local",
   "url":"https://autominds.org/local-ai",
   "image":"https://autominds.org/assets/am-local/local-preview.jpg",
-  "provider":{"@type":"Organization","name":"AutoMinds","url":"https://autominds.org/services"},
-  "description":"Configure a local AI assistant and test one text workflow on a compatible Windows computer. Compare quality, response time and operating costs.",
-  "offers":[
-    {"@type":"Offer","name":"30-day pilot for one company on one computer","price":"750.00","priceCurrency":"USD","url":"https://autominds.org/local-ai#pricing"},
-    {"@type":"Offer","name":"Optional monthly license per server","priceSpecification":{"@type":"UnitPriceSpecification","price":"199.00","priceCurrency":"USD","unitText":"month"},"url":"https://autominds.org/local-ai#license"}
-  ]
+  "provider":{"@type":"Organization","name":"AutoMinds","url":"https://autominds.org/"},
+  "description":"License a private AI workspace for an approved company and server. Deployment and hosting costs are quoted separately.",
+  "offers":{"@type":"Offer","name":"Monthly license for one company on one server","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":"199.00","priceCurrency":"USD","unitText":"month"},"url":"https://autominds.org/local-ai#pricing"}
 }
 </script>
 <link rel="icon" href="/assets/am-local/mark-gradient.svg">
@@ -56,30 +53,30 @@
 <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
 <symbol id="server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.2M6 17.5h.2M10 6.5h.2M10 17.5h.2"/></symbol>
 </svg>
-<header><div class="wrap top"><a class="brand" href="/services" aria-label="AutoMinds services"><img src="/assets/am-local/mark.svg" width="34" height="34" alt="">AutoMinds</a>
+<header><div class="wrap top"><a class="brand" href="/" aria-label="AutoMinds home"><img src="/assets/am-local/mark.svg" width="34" height="34" alt="">AutoMinds</a>
 <nav><a href="#examples">Examples</a><a href="#costs">Cost calculator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
 <div class="header-actions"><button type="button" data-theme-toggle hidden aria-label="Switch to light mode">
 <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>
 <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
 </button>
-<a class="pill compact" data-pilot-link="header" href="/services?interest=local-ai#contact">Discuss a pilot <svg><use href="#go"/></svg></a></div>
+<a class="pill compact" href="https://app.autominds.org/">Sign in <svg><use href="#go"/></svg></a></div>
 </div></header>
 <main id="main">
 <section class="intro wrap">
 <div class="copy">
 <div class="eyebrow">AutoMinds Local</div>
 <h1>Private AI.<br>Your server<span>.</span></h1>
-<p>Turn meeting notes into tasks, summarize reports and draft client updates on hardware your company controls.</p>
-<div class="buttons"><a class="pill primary" href="#examples">See it in action <svg><use href="#next"/></svg></a>
+<p>Turn notes into tasks, summarize reports and draft updates on your own server or an approved partner’s server.</p>
+<div class="buttons"><a class="pill primary" data-license-link="header" href="/services?interest=local-ai#contact">Request a quote <svg><use href="#next"/></svg></a>
 <a class="pill" href="#costs"><svg><use href="#calc"/></svg> Compare costs</a></div>
 </div>
 <figure><img src="/assets/am-local/server-blue.png" alt="Concept illustration of a local AI server with a glowing blue processor layer" fetchpriority="high" width="1024" height="1024"></figure>
 </section>
-<aside class="wrap am-choice" id="am-choice" aria-label="Optional pilot analytics" hidden></aside>
+<aside class="wrap am-choice" id="am-choice" aria-label="Optional inquiry analytics" hidden></aside>
 <section class="wrap benefits" aria-label="How it works">
-<div><svg><use href="#lock"/></svg><h3>Local processing</h3><p>The assistant runs on your machine. Chat stops if the model goes offline.</p></div>
-<div><svg><use href="#code"/></svg><h3>Local text API</h3><p>Connect a tool on the same computer to turn repeat tasks into workflows.</p></div>
-<div><svg><use href="#server"/></svg><h3>One fee per server</h3><p>After the pilot, pay a flat license fee with no per-token charges from AutoMinds.</p></div>
+<div><svg><use href="#lock"/></svg><h3>Company access</h3><p>Each user signs in with a certificate tied to their company’s workspace.</p></div>
+<div><svg><use href="#code"/></svg><h3>Local model and API</h3><p>Run text tasks on the approved server. The assistant has no cloud AI fallback.</p></div>
+<div><svg><use href="#server"/></svg><h3>One license per company</h3><p>Share a server across clients. Each company needs its own AutoMinds license on that server.</p></div>
 </section>
 <section id="examples" class="band"><div class="wrap block">
 <div class="eyebrow">Workspace preview</div>
@@ -97,34 +94,35 @@
 </div></section>
 <section id="costs" class="wrap block">
 <div class="eyebrow">Cost calculator</div><h2>Would local AI cost less<span>?</span></h2>
-<p class="lede">Start with your full AI bill. Enter what you’ll still spend on cloud tools, equipment and human review to see what changes.</p>
+<p class="lede">Compare your current AI bill with licensing, hosting and review costs. For a shared server, use totals for all companies on that server.</p>
 <div id="cost-app"><noscript>Enable JavaScript to use the calculator.</noscript></div>
 <div class="save-row"><button class="pill compact" type="button" id="print">Print or save estimate <svg><use href="#go"/></svg></button><p>Illustrative costs in USD, before tax. Actual results depend on workload and capacity.</p></div>
 </section>
 <section class="band" id="pricing"><div class="wrap block">
-<div class="eyebrow">Pricing &amp; licensing</div><h2>Start with one workflow<span>.</span></h2>
-<p class="lede">You supply a compatible computer, runtime and model. We set up AutoMinds and check whether it saves your team time and money.</p>
+<div class="eyebrow">Pricing &amp; licensing</div><h2>One server. Separate licenses<span>.</span></h2>
+<p class="lede">Your company can run its own server or use an approved hosting partner. AutoMinds reviews each deployment and issues licenses directly to each company.</p>
 <div class="prices">
-<article><div class="eyeline">30-day pilot</div><div class="amount">$750 <small>one time</small></div>
-<ul><li>One company, one computer and one text workflow</li><li>Workspace and local API configuration</li><li>Quality, response time and cost review</li><li>Findings and a walkthrough with your team</li></ul>
-<a class="pill primary" data-pilot-link="pricing" href="/services?interest=local-ai#contact">Discuss a pilot <svg><use href="#go"/></svg></a></article>
-<article><div class="eyeline">Optional continuation</div><div class="amount">$199 <small>monthly per server</small></div>
-<ul><li>Internal use by one named company</li><li>No per-token AutoMinds fee</li><li>Compatibility checks and approved updates</li><li>One hour of support each month during business hours</li></ul>
+<article><div class="eyeline">Company license · From</div><div class="amount">$199 <small>per month, per company on one server</small></div>
+<ul><li>Private workspace and text API for enrolled users</li><li>Company access, usage reports and renewals</li><li>No per-token fee from AutoMinds</li></ul>
+<a class="pill primary" data-license-link="pricing" href="/services?interest=local-ai#contact">Request a quote <svg><use href="#go"/></svg></a></article>
+<article><div class="eyeline">Deployment &amp; hosting</div><div class="amount">Custom <small>quoted separately</small></div>
+<ul><li>Server capacity and network review</li><li>Setup, user enrollment and support options</li><li>Hosting terms for partners serving multiple clients</li></ul>
 <a class="pill" href="#license">Review license terms <svg><use href="#next"/></svg></a></article></div>
-<p class="fine">Introductory prices in USD. A signed order and advance payment are required. The pilot ends after 30 days with no automatic conversion. Hardware, third-party rights, additional services and taxes are separate.</p>
+<p class="fine">Starting price in USD, before taxes. Hardware, hosting, setup and third-party rights are separate. AutoMinds confirms pricing, access and support in a signed order before deployment.</p>
 </div></section>
 <section class="wrap block questions" id="faq">
-<div><div class="eyebrow">Before you start</div><h2>Questions<span>?</span></h2><a class="text-link" data-pilot-link="faq" href="/services?interest=local-ai#contact">Talk to AutoMinds <svg><use href="#go"/></svg></a></div>
+<div><div class="eyebrow">Before you start</div><h2>Questions<span>?</span></h2><a class="text-link" data-license-link="faq" href="/services?interest=local-ai#contact">Talk to AutoMinds <svg><use href="#go"/></svg></a></div>
 <div class="list">
-<details id="license"><summary>What does the license cover?</summary><p>The pilot covers 30 days of internal evaluation from the agreed start date. Continuing use requires a separate, prepaid monthly order for one organization on one identified server. The license is nonexclusive and nontransferable. You keep your data. No source code or ownership is transferred. When the term ends, stop using AutoMinds and remove deployed copies. Third-party license rights and notices remain in effect. The signed agreement controls.</p></details>
+<details id="license"><summary>What does the license cover?</summary><p>Each license covers one named company, its enrolled users and one identified server for the agreed term. A second company or server requires another license. Access ends at expiry unless renewed. You retain your data. The license does not transfer ownership of our software or include redistribution rights. The signed order and applicable third-party terms govern use.</p></details>
+<details><summary>Can we host more than one company?</summary><p>Yes, subject to a separate hosting agreement and a capacity review. Three companies on one server need three AutoMinds licenses. Each has a separate user list and term. The operator manages the hardware. AutoMinds issues the licenses.</p><p>The server handles one generation at a time and reloads the model when switching companies. If your policies require dedicated hardware or separate administration, request a dedicated deployment.</p></details>
 <details><summary>Can this replace our cloud AI subscriptions?</summary><p>Start with one task. Compare accuracy, response time and editing time on examples your team approves. Some tasks may still need a cloud model. Count savings only when a bill can be reduced or retired.</p></details>
-<details><summary>Do our prompts stay on the machine?</summary><p>The installed workspace routes chat to a local model with no cloud fallback. Optional version checks contact a public release service separately. Review the entire computer’s logging, network access, extensions and backup settings before entering confidential material. A local model alone cannot certify isolation.</p></details>
-<details id="data-use"><summary>What happens to information I enter on this site?</summary><p>The calculator runs in your browser. Its figures stay in this tab. Your browser can remember your light or dark mode preference. The examples use fictional notes. The live assistant runs separately on the computer you set up for the pilot.</p><p>Our inquiry form uses FormSubmit to forward your name, email, subject and message to AutoMinds. Describe the task in general terms and leave out client files and sensitive information. You can also email <a class="inquiry-email" href="mailto:admin@autominds.org">admin@autominds.org</a> directly.</p>
-<p>Optional pilot analytics are off by default. If you allow them, we load Google Tag Manager to count which pilot link you select and when FormSubmit accepts a pilot inquiry. Google receives network information such as your IP address. These events exclude form fields, calculator amounts and chat content. We disable advertising and session recording for this measurement.</p>
+<details><summary>Where do prompts go?</summary><p>Text travels over an encrypted connection to the approved model server. For a hosted deployment, that server belongs to your partner. The application records access and usage without putting prompt or answer text in its logs. Administrators have privileged access to the host. Review logging, backups and your organization’s data policy before use.</p></details>
+<details><summary>What does deployment require?</summary><p>We review the Windows server, memory and graphics capacity, model rights, network controls and user certificates. The customer and operator approve the workload and access plan before launch. Government and regulated uses need separate reviews and approvals.</p></details>
+<details id="data-use"><summary>What happens to information I enter on this site?</summary><p>The calculator runs in your browser. Its figures stay in this tab. Your browser can remember your light or dark mode preference. The examples use fictional notes. The assistant runs separately on an approved server.</p><p>Our inquiry form uses FormSubmit to forward your name, email, subject, deployment details, message and any updates request to AutoMinds. Describe the task in general terms and leave out client files and sensitive information. You can also email <a class="inquiry-email" href="mailto:admin@autominds.org">admin@autominds.org</a> directly.</p>
+<p>Optional analytics are off by default. If you allow them, we load Google Tag Manager to count which license inquiry link you select and when FormSubmit accepts an inquiry. Google receives network information such as your IP address. These events exclude form fields, calculator amounts and chat content. We disable advertising and session recording for this measurement.</p>
 <p>Your browser stores your choice for this page and the Services page. For a link that opens the form in this tab, we briefly remember the link position so it can be counted on arrival. Use Analytics settings in either footer to change your choice at any time. We respect Do Not Track and Global Privacy Control. You can use the site with analytics off.</p></details>
-<details><summary>What equipment do we need?</summary><p>The current pilot uses a compatible Windows computer with a locally installed text model. We check memory, graphics hardware and the selected workflow before setup. The illustrated computer is a concept. No hardware is included.</p></details>
-<details><summary>Can we offer this to multiple clients?</summary><p>Each company needs its own agreement. Resale, white labeling and managed hosting require separate terms and technical review. The pilot processes one text request at a time on one computer.</p></details>
+<details><summary>How do existing customers sign in?</summary><p>Open the <a class="inquiry-email" href="https://app.autominds.org/">customer portal</a>. Your organization provides the approved workspace address and access instructions.</p></details>
 </div></section>
 </main>
-<footer><div class="wrap"><a class="brand" href="/services"><img src="/assets/am-local/mark.svg" alt="" width="26" height="26">AutoMinds</a><nav><a href="/services">Services</a><a href="#data-use">Data use</a><a href="#license">Pilot terms</a><button type="button" class="am-settings" aria-controls="am-choice" hidden>Analytics settings</button></nav></div></footer>
+<footer><div class="wrap"><a class="brand" href="/"><img src="/assets/am-local/mark.svg" alt="" width="26" height="26">AutoMinds</a><nav><a href="/services">Services</a><a href="#data-use">Data use</a><a href="#license">License terms</a><button type="button" class="am-settings" aria-controls="am-choice" hidden>Analytics settings</button></nav></div></footer>
 </body></html>

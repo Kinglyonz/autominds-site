@@ -24,11 +24,6 @@
             ],
             "destination": "https://autominds.org/:path*",
             "permanent": true
-        },
-        {
-            "source": "/saywel",
-            "destination": "/",
-            "permanent": false
         }
     ],
     "functions": {
