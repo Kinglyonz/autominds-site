@@ -17,7 +17,7 @@ async function match(route, file) {
   const same=expected.equals(served) || (/\.(html|css|js|txt|xml|svg)$/.test(file) &&
     expected.toString().replaceAll('\r\n','\n')===served.toString().replaceAll('\r\n','\n'));
   if(!same)throw Error('Production file differs from this revision: '+route);
-  if(route==='/workspace')assert.match(r.headers.get('content-security-policy')||'',/connect-src 'none'/);
+  if(route==='/workspace'||route==='/scorecard')assert.match(r.headers.get('content-security-policy')||'',/connect-src 'none'/);
 }
 async function release() {
   const assets=new Set(['robots.txt','llms.txt','assets/am-local/notes-tools.js','assets/am-local/model.js',
