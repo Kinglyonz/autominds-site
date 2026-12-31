@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#050505">
 <script src="/assets/am-local/theme.js"></script>
 <link rel="icon" href="/assets/am-local/mark-gradient.svg">
-<link rel="stylesheet" href="/assets/am-local/workspace.css?v=3">
+<link rel="stylesheet" href="/assets/am-local/workspace.css?v=4">
 <title>Local note tools, summaries and follow-ups | AutoMinds Local</title>
 <meta name="description" content="Turn call notes into action items, extract key points from a report or draft an email in your browser. No account or model file required for note tools.">
 <link rel="canonical" href="https://autominds.org/workspace">
@@ -15,33 +15,35 @@
 <meta property="og:url" content="https://autominds.org/workspace">
 <meta property="og:image" content="https://autominds.org/assets/am-local/local-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="module" src="/assets/am-local/workspace.js?v=examples"></script></head>
+<link rel="modulepreload" href="/assets/am-local/notes-tools.js">
+<script type="module" src="/assets/am-local/workspace.js?v=ready"></script></head>
 <body class="workspace"><header><div class="shell bar"><a class="brand" href="/local-ai" aria-label="AutoMinds Local"><img src="/assets/am-local/mark.svg" width="32" height="32" alt="">AutoMinds</a>
 <div class="tools">
 <a class="textlink" href="/local-ai">Local AI</a><a class="textlink" href="/local-ai#pricing">Pricing</a><a class="textlink" href="https://app.autominds.org/">Company sign in</a><div class="header-actions"><button type="button" data-theme-toggle hidden aria-label="Switch to light mode">
 <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>
 <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
 </button>
-<button id="clear" class="button dark compact"><svg><use href="/assets/am-local/icons.svg#plus"/></svg> New chat</button></div>
+<button id="clear" disabled class="button dark compact"><svg><use href="/assets/am-local/icons.svg#plus"/></svg> New chat</button></div>
 </div></div></header>
 <main class="studio">
-<div class="status"><div><i id="light" class="on"></i><strong id="model" role="status">Local tools · This browser</strong></div><div class="studio-options"><button type="button" class="textlink" id="details">How it works</button><a class="button compact dark" href="/model" target="_blank" rel="noopener noreferrer" id="local-model">Load model <svg><use href="/assets/am-local/icons.svg#up"/></svg></a></div></div><section id="start">
+<div class="status"><div><i id="light"></i><strong id="model" role="status">Loading tools…</strong></div><div class="studio-options"><button type="button" class="textlink" id="details" disabled>How it works</button><a class="button compact dark" href="/model" target="_blank" rel="noopener noreferrer" id="local-model">Load model <svg><use href="/assets/am-local/icons.svg#up"/></svg></a></div></div><section id="start">
 <img src="/assets/am-local/mark-gradient.svg" width="68" height="68" alt="">
 <h1>What can I help with<span>?</span></h1>
 <p>Choose a task to load an example, then press the arrow to run it.</p>
 <div class="prompts">
-<button data-example="call"><svg><use href="/assets/am-local/icons.svg#phone"/></svg>Organize call notes</button>
-<button data-example="brief"><svg><use href="/assets/am-local/icons.svg#doc"/></svg>Summarize a report</button>
-<button data-example="reply"><svg><use href="/assets/am-local/icons.svg#mail"/></svg>Draft a client email</button>
-<button data-example="actions"><svg><use href="/assets/am-local/icons.svg#tasks"/></svg>Extract action items</button>
+<button disabled data-example="call"><svg><use href="/assets/am-local/icons.svg#phone"/></svg>Organize call notes</button>
+<button disabled data-example="brief"><svg><use href="/assets/am-local/icons.svg#doc"/></svg>Summarize a report</button>
+<button disabled data-example="reply"><svg><use href="/assets/am-local/icons.svg#mail"/></svg>Draft a client email</button>
+<button disabled data-example="actions"><svg><use href="/assets/am-local/icons.svg#tasks"/></svg>Extract action items</button>
 </div>
 </section>
 <div id="thread" role="log" aria-label="Conversation" aria-live="polite"></div>
 <div class="dock">
+<noscript>Enable JavaScript to use the note tools on this device.</noscript>
 <div id="problem" role="alert" hidden></div>
-<form id="chat" autocomplete="off"><div class="taskbar"><select aria-label="Choose task" id="mode"><option value="call">Organize call notes</option><option value="brief">Summarize a report</option><option value="reply">Draft a client email</option><option value="actions">Extract action items</option></select><button type="button" class="textlink" id="sample">Load example</button></div><textarea id="message" rows="3" spellcheck="false" maxlength="6000" placeholder="Paste your notes here…" aria-label="Notes or message"></textarea>
+<form id="chat" autocomplete="off"><div class="taskbar"><select aria-label="Choose task" id="mode" disabled><option value="call">Organize call notes</option><option value="brief">Summarize a report</option><option value="reply">Draft a client email</option><option value="actions">Extract action items</option></select><button type="button" class="textlink" id="sample" disabled>Load example</button></div><textarea id="message" disabled rows="3" spellcheck="false" maxlength="6000" placeholder="Paste your notes here…" aria-label="Notes or message"></textarea>
 <div><input id="note-file" type="file" accept=".txt,.md,text/plain,text/markdown" hidden>
-<button id="import-notes" type="button" title="Append a UTF-8 text file to your draft. Review it before sending." class="textlink">
+<button id="import-notes" disabled type="button" title="Append a UTF-8 text file to your draft. Review it before sending." class="textlink">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11-8.4 8.4a6 6 0 0 1-8.5-8.5l8.1-8.1a4.2 4.2 0 0 1 6 6l-8.1 8.1a2.3 2.3 0 0 1-3.2-3.2L13.5 6"/></svg>Import notes</button>
 <span id="hint"></span><button id="send" type="submit" aria-label="Send message" disabled><svg><use href="/assets/am-local/icons.svg#send"/></svg></button></div>
 </form>

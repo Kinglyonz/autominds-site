@@ -68,6 +68,18 @@ async function visit(browser,width) {
       await p.locator('#thread .assistant').waitFor();
       assert.match(await p.innerText('#thread .assistant'),/☐/);
     };
+    // A low-bandwidth visitor must never hit a sample button with no handler yet.
+    let resume;
+    const gate=new Promise(resolve=>{resume=resolve});
+    await p.route('**/notes-tools.js',async route=>{await gate;await route.fallback()},{times:1});
+    try{
+      await p.goto(base+'/workspace',{waitUntil:'commit'});
+      await p.locator('#sample').waitFor();
+      assert.equal(await p.locator('[data-example="call"]').isEnabled(),false);
+    }finally{resume()}
+    await p.locator('[data-example="call"]').click();
+    await p.locator('#send').click();
+    await p.locator('#thread .assistant').waitFor();
     await load('/');
     assert(await p.locator('header a[href="/workspace"]').isVisible());
     await run('.flagship.local');

@@ -13,6 +13,7 @@ function notice(s=''){problem.hidden=!s;problem.textContent=s}
 function update(){
   send.disabled=running||fileLoading||!input.value.trim();
   mode.disabled=input.disabled=$('import-notes').disabled=$('sample').disabled=running||fileLoading;
+  for(const button of document.querySelectorAll('[data-example]'))button.disabled=running||fileLoading;
   $('hint').textContent=running?'Working on this device…':input.value.length?input.value.length.toLocaleString()+' / 6,000':'Enter to run';
   $('sample').textContent=input.value&&input.value!==sample[mode.value]?'Use example':'Load example';
   input.placeholder=mode.value==='chat'?'Ask your on-device model…':'Paste your notes here…';
@@ -91,6 +92,9 @@ $('note-file').onchange=async e=>{
   }catch{if(token===cycle)notice('Choose a UTF-8 text file.')}
   finally{if(token===cycle){fileLoading=false;update()}}
 };
+$('model').textContent='Local tools · This browser';
+$('light').classList.add('on');
+$('clear').disabled=$('details').disabled=false;
 update();
 // Only the built-in examples can be opened by a share link.
 const demo=location.hash.slice(1);
