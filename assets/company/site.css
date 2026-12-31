@@ -128,3 +128,5 @@ nav a:hover,.legal a:hover,.plain:hover{color:var(--ink);text-decoration:underli
 }
 @media(max-width:380px){.bar .brand{font-size:18px}.bar nav{font-size:13px}.sound{gap:2px}.sound i{width:2px}}
 @media(forced-colors:active){.local h2{color:CanvasText}.flagship,.go{border:1px solid CanvasText}}
+
+@media(max-width:510px){.bar nav{font-size:13px}.bar nav a:last-child{display:none}.go{white-space:nowrap}}

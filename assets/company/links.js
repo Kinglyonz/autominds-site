@@ -1,9 +1,12 @@
-// Older SayW3L links point to a section on the previous homepage.
+// Only explicitly branded bookmarks leave AutoMinds.
 (() => {
-  const sections = new Set(['#demo','#sw-demo','#control','#watch','#sw-videos','#pricing','#faq','#how','#trust','#compatibility']);
-  function legacyLink() {
-    if (sections.has(location.hash)) location.replace('https://sayw3l.com/' + location.hash);
-  }
-  legacyLink();
-  window.addEventListener('hashchange', legacyLink);
+  const destinations = new Map([
+    ['#sw-demo','https://sayw3l.com/#demo'],['#sw-videos','https://sayw3l.com/#sw-videos'],
+    ['#demo','/workspace'],['#workspace','/workspace'],['#pricing','/local-ai#pricing'],
+    ['#faq','/local-ai#faq'],['#how','/local-ai#examples'],['#watch','/local-ai#examples'],
+    ['#calculator','/local-ai#costs'],['#trust','/local-ai#data-use']
+  ]);
+  function follow(){const target=destinations.get(location.hash);if(target)location.replace(target)}
+  follow();
+  window.addEventListener('hashchange',follow);
 })();

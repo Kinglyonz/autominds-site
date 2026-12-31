@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<script src="/assets/am-local/theme.js"></script>
+<link rel="icon" href="/assets/am-local/mark-gradient.svg">
+<link rel="stylesheet" href="/assets/am-local/workspace.css">
+<title>AutoMinds Local | Workspace</title>
+<script type="module" src="/assets/am-local/workspace.js"></script></head>
+<body class="workspace"><header><div class="shell bar"><a class="brand" href="/local-ai" aria-label="AutoMinds Local"><img src="/assets/am-local/mark.svg" width="32" height="32" alt="">AutoMinds</a>
+<div class="tools">
+<a class="textlink" href="/local-ai">Local AI</a><a class="textlink" href="/local-ai#pricing">Pricing</a><a class="textlink" href="https://app.autominds.org/">Company sign in</a><div class="header-actions"><button type="button" data-theme-toggle hidden aria-label="Switch to light mode">
+<svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+</button>
+<button id="clear" class="button dark compact"><svg><use href="/assets/am-local/icons.svg#plus"/></svg> New chat</button></div>
+</div></div></header>
+<main class="studio">
+<div class="status"><div><i id="light" class="on"></i><strong id="model" role="status">Local tools · This browser</strong></div><button type="button" class="textlink" id="details">How it works</button></div><section id="start">
+<img src="/assets/am-local/mark-gradient.svg" width="68" height="68" alt="">
+<h1>What can I help with<span>?</span></h1>
+<p>Pick a task to try an example, or paste your own notes below.</p>
+<div class="prompts">
+<button data-example="call"><svg><use href="/assets/am-local/icons.svg#phone"/></svg>Organize call notes</button>
+<button data-example="brief"><svg><use href="/assets/am-local/icons.svg#doc"/></svg>Summarize a report</button>
+<button data-example="reply"><svg><use href="/assets/am-local/icons.svg#mail"/></svg>Draft a client email</button>
+<button data-example="actions"><svg><use href="/assets/am-local/icons.svg#tasks"/></svg>Extract action items</button>
+</div>
+</section>
+<div id="thread" role="log" aria-label="Conversation" aria-live="polite"></div>
+<div class="dock">
+<div id="problem" role="alert" hidden></div>
+<form id="chat" autocomplete="off"><div class="taskbar"><select aria-label="Choose task" id="mode"><option value="call">Organize call notes</option><option value="brief">Summarize a report</option><option value="reply">Draft a client email</option><option value="actions">Extract action items</option></select><button type="button" class="textlink" id="sample">Load example</button></div><textarea id="message" rows="3" spellcheck="false" maxlength="6000" placeholder="Paste your notes here…" aria-label="Notes or message"></textarea>
+<div><input id="note-file" type="file" accept=".txt,.md,text/plain,text/markdown" hidden>
+<button id="import-notes" type="button" title="Append a UTF-8 text file to your draft. Review it before sending." class="textlink">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11-8.4 8.4a6 6 0 0 1-8.5-8.5l8.1-8.1a4.2 4.2 0 0 1 6 6l-8.1 8.1a2.3 2.3 0 0 1-3.2-3.2L13.5 6"/></svg>Import notes</button>
+<span id="hint"></span><button id="send" type="submit" aria-label="Send message" disabled><svg><use href="/assets/am-local/icons.svg#send"/></svg></button></div>
+</form>
+<p><svg><use href="/assets/am-local/icons.svg#lock"/></svg> Text stays in this tab. Use sample data here. For client files, use your licensed workspace.</p>
+</div></main>
+<dialog id="modal"><div class="dialogbar"><h2>AutoMinds Local</h2><button id="close" aria-label="Close">×</button></div><p>Here you can organize notes, extract tasks, summarize reports and prepare email drafts in your browser. Each task uses text rules, so you can check the wording against the source.</p><p id="ai-info">This browser has no ready on-device chat model. Use your licensed company workspace for full AI chat and document analysis.</p><p>AutoMinds sends no notes to a cloud model. Reopening this page clears the session. Copying or saving results moves them outside this tab.</p><a class="button primary compact" href="/local-ai#pricing">See license plans</a></dialog></body></html>
