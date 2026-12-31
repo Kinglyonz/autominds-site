@@ -44,7 +44,7 @@
     $('goal-time').textContent=duration(b);
     $('before').value=100*a/Math.max(a,b);
     $('after').value=100*b/Math.max(a,b);
-    $('math').textContent=runs.toLocaleString('en-US')+' tasks × '+Math.abs(current-target)+' min difference each';
+    $('math').textContent=runs.toLocaleString('en-US')+(runs===1?' task':' tasks')+' × '+Math.abs(current-target)+' min difference each';
     $('test-name').textContent=title;
     $('case-example').textContent=examplesInPractice[$('workflow').value];
     $('prepare').textContent=prepare;

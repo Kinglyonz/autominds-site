@@ -94,6 +94,12 @@ async function visit(browser,width) {
     await load('/local-ai');
     await p.locator('header a[href="/local-ai/features"]').click();
     await p.locator('#company-count:enabled').waitFor();
+    for(const invalid of ['1001','1.5','0','']){
+      await p.fill('#company-count',invalid);
+      assert.equal(await p.getAttribute('#quote','href'),null);
+      assert.equal(await p.getAttribute('#company-count','aria-invalid'),'true');
+    }
+    await p.fill('#company-count','3');
     await p.locator('#more').click();
     await p.locator('#license-tier').selectOption('business');
     assert.match(await p.innerText('#license-math'),/4 licenses/);
@@ -103,11 +109,43 @@ async function visit(browser,width) {
     await p.locator('#inquiry-tier').waitFor();
     assert.equal(await p.inputValue('[name=companies]'),'4');
     assert.equal(await p.inputValue('#inquiry-tier'),'business');
+    for(const task of ['actions','call','brief','reply']){
+      await load('/local-ai/features');
+      await p.locator('.samples a[href="/workspace#'+task+'"]').click();
+      await p.waitForURL(base+'/workspace#'+task);
+      await p.locator('#thread .assistant').waitFor();
+      assert.equal(await p.inputValue('#mode'),task);
+      assert((await p.innerText('#thread .assistant')).trim().length>20);
+    }
+    await load('/local-ai/features');
+    await p.locator('#models summary').click();
+    await p.locator('#models a[href="/local-ai#gemma"]').click();
+    await p.locator('#gemma[open] .model-checks').waitFor();
+    assert.equal(await p.locator('.model-checks dt').count(),5);
     await load('/consulting');
     await p.selectOption('#workflow','invoices');
     assert.equal(await p.innerText('#delta'),'3 hr less');
     await p.locator('#marketing a[href="/scorecard"]').click();
     await p.waitForFunction(()=>document.getElementById('summary')?.innerText.trim().length>4);
+    assert.match(await p.innerText('#summary'),/\$80 less/);
+    const entries=p.locator('#channels .entry');
+    const edit=(row,key,value)=>entries.nth(row).locator('[data-field="'+key+'"]').fill(value);
+    await edit(0,'customers','10');
+    await edit(0,'cost','200.45');
+    await edit(1,'customers','2');
+    await edit(1,'cost','40.09');
+    assert.match(await p.innerText('#summary'),/tie/);
+    assert.deepEqual(await p.locator('.amount strong').allInnerTexts(),['$20.05','$20.05']);
+    await p.click('#add');
+    await edit(2,'name','Print ads');
+    await edit(2,'customers','4');
+    await edit(2,'cost','80.18');
+    assert.match(await p.innerText('#insight'),/Search ads.*Partner referrals.*Print ads/);
+    await edit(2,'leads','3');
+    assert(await p.isDisabled('#print'));
+    await p.click('#reset');
+    assert.equal(await entries.count(),2);
+    assert(await p.isEnabled('#print'));
     await p.locator('a[href*="focus=marketing"]').first().click();
     await p.waitForURL(url=>url.pathname==='/services'&&url.searchParams.get('focus')==='marketing',{waitUntil:'domcontentloaded'});
     await p.waitForLoadState('domcontentloaded');

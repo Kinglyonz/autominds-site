@@ -30,6 +30,8 @@
 .rows article:last-child{padding-bottom:0}
 .rows h3{margin-top:9px}
 .rows a,.license a,.license p+p,.decision a{margin-top:14px}
+.rows .samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:0 12px;margin-top:10px}
+.rows .samples a{width:100%;min-height:44px;justify-content:space-between;border-bottom:1px solid var(--edge);margin:0;padding:9px 0}
 .license>div:first-child{font-size:17px}
 .license>div:first-child>a{margin-top:23px}
 .estimate h3+p{font-size:14px;margin:8px 0 18px}
@@ -39,6 +41,8 @@
 .estimate input{text-align:center;appearance:textfield}
 .estimate input::-webkit-inner-spin-button{appearance:none}
 .estimate button{width:50px;flex:none;font-weight:bold}.estimate :disabled{opacity:.6}
+.estimate .solid[aria-disabled=true]{background:var(--edge);color:var(--text);cursor:not-allowed;text-decoration:none}
+.estimate input[aria-invalid=true]{border-color:currentColor}
 .figure{margin:24px 0 14px;padding:15px 0;border-block:1px solid var(--edge)}
 .figure output{display:block;font:650 clamp(26px,3.3vw,42px)/1.2 var(--display);color:var(--accent);letter-spacing:-.055em;overflow-wrap:anywhere}
 .figure p{font-size:15px;margin-top:6px}

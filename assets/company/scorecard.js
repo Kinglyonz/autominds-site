@@ -8,7 +8,15 @@
     {name:'Partner referrals',cost:600,leads:20,customers:5,revenue:3000}
   ];
   const asUsd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
-  const dollars = value => value > 0 && value < .01 ? '<$0.01' : asUsd.format(value);
+  const list = new Intl.ListFormat('en-US',{type:'conjunction'});
+  const asCents = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+  // Round once, after division, so equivalent fractions always display the same cent.
+  function dollars(cents,units) {
+    if (cents>0n && cents<units) return '<$0.01';
+    const rounded = (cents + units/2n)/units;
+    return (rounded%100n ? asCents : asUsd).format(Number(rounded)/100);
+  }
+  const unitCost = row => dollars(row.cents,BigInt(row.customers));
   const percent = value => value > 0 && value < .001 ? '<0.1%' :
     value < 1 && value > .999 ? '>99.9%' : value.toLocaleString('en-US',{style:'percent',maximumFractionDigits:1});
   const rows = () => [...channels.children];
@@ -74,12 +82,22 @@
     }
     error.textContent = message;
     error.hidden = !message;
+    for (const [key,input] of Object.entries(fields)) {
+      input.parentElement.dataset.print = key==='name' ? name : values[key]===null ? '—' :
+        values[key].toLocaleString('en-US',{maximumFractionDigits:2});
+    }
+    const cents = !message && cost!==null ? BigInt(Math.round(cost*100)) : null;
     return {
-      name,leads,customers,error:!!message,
-      acquisition: !message && customers>0 && cost!==null ? cost/customers : null,
+      name,leads,customers,cents,error:!!message,
+      acquisition: cents!==null && customers>0 ? Number(cents)/customers/100 : null,
       close: !message && leads>0 && customers!==null ? customers/leads : null,
-      multiple: !message && cost>0 && revenue!==null ? revenue/cost : null
+      multiple: cents>0n && revenue!==null ? dollars(BigInt(Math.round(revenue*100))*100n,cents) : null
     };
+  }
+
+  // Compare costs as ratios of integer cents. Products can exceed Number.MAX_SAFE_INTEGER.
+  function costDifference(a,b) {
+    return a.cents*BigInt(b.customers) - b.cents*BigInt(a.customers);
   }
 
   function summary(results,ranked) {
@@ -90,22 +108,24 @@
     const [first,next] = ranked;
     const zero = results.length-ranked.length;
     const note = zero ? ' '+zero+(zero===1?' channel had':' channels had')+' no new customers.' : '';
-    if (!next) return [first.name+' was the only channel with sales.',dollars(first.acquisition)+' per new customer.'+note];
-    const diff = next.acquisition-first.acquisition;
-    if (diff===0) {
-      return ['The lowest cost is a tie.',first.name+' and '+next.name+' each cost '+dollars(first.acquisition)+' per new customer.'+note];
+    if (!next) return [first.name+' was the only channel with sales.',unitCost(first)+' per new customer.'+note];
+    const gap = costDifference(next,first);
+    if (gap===0n) {
+      const tied = ranked.filter(r=>costDifference(r,first)===0n).map(r=>r.name);
+      return ['The lowest cost is a tie.',list.format(tied)+' each cost '+unitCost(first)+' per new customer.'+note];
     }
-    if (diff<.005 || dollars(first.acquisition)===dollars(next.acquisition)) {
+    const denominator = BigInt(next.customers)*BigInt(first.customers);
+    if (gap<denominator) {
       return ['The two lowest costs are nearly equal.',first.name+' and '+next.name+' differ by less than one cent per new customer.'+note];
     }
     const fewer = first.leads!==null && next.leads!==null && first.leads<next.leads && first.customers>next.customers;
-    return [first.name+' cost '+dollars(diff)+' less per customer.',
+    return [first.name+' cost '+dollars(gap,denominator)+' less per customer.',
       'Compared with '+next.name+', '+first.name+(fewer?' brought in more buyers from fewer leads.':' had a lower acquisition cost.')+note];
   }
 
   function render() {
     const results = rows().map(read);
-    const ranked = results.filter(r=>r.acquisition!==null).sort((a,b)=>a.acquisition-b.acquisition);
+    const ranked = results.filter(r=>r.acquisition!==null).sort((a,b)=>Number(costDifference(a,b)));
     const topCost = ranked.at(-1)?.acquisition || 1;
     const [headline,explanation] = summary(results,ranked);
     $('summary').textContent = headline;
@@ -118,9 +138,9 @@
       const card = $('result').content.firstElementChild.cloneNode(true);
       card.querySelector('h3').textContent = r.name;
       card.querySelector('.amount strong').textContent = r.error ? 'Check entry' :
-        r.customers===0 ? 'No buyers' : r.acquisition===null ? '—' : dollars(r.acquisition);
+        r.customers===0 ? 'No buyers' : r.acquisition===null ? '—' : unitCost(r);
       card.querySelector('.close strong').textContent = r.close===null ? '—' : percent(r.close);
-      card.querySelector('.return strong').textContent = r.multiple===null ? '—' : dollars(r.multiple);
+      card.querySelector('.return strong').textContent = r.multiple ?? '—';
       const meter = card.querySelector('meter');
       meter.value = 100*(r.acquisition||0)/topCost;
       meter.hidden = r.acquisition===null;
