@@ -29,7 +29,7 @@ nav a:hover,.text-link:hover{color:var(--blue)}
 .eyebrow{display:inline-flex;padding:7px 15px;border-radius:100px;background:#38bdf815;border:1px solid #38bdf83d}
 .eyebrow:before{content:"";background:var(--blue);width:6px;height:6px;box-shadow:0 0 9px #38bdf8b0;border-radius:50%}
 h1,h2,h3,.amount{font-family:var(--display);font-weight:700;letter-spacing:-.05em;line-height:1.04}
-h1{font-size:clamp(62px,7vw,100px);line-height:1.01;margin:24px 0 26px;background:linear-gradient(180deg,white 35%,#acb7c5);color:transparent;background-clip:text}
+h1{font-size:min(6.85vw,93px);line-height:1.01;margin:24px 0 26px;background:linear-gradient(180deg,white 35%,#acb7c5);color:transparent;background-clip:text}
 h1 span,h2 span,.text-link{color:var(--blue)}
 .copy>p,.lede{font-size:clamp(17px,1.45vw,20px);letter-spacing:-.018em;line-height:1.56;color:var(--muted);max-width:505px;text-wrap:pretty}
 .buttons{gap:13px;flex-wrap:wrap;margin-top:33px}
@@ -125,7 +125,7 @@ h1{font-size:7.45vw}.buttons{gap:10px}.buttons .pill{font-size:14px;gap:7px;padd
 .pill.compact{min-height:39px;padding:0 12px;font-size:13px;gap:5px}
 .pill.compact svg{width:16px}.top nav{gap:9px;font-size:13px}
 .intro,.benefits,.sample,.questions{grid-template-columns:1fr}
-.intro{gap:30px;padding:46px 0 27px}h1{font-size:clamp(53px,13.4vw,82px);margin:18px 0 21px}.buttons{margin-top:24px}
+.intro{gap:30px;padding:46px 0 27px}h1{font-size:min(13.4vw,82px);margin:18px 0 21px}.buttons{margin-top:24px}
 figure{width:min(100%,425px);justify-self:center}figure img{width:94%}
 .eyebrow{font-size:11px}.buttons .pill{min-height:46px}
 .benefits{gap:24px;padding:33px 0}.benefits>div{border:none;padding:0 0 0 41px!important;position:relative}
