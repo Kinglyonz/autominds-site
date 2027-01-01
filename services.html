@@ -872,6 +872,7 @@ footer {
         <!-- honeypot -->
         <input type="text" name="website" class="ohnohoney" tabindex="-1" autocomplete="off">
         <input type="hidden" name="_ts" id="form-ts" value="">
+        <p id="contact-error" role="alert" tabindex="-1" style="color:inherit;line-height:1.5;margin:0" hidden></p>
         <button type="submit" class="btn-main" id="contact-btn">Send Message →</button>
     </form>
     <div class="contact-success" role="status" id="contact-success">Your request was submitted. Thank you for contacting AutoMinds.</div>
@@ -1056,19 +1057,29 @@ document.getElementById('contact-form').addEventListener('submit', async (e) => 
     e.preventDefault();
     const btn = document.getElementById('contact-btn');
     const form = e.target;
+    if (btn.disabled) return;
+    const problem = document.getElementById('contact-error');
+    problem.hidden = true;
+    function showProblem(text) {
+        problem.textContent = text;
+        problem.hidden = false;
+        problem.focus();
+    }
     const data = Object.fromEntries(new FormData(form));
     // honeypot check — bots fill hidden fields
-    if (data.website) return;
+    if (data.website) return showProblem('We could not submit this form. Please email admin@autominds.org directly.');
     // timing check — humans take > 2s to fill a form
     const elapsed = Date.now() - Number(data._ts);
-    if (elapsed < 2000) return;
+    if (elapsed < 2000) return showProblem('Please wait two seconds and submit again. Your entries are still here.');
     const action = btn.textContent;
     btn.textContent = 'Sending...';
     btn.disabled = true;
+    const request = new AbortController();
+    const deadline = setTimeout(() => request.abort(), 20000);
     try {
         // Straight to FormSubmit from the browser: it refuses requests from Vercel's servers (2026-12-02).
         const r = await fetch("https://formsubmit.co/ajax/7351a8293c37a8a4796399ff0b75ee6b", {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            method: 'POST', signal: request.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ name: data.name, email: data.email, _replyto: data.email,
                                    _subject: data.subject || 'Website contact', message: data.message,
                                    ...(localLicenseInquiry ? {Organization:data.company, Plan:data.plan || 'Help us choose', Hosting:data.hosting, Companies:data.companies, Servers:data.servers} : {}),
@@ -1084,7 +1095,9 @@ document.getElementById('contact-form').addEventListener('submit', async (e) => 
     } catch {
         btn.textContent = action;
         btn.disabled = false;
-        alert('Something went wrong. Please email us directly at admin@autominds.org');
+        showProblem('We could not confirm delivery. Your entries are still here. Please email admin@autominds.org to check before resubmitting.');
+    } finally {
+        clearTimeout(deadline);
     }
 });
 
