@@ -13,7 +13,7 @@
     $('more').disabled=n>=Number(count.max);
     if(!valid){
       $('license-total').textContent='Check company count';
-      $('license-math').textContent='Enter a whole number between 1 and 1,000.';
+      $('license-math').textContent='Enter a whole number between 1 and '+count.max+' for one connected server.';
       quote.removeAttribute('href');
       quote.setAttribute('aria-disabled','true');
       return;

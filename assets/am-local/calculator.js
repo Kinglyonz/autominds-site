@@ -41,9 +41,9 @@
         ${fields.map(([key,label]) => `<label for="amc-${key}"><span>${label}</span>
           <span class="amc-money"><span aria-hidden="true">${key === 'companies' ? '#' : '$'}</span>
           <input id="amc-${key}" type="number" autocomplete="off" required aria-describedby="amc-error"
-          ${key === 'companies' ? 'inputmode="numeric" min="1" max="1000" step="1"' : 'inputmode="decimal" min="' + (key === 'rate' ? 0.01 : 0) + '" max="9999999.99" step="0.01"'}></span></label>`).join('')}
+          ${key === 'companies' ? 'inputmode="numeric" min="1" max="256" step="1"' : 'inputmode="decimal" min="' + (key === 'rate' ? 0.01 : 0) + '" max="9999999.99" step="0.01"'}></span></label>`).join('')}
         <p id="amc-error" role="alert" hidden></p>
-        <p class="amc-note">This estimate assumes all companies use the same plan. Enter a quoted monthly fee for custom pricing. The new server example spreads $12,600 over 36 months. Set costs included in hosting to $0.</p>
+        <p class="amc-note">Use one plan for all companies. The calculator uses the connected licensing limit of 256 companies per server. Test capacity separately. The new server example spreads $12,600 over 36 months. Set costs included in hosting to $0.</p>
       </div>
       <div class="amc-results" role="group" aria-label="Estimated comparison">
         <div id="amc-summary" role="status" aria-atomic="true">
@@ -83,7 +83,7 @@
       field.setAttribute('aria-invalid',String(!ok));
       if (!ok) {
         valid = false;
-        issue ||= key === 'companies' ? 'Enter a whole number of companies from 1 to 1,000.'
+        issue ||= key === 'companies' ? 'Enter a whole number of companies from 1 to '+field.max+' for one connected server.'
           : key === 'rate' ? 'Choose a plan or enter your quoted monthly price above $0, with up to two decimal places.'
           : 'Use $0 to $9,999,999.99 for each cost, with up to two decimal places.';
       }

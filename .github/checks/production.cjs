@@ -92,9 +92,17 @@ async function visit(browser,width) {
     await load('/local-ai');
     await run('header a[href="/workspace"]');
     await load('/local-ai');
+    await p.waitForFunction(()=>document.querySelector('[data-rate="business"]')?.textContent.includes('$'));
+    const pricing=await p.innerText('#pricing');
+    assert.match(pricing,/51–100 users/);
+    assert(!pricing.includes('100+ users'));
+    assert.equal(await p.getAttribute('#amc-companies','max'),'256');
+    assert.equal(await p.locator('#hosting,#renewals').count(),2);
     await p.locator('header a[href="/local-ai/features"]').click();
     await p.locator('#company-count:enabled').waitFor();
-    for(const invalid of ['1001','1.5','0','']){
+    await p.fill('#company-count','256');
+    assert.match(await p.innerText('#license-math'),/256 licenses/);
+    for(const invalid of ['257','1001','1.5','0','']){
       await p.fill('#company-count',invalid);
       assert.equal(await p.getAttribute('#quote','href'),null);
       assert.equal(await p.getAttribute('#company-count','aria-invalid'),'true');
@@ -109,6 +117,30 @@ async function visit(browser,width) {
     await p.locator('#inquiry-tier').waitFor();
     assert.equal(await p.inputValue('[name=companies]'),'4');
     assert.equal(await p.inputValue('#inquiry-tier'),'business');
+    await p.fill('[name=companies]','257');
+    assert.match(await p.innerText('#inquiry-capacity'),/at least 2 servers/);
+    await load('/services?interest=local-ai&plan=capacity#contact');
+    await p.waitForFunction(()=>document.querySelector('#inquiry-tier')?.value==='enterprise');
+    await load('/services?interest=local-ai&plan=deployment#contact');
+    await p.waitForFunction(()=>document.querySelector('#inquiry-tier')?.value==='deployment');
+    for(const path of ['/privacy','/terms']){
+      await load(path);
+      assert(await p.isVisible('#local'));
+      assert(!(await p.locator('#email').evaluate(e=>e.open)));
+      await p.locator('#email summary').click();
+      assert(await p.locator('#email h3').first().isVisible());
+      await p.locator('[data-theme-toggle]').click();
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await load('/workspace');
+    await p.waitForSelector('#message:enabled');
+    await p.selectOption('#mode','reply');
+    await p.fill('#message','Maya will send the estimate by Tuesday. Correction: Maya will send the estimate by Thursday instead. Do not dispatch a crew.');
+    await p.click('#send');
+    const corrected=await p.innerText('#thread .assistant>div');
+    assert.match(corrected,/Thursday/);
+    assert.match(corrected,/Do not dispatch/);
+    assert.doesNotMatch(corrected,/Tuesday/);
     for(const task of ['actions','call','brief','reply']){
       await load('/local-ai/features');
       await p.locator('.samples a[href="/workspace#'+task+'"]').click();

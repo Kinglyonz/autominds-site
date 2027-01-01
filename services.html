@@ -19,7 +19,7 @@
     <meta name="twitter:description" content="Plan and test one change to your business process. Explore AI consulting, workflow automation, websites and private AI deployment with AutoMinds.">
     <meta name="twitter:image" content="https://autominds.org/assets/og-image.png">
     <script defer src="/assets/am-local/measurement.js"></script>
-    <script defer src="/assets/am-local/pricing.js?v=scope"></script>
+    <script defer src="/assets/am-local/pricing.js?v=limits"></script>
     <script>
     const consultingInquiry = new URLSearchParams(location.search).get('interest') === 'consulting';
     if (consultingInquiry) {
@@ -550,6 +550,7 @@ footer {
 .local-inquiry #inquiry-fields{border:0;display:grid;gap:14px;min-width:0}
 .local-inquiry #inquiry-fields legend{font:600 19px var(--display);margin:3px 0 10px}
 .local-inquiry #inquiry-fields label{display:grid;gap:6px;color:#c0c9d7;font-size:14px}
+.local-inquiry #inquiry-capacity{color:#c0c9d7;font-size:14px;line-height:1.5}
 .local-inquiry .contact-form :is(input:not([type="checkbox"]),textarea,select){font:400 16px/1.45 var(--font);color:#f7f8fa;background:#0c1016;border:1px solid #46505c;border-radius:10px;min-width:0;width:100%;padding:11px 13px}
 .local-inquiry .contact-form input.ohnohoney{display:none}
 .local-inquiry .contact-form textarea{min-height:105px}
@@ -845,8 +846,8 @@ footer {
                     <option value="starter">Starter · up to 10 users</option>
                     <option value="business">Business · up to 25 users</option>
                     <option value="professional">Professional · up to 50 users</option>
-                    <option value="capacity">Capacity review · 51–99 users</option>
-                    <option value="enterprise">Enterprise · 100+ users</option>
+                    <option value="enterprise">Enterprise · 51–100 users, capacity review</option>
+                    <option value="deployment">Deployment review · over 100 users</option>
                     <option value="government">Government · custom quote</option>
                 </select>
             </label>
@@ -859,9 +860,10 @@ footer {
                 </select>
             </label>
             <div class="contact-row">
-                <label>Companies<input type="number" name="companies" value="1" min="1" max="1000" step="1" inputmode="numeric" required></label>
-                <label>Servers<input type="number" name="servers" value="1" min="1" max="1000" step="1" inputmode="numeric" required></label>
+                <label>Total companies<input type="number" name="companies" value="1" min="1" max="1000" step="1" inputmode="numeric" aria-describedby="inquiry-capacity" required></label>
+                <label>Total servers<input type="number" name="servers" value="1" min="1" max="1000" step="1" inputmode="numeric" aria-describedby="inquiry-capacity" required></label>
             </div>
+            <p id="inquiry-capacity" role="status">Automatic updates support up to 256 companies per server. Each server generates one answer at a time.</p>
         </fieldset>
         <input type="text" name="subject" placeholder="Subject (optional)" aria-label="Subject (optional)">
         <textarea name="message" placeholder="Your message..." required aria-label="Your message" aria-describedby="inquiry-note"></textarea>
@@ -1043,7 +1045,7 @@ if (localLicenseInquiry) {
     const fields = document.getElementById('inquiry-fields');
     fields.hidden = fields.disabled = false;
     const companies = new URLSearchParams(location.search).get('companies');
-    if (/^[1-9]\d{0,3}$/.test(companies) && Number(companies)<=1000) form.elements.companies.value=companies;
+    if (companies!==null) form.elements.companies.value=/^[1-9]\d{0,3}$/.test(companies) && Number(companies)<=Number(form.elements.companies.max) ? companies : '';
     form.elements.subject.value = 'AutoMinds Local licensing request';
     form.elements.subject.hidden = true;
     form.querySelector('.local-updates').hidden = false;

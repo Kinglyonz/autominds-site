@@ -16,7 +16,7 @@
     const starting = !inquiry.value || inquiry.value === 'enterprise';
     byId('inquiry-rate').textContent = priced
       ? (starting ? 'From ' : '') + money(plan.price) + ' / month'
-      : inquiry.value === 'capacity' ? 'Capacity review' : 'Custom quote';
+      : inquiry.value === 'deployment' ? 'Deployment review' : 'Custom quote';
     byId('inquiry-plan').textContent = priced
       ? plan.name + ' · USD per company on one server'
       : 'One license per company on each server';
@@ -41,7 +41,20 @@
   }
   if (inquiry) {
     const planId = new URLSearchParams(location.search).get('plan');
-    if (tierIds.includes(planId) || planId === 'capacity') inquiry.value = planId;
+    // Older links offered a separate capacity review for 51–99 users.
+    if (planId === 'capacity') inquiry.value = 'enterprise';
+    else if (tierIds.includes(planId) || planId === 'deployment') inquiry.value = planId;
+    const {companies,servers} = inquiry.form.elements;
+    const note = byId('inquiry-capacity'), defaultNote = note.textContent;
+    function showCapacity() {
+      const minimum = Math.ceil(companies.valueAsNumber / 256);
+      note.textContent = companies.validity.valid && servers.validity.valid && servers.valueAsNumber < minimum
+        ? 'This request needs a deployment review. Automatic updates allow 256 companies per server, so you would need at least '+minimum+' servers. Actual capacity depends on peak demand.'
+        : defaultNote;
+    }
+    companies.addEventListener('input',showCapacity);
+    servers.addEventListener('input',showCapacity);
+    showCapacity();
     inquiry.addEventListener('change', showInquiry);
     showInquiry();
   } else {

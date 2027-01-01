@@ -33,9 +33,37 @@ function list(lines, prefix = '• ') {
   return lines.map(line => prefix + line).join('\n');
 }
 
+// Replace a prior deadline only when the author explicitly corrects the
+// same assignment. Keep the original notes visible in the user's message.
+const due = /^(.{3,}?\s(?:by|on|before|until|due)\s+)((?:(?:next|this)\s+)?(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|today|tomorrow|\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?))\s*[.!]?$/i;
+const changed = /^(?:correction|corrected deadline|update)\s*[:–—-]\s*/i;
+function reconcile(source) {
+  const rows=[],prior=new Map();
+  let ambiguous=false;
+  for(const original of source) {
+    const standalone=/^(?:correction|corrected deadline)\s*$/i.test(original.replace(/[:.]\s*$/,''));
+    const explicit=changed.test(original)||/\s+instead[.!]?$/i.test(original);
+    const line=original.replace(changed,'').replace(/\s+instead([.!]?)$/i,'$1');
+    const match=line.match(due);
+    const key=match?.[1].trim().replace(/\s+/g,' ').toLowerCase();
+    const prev=prior.get(key);
+    if(explicit && match && prev && !prev.conflict && !open.test(line) && !open.test(rows[prev.index])){
+      rows[prev.index]=null;
+      rows.push(line);
+    }else{
+      if(standalone||explicit||correction.test(original))ambiguous=true;
+      if(prev&&prev.date!==match[2].toLowerCase())ambiguous=true;
+      rows.push(original);
+    }
+    if(key)prior.set(key,{index:rows.length-1,date:match[2].toLowerCase(),
+      conflict:!!prev&&(prev.conflict||(!explicit&&prev.date!==match[2].toLowerCase()))});
+  }
+  return {lines:rows.filter(Boolean),ambiguous};
+}
+
 export function processNotes(mode, text) {
   if (typeof text !== 'string' || !text.trim()) return '';
-  const source = sentences(text);
+  const {lines:source,ambiguous}=reconcile(sentences(text));
   const groups = {action:[], status:[], review:[], next:[], context:[]};
   source.forEach((line, i) => groups[classify(line, i, source)].push(line));
   const {action, status, review, next, context} = groups;
@@ -55,11 +83,12 @@ export function processNotes(mode, text) {
     ].filter(([,lines]) => lines.length).map(([title,lines]) => title + '\n' + list(lines)).join('\n\n');
   }
   if (mode === 'reply') {
+    if(ambiguous)return 'Review the original notes before drafting. A change, cancellation or conflicting deadline needs confirmation. Keep only the current instructions and run the draft again.';
     const recipient = source[0]?.match(/^To:\s*([A-Za-z][A-Za-z'’-]{0,39})$/i);
     const lines = source.slice(recipient ? 1 : 0);
     if (!lines.length) return 'Add a few details to draft a reply.';
     const greeting = recipient ? 'Hi ' + recipient[1] + ',' : 'Hello,';
-    const points = [...new Set(lines)].slice(0, 5);
+    const points = [...new Set(lines)];
     const body = points.length > 2 ? list(points) : points.join(' ');
     return ['Subject: Follow-up', greeting, 'Here are the points I have for review.', body,
       'Please let me know if anything needs correcting.', 'Best,\n[Your name]'].join('\n\n');

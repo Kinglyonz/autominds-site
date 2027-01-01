@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - name: Verify note corrections and email holds
+        run: node --test .github/checks/notes.test.mjs
       - name: Prepare browser driver
         run: npm install --prefix .github/checks --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.58.2
       - name: Verify deployed files and signed-out visitor journeys
